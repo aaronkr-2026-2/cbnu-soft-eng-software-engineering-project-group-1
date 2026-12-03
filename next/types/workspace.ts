@@ -23,6 +23,23 @@ export interface CalendarPage {
   clinicTimezone: string | null;
 }
 export type CalendarSnapshot = Omit<CalendarPage, 'nextCursor'>;
+export interface ClinicStatisticsInput {
+  fromDate: string;
+  toDate: string;
+}
+export interface ClinicStatistics extends ClinicStatisticsInput {
+  clinicTimezone: string;
+  asOf: string;
+  total: number;
+  pending: number;
+  confirmed: number;
+  upcoming: number;
+  inProgress: number;
+  awaitingOutcome: number;
+  canceled: number;
+  completed: number;
+  noShow: number;
+}
 export interface WeeklyInterval {
   weekday: number;
   startMinute: number;

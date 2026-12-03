@@ -380,6 +380,14 @@ revision, discards inconsistent partial reads, and retries read conflicts at mos
 three times. IDs are deduplicated before publishing. Scope/window changes never
 merge old snapshots. Forbidden/expired sessions clear the private view.
 
+The FI-05 clinic statistics adapter in `libs/api/workspace.ts` sends two
+clinic-local date strings to the guarded `myClinicStatistics` query through the
+same bearer and no-store transport. Nest derives the clinic scope and timezone.
+The adapter checks the response dates, timezone, evaluation time and count totals
+before returning the aggregate values. It preserves authentication errors,
+reports unavailable data as an error and discards aborted results. The Statistics
+tab and combined browser acceptance are pending.
+
 `libs/workspace.ts` maps clinic-local dates into exact UTC overlap windows, including
 23/25-hour DST dates and midnight gaps; no browser-local midnight assumption is
 used. Compact cards are grouped/displayed in the workspace timezone; details label

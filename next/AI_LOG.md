@@ -1205,3 +1205,23 @@ browser verification; existing Step4 acceptance limits remain. No staging/commit
 **Something the AI got wrong that I had to catch:** I challenged the claim that Step8was complete while a required socket-disconnect finding remained unresolved. Codex had confused documented limitations with passed acceptance (B-038). It reopened status, established the cause against baseline, added the scoped fix and only then closed acceptance. The recovery gap itself predates the refactor; the premature completion claim was the agent's mistake.
 
 **One decision I can explain without AI:** One JavaScript fetch can appear twice on the wire when a browser retries a reused connection. The client must read current owned state before treating the resulting new exact-slot conflict as a request failure; it must never issue another mutation to check.
+
+## FI-05 Step 3 clinic statistics API adapter — 2026-12-03
+
+**Tool(s) used:** Codex, TypeScript, Node test runner, GraphQL validation and Next.js production build.
+
+**What I asked for:** Implement Step 3 of FI-05.
+
+**Pre-planning:** The backend exposes clinic statistics by scheduled visit date. The Next workspace already shares a bearer-authenticated, no-store transport with booking reads.
+
+**Planning:** Add the query and types in the workspace module and validate the response before it reaches the Statistics tab.
+
+**Implementation process:** Added the API adapter and five tests covering successful and empty results, request scope, error codes, invalid data and cancellation. Typecheck, all 225 tests, schema validation of the query and an isolated production build passed. The Statistics tab and live integration are pending.
+
+**What I kept as-is:** The existing session and workspace transport.
+
+**What I changed or rejected, and why:** The adapter treats incomplete or inconsistent counts as unavailable so the UI can distinguish an error from an empty period.
+
+**Something the AI got wrong that I had to catch:** No AI error identified during this task.
+
+**One decision I can explain without AI:** The dates describe the requested period. The authenticated clinic determines whose visits are counted.
