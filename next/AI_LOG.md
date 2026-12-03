@@ -1205,3 +1205,63 @@ browser verification; existing Step4 acceptance limits remain. No staging/commit
 **Something the AI got wrong that I had to catch:** I challenged the claim that Step8was complete while a required socket-disconnect finding remained unresolved. Codex had confused documented limitations with passed acceptance (B-038). It reopened status, established the cause against baseline, added the scoped fix and only then closed acceptance. The recovery gap itself predates the refactor; the premature completion claim was the agent's mistake.
 
 **One decision I can explain without AI:** One JavaScript fetch can appear twice on the wire when a browser retries a reused connection. The client must read current owned state before treating the resulting new exact-slot conflict as a request failure; it must never issue another mutation to check.
+
+## FI-05 Step 3 clinic statistics API adapter — 2026-12-03
+
+**Tool(s) used:** Codex, TypeScript, Node test runner, GraphQL validation and Next.js production build.
+
+**What I asked for:** Implement Step 3 of FI-05.
+
+**Pre-planning:** The backend exposes clinic statistics by scheduled visit date. The Next workspace already shares a bearer-authenticated, no-store transport with booking reads.
+
+**Planning:** Add the query and types in the workspace module and validate the response before it reaches the Statistics tab.
+
+**Implementation process:** Added the API adapter and five tests covering successful and empty results, request scope, error codes, invalid data and cancellation. Typecheck, all 225 tests, schema validation of the query and an isolated production build passed. The Statistics tab and live integration are pending.
+
+**What I kept as-is:** The existing session and workspace transport.
+
+**What I changed or rejected, and why:** The adapter treats incomplete or inconsistent counts as unavailable so the UI can distinguish an error from an empty period.
+
+**Something the AI got wrong that I had to catch:** No AI error identified during this task.
+
+**One decision I can explain without AI:** The dates describe the requested period. The authenticated clinic determines whose visits are counted.
+
+## FI-05 Step 4 clinic Statistics tab — 2026-12-03
+
+**Tool(s) used:** Codex, TypeScript, Node tests, an isolated Next.js production build and headless Chrome.
+
+**What I asked for:** Update the FI-05 plan and implement Step 4 with a monthly outcomes donut. Plan the line chart as a separate follow-up.
+
+**Pre-planning:** The existing clinic aggregate provides all status and outcome totals. Trend data needs date buckets.
+
+**Planning:** Use the same selected period for the count cards, status bars and donut. Calculate the donut from recorded outcomes and show unresolved visits separately.
+
+**Implementation process:** Added the clinic-only workspace section, clinic date controls, charts and abortable refresh behavior. Typecheck, 230 tests and production build passed. Chrome with synthetic API responses verified keyboard activation, 390px layout, date controls, missing profile timezone fallback, stale/empty states, session expiry and doctor visibility. Combined live-stack acceptance remains Step 5.
+
+**What I kept as-is:** The authenticated statistics query and server count definitions.
+
+**What I changed or rejected, and why:** Used CSS charts and text labels with the existing counts. The usage line remains a follow-up because it needs daily or monthly totals.
+
+**Something the AI got wrong that I had to catch:** The initial Chrome probe sent an ineffective Enter event and timed out. The disposable probe now uses Space with browser key-event metadata and verifies focus and activation.
+
+**One decision I can explain without AI:** Restricting donut percentages to recorded outcomes makes the three slices meaningful. Showing the unresolved count separately makes the denominator clear.
+
+## FI-05 Step 5 combined clinic statistics acceptance — 2026-12-03
+
+**Tool(s) used:** Codex, Nest and Next builds, TypeScript, Oxlint, Jest, Node tests, Chrome and disposable MongoDB.
+
+**What I asked for:** Complete Step 5 and mark FI-05 COMPLETED.
+
+**Pre-planning:** Backend count and frontend UI suites had passed independently. The dashboard needed combined acceptance with a real session and appointment writes.
+
+**Planning:** Compare database rows, GraphQL totals and browser rendering before and after each lifecycle change.
+
+**Implementation process:** Ran the full affected suites and the disposable combined acceptance. Real production Next app → Nest AppModule → disposable MongoDB passed in Chrome. Seven statistics reads verified keyboard entry, 390px layout, period changes, second-clinic isolation and doctor denial. Stored, API and UI counts reconciled after booking, cancellation and completion. Backend build/types/lint, Next build/types and 881 tests passed. Rollout and usage trends remain pending.
+
+**What I kept as-is:** Application code and the scheduled-visit date basis.
+
+**What I changed or rejected, and why:** Marked FI-05 complete locally after verifying all three layers. Recorded rollout and trend work separately.
+
+**Something the AI got wrong that I had to catch:** The first harness attempts used an invalid fixture username, seeded an elapsed appointment before migration and submitted before browser hydration. The final harness fixes those assumptions and checks the seven browser reads it actually performs.
+
+**One decision I can explain without AI:** Reconcile stored rows and visible counts after real mutations so the report proves actual behavior across the stack.

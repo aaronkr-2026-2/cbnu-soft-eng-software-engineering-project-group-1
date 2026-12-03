@@ -1,6 +1,25 @@
 import { gql } from '@apollo/client';
 import { MEMBER_FIELDS } from './fragment';
 import { BOOKING_APPOINTMENT } from './booking';
+export const CLINIC_STATISTICS = gql`
+  query WorkspaceClinicStatistics($input: ClinicStatisticsInput!) {
+    myClinicStatistics(input: $input) {
+      fromDate
+      toDate
+      clinicTimezone
+      asOf
+      total
+      pending
+      confirmed
+      upcoming
+      inProgress
+      awaitingOutcome
+      canceled
+      completed
+      noShow
+    }
+  }
+`;
 export const CALENDAR = gql`
   query WorkspaceCalendar($input: CalendarInput!) {
     myCalendar(input: $input) {

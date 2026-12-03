@@ -23,11 +23,15 @@ const {
 const {
   calendarSnapshot,
   calendarUpdates,
+  clinicStatistics,
   staffBooking,
   reviewDoctor,
   setWeeklyHours,
 } = require('../libs/api/workspace.ts');
-const { startSession, clearSession } = require('../libs/auth-session.ts');
+const {
+  startSession, clearSession, currentSessionMemberId,
+} = require('../libs/auth-session.ts');
+const { parse } = require('graphql');
 const originalFetch = global.fetch;
 afterEach(async () => {
   clearSession();
@@ -65,9 +69,112 @@ function mock(callback) {
     assert.equal(options.cache, 'no-store');
     assert.equal(options.credentials, 'omit');
     assert.match(options.headers.Authorization, /^Bearer /);
-    return callback(JSON.parse(options.body));
+    return callback(JSON.parse(options.body), options);
   };
 }
+const statisticsPeriod = { fromDate: '2026-12-03', toDate: '2026-12-03' };
+const zeroCounts = {
+  total: 0,
+  pending: 0,
+  confirmed: 0,
+  upcoming: 0,
+  inProgress: 0,
+  awaitingOutcome: 0,
+  canceled: 0,
+  completed: 0,
+  noShow: 0,
+};
+const emptyStatistics = {
+  ...statisticsPeriod,
+  clinicTimezone: 'Asia/Seoul',
+  asOf: '2026-12-03T03:00:00.000Z',
+  ...zeroCounts,
+};
+const statisticsResponse = (value) =>
+  Response.json({ data: { myClinicStatistics: value } });
+
+test('clinic statistics sends only the dates through the authenticated no-store query', async () => {
+  const expected = {
+    ...emptyStatistics,
+    total: 7, pending: 1, confirmed: 3, upcoming: 1, inProgress: 1,
+    awaitingOutcome: 1, canceled: 1, completed: 1, noShow: 1,
+  };
+  mock(({ query, variables }, options) => {
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(variables, { input: statisticsPeriod });
+    const [operation] = parse(query).definitions;
+    assert.equal(operation.operation, 'query');
+    const [field] = operation.selectionSet.selections;
+    assert.equal(field.name.value, 'myClinicStatistics');
+    assert.deepEqual(field.selectionSet.selections.map(({ name }) => name.value), Object.keys(expected));
+    return statisticsResponse({ ...expected, extra: 'discarded' });
+  });
+  assert.deepEqual(
+    await clinicStatistics({ ...statisticsPeriod, clinicId: 'unused' }, new AbortController().signal),
+    expected,
+  );
+});
+
+test('clinic statistics accepts an empty result', async () => {
+  mock(() => statisticsResponse(emptyStatistics));
+  assert.deepEqual(await clinicStatistics(statisticsPeriod, new AbortController().signal), emptyStatistics);
+});
+
+test('clinic statistics preserves GraphQL error codes and session handling', async () => {
+  for (const [code, message] of [
+    ['BAD_USER_INPUT', 'Choose a valid range of 1 to 31 clinic dates.'],
+    ['FORBIDDEN', 'Statistics are available to clinic accounts.'],
+    ['GRAPHQL_VALIDATION_FAILED', 'Statistics are temporarily unavailable.'],
+    ['SERVICE_UNAVAILABLE', 'Statistics are temporarily unavailable.'],
+    ['UNAUTHENTICATED', 'Your session ended. Sign in again before continuing.'],
+  ]) {
+    mock(() => Response.json({ data: null, errors: [{ message: 'upstream detail', extensions: { code } }] }));
+    await assert.rejects(clinicStatistics(statisticsPeriod, new AbortController().signal), {
+      code, message, uncertain: false,
+    });
+    assert.equal(currentSessionMemberId(), code === 'UNAUTHENTICATED' ? null : 'a'.repeat(24));
+  }
+});
+
+test('clinic statistics rejects incomplete or inconsistent data and unavailable transport', async () => {
+  const signal = new AbortController().signal;
+  for (const value of [
+    undefined,
+    { ...emptyStatistics, awaitingOutcome: undefined },
+    { ...emptyStatistics, fromDate: '2026-12-02' },
+    { ...emptyStatistics, asOf: '2026-12-03' },
+    { ...emptyStatistics, clinicTimezone: 'Invalid/Timezone' },
+    { ...emptyStatistics, upcoming: '0' },
+    { ...emptyStatistics, upcoming: -1 },
+    { ...emptyStatistics, total: 2_147_483_648, canceled: 2_147_483_648 },
+    { ...emptyStatistics, canceled: 1 },
+    { ...emptyStatistics, total: 1, confirmed: 1 },
+  ]) {
+    mock(() => statisticsResponse(value));
+    await assert.rejects(clinicStatistics(statisticsPeriod, signal), { code: 'SERVICE_UNAVAILABLE' });
+  }
+  mock(() => { throw new TypeError('Network error'); });
+  await assert.rejects(clinicStatistics(statisticsPeriod, signal), { code: 'SERVICE_UNAVAILABLE' });
+});
+
+test('clinic statistics pre-abort avoids fetching and in-flight abort discards a late response', async () => {
+  const early = new AbortController();
+  early.abort();
+  let calls = 0;
+  mock(() => { calls++; return statisticsResponse(emptyStatistics); });
+  await assert.rejects(clinicStatistics(statisticsPeriod, early.signal), { name: 'AbortError' });
+  assert.equal(calls, 0);
+
+  const active = new AbortController();
+  const reason = new Error('Period changed');
+  mock((_body, options) => {
+    active.abort(reason);
+    assert.equal(options.signal.aborted, true);
+    return statisticsResponse(emptyStatistics);
+  });
+  await assert.rejects(clinicStatistics(statisticsPeriod, active.signal), (error) => error === reason);
+});
+
 test('clinic-local calendar bounds use the clinic timezone instead of browser midnight', () => {
   assert.deepEqual(calendarWindow('2026-11-04', 1, 'Asia/Seoul'), range);
   assert.equal(

@@ -6,10 +6,84 @@ import type {
   CalendarPage,
   CalendarRange,
   CalendarSnapshot,
+  ClinicStatistics,
+  ClinicStatisticsInput,
   DateOverride,
   StaffBookingInput,
   WeeklyInterval,
 } from '../../types/workspace';
+
+function invalidStatisticsResponse() {
+  return new BookingError(
+    'Statistics are temporarily unavailable.',
+    'SERVICE_UNAVAILABLE',
+  );
+}
+
+function statisticsResult(
+  value: unknown,
+  input: ClinicStatisticsInput,
+): ClinicStatistics {
+  if (!value || typeof value !== 'object') throw invalidStatisticsResponse();
+  const {
+    fromDate, toDate, clinicTimezone, asOf, total, pending, confirmed,
+    upcoming, inProgress, awaitingOutcome, canceled, completed, noShow,
+  } = value as ClinicStatistics;
+  const counts = {
+    total, pending, confirmed, upcoming, inProgress, awaitingOutcome,
+    canceled, completed, noShow,
+  };
+  if (
+    fromDate !== input.fromDate ||
+    toDate !== input.toDate ||
+    typeof clinicTimezone !== 'string' ||
+    !clinicTimezone ||
+    /^[+-]/.test(clinicTimezone) ||
+    typeof asOf !== 'string' ||
+    !Number.isFinite(Date.parse(asOf)) ||
+    new Date(asOf).toISOString() !== asOf ||
+    Object.values(counts).some(
+      (count) => !Number.isInteger(count) || count < 0 || count > 2_147_483_647,
+    ) ||
+    total !== pending + confirmed + canceled + completed + noShow ||
+    confirmed !== upcoming + inProgress + awaitingOutcome
+  ) throw invalidStatisticsResponse();
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: clinicTimezone });
+  } catch {
+    throw invalidStatisticsResponse();
+  }
+  return { fromDate, toDate, clinicTimezone, asOf, ...counts };
+}
+
+export async function clinicStatistics(
+  { fromDate, toDate }: ClinicStatisticsInput,
+  signal: AbortSignal,
+): Promise<ClinicStatistics> {
+  const input = { fromDate, toDate };
+  signal.throwIfAborted();
+  try {
+    const data = await careRequest<{ myClinicStatistics: unknown }>(
+      docs.CLINIC_STATISTICS,
+      { input },
+      signal,
+    );
+    signal.throwIfAborted();
+    return statisticsResult(data.myClinicStatistics, input);
+  } catch (error) {
+    signal.throwIfAborted();
+    if (!(error instanceof BookingError) || error.code === 'UNAUTHENTICATED')
+      throw error;
+    const message =
+      error.code === 'BAD_USER_INPUT'
+        ? 'Choose a valid range of 1 to 31 clinic dates.'
+        : error.code === 'FORBIDDEN'
+          ? 'Statistics are available to clinic accounts.'
+          : 'Statistics are temporarily unavailable.';
+    throw new BookingError(message, error.code || 'SERVICE_UNAVAILABLE');
+  }
+}
+
 export async function calendarPage(
   input: CalendarRange & { limit?: number; after?: string; revision?: string },
   signal: AbortSignal,

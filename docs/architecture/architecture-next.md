@@ -380,6 +380,24 @@ revision, discards inconsistent partial reads, and retries read conflicts at mos
 three times. IDs are deduplicated before publishing. Scope/window changes never
 merge old snapshots. Forbidden/expired sessions clear the private view.
 
+The FI-05 clinic statistics adapter in `libs/api/workspace.ts` sends two
+clinic-local date strings to the guarded `myClinicStatistics` query through the
+same bearer and no-store transport. Nest derives the clinic scope and timezone.
+The adapter checks the response dates, timezone, evaluation time and count totals
+before returning the aggregate values. It preserves authentication errors,
+reports unavailable data as an error and discards aborted results.
+`components/workspace/ClinicStatistics.tsx` renders the clinic-only Statistics
+section. It defaults to the current clinic month and supports presets and custom
+ranges. The status bars and outcome donut share one snapshot and selected period.
+The donut shows percentages of recorded outcomes and displays unresolved visits
+separately. `libs/hooks/useClinicStatistics.ts` refreshes on entry, return to a
+visible browser tab, workspace updates and manual refresh. It aborts superseded
+reads and retains previous counts only for a failed refresh of the same period.
+FI-05 Step 5 passed locally December 3, 2026. Chrome signed in through the
+production Next build and verified reports against the real Nest API and
+disposable MongoDB after booking, cancellation and completion. The run covered
+desktop keyboard entry, 390px layout, sign-out and clinic isolation.
+
 `libs/workspace.ts` maps clinic-local dates into exact UTC overlap windows, including
 23/25-hour DST dates and midnight gaps; no browser-local midnight assumption is
 used. Compact cards are grouped/displayed in the workspace timezone; details label
