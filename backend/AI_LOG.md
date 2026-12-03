@@ -1472,3 +1472,35 @@ These entries summarize SESSION_LOG.md. Dates and validation results refer to th
 **Something the AI got wrong that I had to catch:** I challenged the claim that Step8was complete while a required socket-disconnect finding remained unresolved. Codex had confused documented limitations with passed acceptance (B-038). It reopened status, established the cause against baseline, added the scoped fix and only then closed acceptance. The recovery gap itself predates the refactor; the premature completion claim was the agent's mistake.
 
 **One decision I can explain without AI:** One JavaScript fetch can appear twice on the wire when a browser retries a reused connection. The client must read current owned state before treating the resulting new exact-slot conflict as a request failure; it must never issue another mutation to check.
+
+## FI-05 Step 2 clinic appointment statistics — 2026-12-03
+
+**Tool(s) used:** Codex, Nest build, TypeScript, Oxlint, Jest and disposable MongoDB.
+**What I asked for:** “step 2” of the clinic statistics plan.
+**Pre-planning:** The appointment schema already stored clinic ID, UTC start and status with a compound index. The calendar service demonstrated snapshot reads.
+**Planning:** Use clinic-local visit dates, scoped aggregation and one snapshot for account metadata and counts.
+**Implementation process:** Added guarded GraphQL DTOs, resolver and statistics service. Build, full types, lint, 191 unit, 236 API and 224 disposable MongoDB integration tests passed. Approved loopback reruns cleared the initial socket restriction. Next.js integration is pending.
+**What I kept as-is:** Appointment writes, stored statuses and the existing schema/indexes.
+**What I changed or rejected, and why:** Used an indexed UTC prefilter and exact local-date grouping. The explain plan examined 5,001 matching documents from 12,501 fixtures.
+**Something the AI got wrong that I had to catch:** No AI error identified during this task.
+**One decision I can explain without AI:** Counting by visit date puts scheduled, canceled and completed visits from the same period in one report.
+
+## FI-05 Step 5 combined clinic statistics acceptance — 2026-12-03
+
+**Tool(s) used:** Codex, Nest and Next builds, TypeScript, Oxlint, Jest, Node tests, Chrome and disposable MongoDB.
+
+**What I asked for:** Complete Step 5 and mark FI-05 COMPLETED.
+
+**Pre-planning:** Backend count and frontend UI suites had passed independently. The dashboard needed combined acceptance with a real session and appointment writes.
+
+**Planning:** Compare database rows, GraphQL totals and browser rendering before and after each lifecycle change.
+
+**Implementation process:** Ran the full affected suites and the disposable combined acceptance. Real production Next app → Nest AppModule → disposable MongoDB passed in Chrome. Seven statistics reads verified keyboard entry, 390px layout, period changes, second-clinic isolation and doctor denial. Stored, API and UI counts reconciled after booking, cancellation and completion. Backend build/types/lint, Next build/types and 881 tests passed. Rollout and usage trends remain pending.
+
+**What I kept as-is:** Application code and the scheduled-visit date basis.
+
+**What I changed or rejected, and why:** Marked FI-05 complete locally after verifying all three layers. Recorded rollout and trend work separately.
+
+**Something the AI got wrong that I had to catch:** The first harness attempts used an invalid fixture username, seeded an elapsed appointment before migration and submitted before browser hydration. The final harness fixes those assumptions and checks the seven browser reads it actually performs.
+
+**One decision I can explain without AI:** Reconcile stored rows and visible counts after real mutations so the report proves actual behavior across the stack.
