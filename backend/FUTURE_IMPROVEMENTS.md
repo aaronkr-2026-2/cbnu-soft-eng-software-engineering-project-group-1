@@ -33,7 +33,7 @@ initial recommendation; choose the next item explicitly before creating its plan
 | FI-02 | Appointment reminders                      | Notify patients before upcoming visits, starting with in-app reminders and considering email later              | Medium         | **Planned**   | [Appointment reminders plan](APPOINTMENT_REMINDERS_PLAN.md) | —                 |
 | FI-03 | Forgot-password recovery                   | Recover email/password account access through an expiring, single-use reset link                                | Medium         | **Completed**   | [Password recovery plan](PASSWORD_RECOVERY_PLAN.md)         | November 19, 2026 |
 | FI-04 | Add to personal calendar                   | Add a one-time appointment event through a checkbox before booking or a button after booking                    | Small          | **Backlog**   | Not created                                                 | —                 |
-| FI-05 | Clinic dashboard statistics                | View upcoming visits, cancellations, completed appointments and no-shows for a selected period                  | Medium         | **In progress** | [Clinic statistics plan](CLINIC_STATISTICS_PLAN.md)        | —                 |
+| FI-05 | Clinic dashboard statistics                | View upcoming visits, cancellations, completed appointments and no-shows for a selected period                  | Medium         | **Completed** | [Clinic statistics plan](CLINIC_STATISTICS_PLAN.md)          | December 3, 2026  |
 | FI-06 | Doctor change requests                     | Let doctors request appointment cancellation or schedule changes for clinic approval                            | Larger         | **Backlog**   | Not created                                                 | —                 |
 | FI-07 | Square directory photos and upload cropper | Display doctor and clinic card photos at 1:1 and let members crop replacement photos before uploading           | Medium         | **Completed** | `next/IMAGE_CROPPER_PLAN.md` on branch `next`               | November 5, 2026  |
 | FI-08 | Email verification                         | Verify email ownership with an expiring code before creating a new email/password account                       | Medium         | **Completed** | [Email verification plan](EMAIL_VERIFICATION_PLAN.md)       | November 13, 2026 |
@@ -107,20 +107,16 @@ all calendar clients. Later appointment changes or cancellations do not automati
 update the saved event; communicate that when adding it. Calendar synchronization
 and subscriptions are outside this item's scope.
 
-### FI-05 — Clinic dashboard statistics — In progress
+### FI-05 — Clinic dashboard statistics - COMPLETED
 
-The [dedicated plan](CLINIC_STATISTICS_PLAN.md) defines five delivery steps for a
-clinic-only Statistics workspace tab and server-side aggregate query. The owner
-selected scheduled visit date as the period basis for every count, including
-cancellations. Step 1 finalized this month as the default and a range of 1–31
-inclusive clinic-local dates. The summary distinguishes upcoming, in-progress and
-past confirmed visits awaiting an outcome. Step 2 completed locally December 3,
-2026 and adds the clinic-only
-`myClinicStatistics` query with current-account checks, snapshot reads, exact
-clinic-date boundaries and aggregate-only output. The disposable MongoDB suite
-verified 5,001 matching visits and compound index use. Next.js integration and
-combined acceptance are pending. Charts, exports, doctor filters and cancellation-event
-reporting remain deferred.
+Completed locally December 3, 2026. Clinics can select 1–31 clinic-local visit
+dates and see count cards, a status bar chart, an outcomes donut and a breakdown
+of confirmed visits. The report groups cancellations by scheduled visit date.
+In combined acceptance, Chrome matched the real Nest API and disposable MongoDB
+counts after booking, cancellation and completion. The browser checks covered
+clinic isolation, doctor access, keyboard entry and 390px layout. The
+[dedicated plan](CLINIC_STATISTICS_PLAN.md) records all five delivery steps and
+verification. Production rollout and the separate usage trend line remain pending.
 
 ### FI-06 — Doctor change requests
 
@@ -315,6 +311,10 @@ production limits and B-033 remain. See the plan's resumed acceptance for full p
 
 - FI-01 — Completed locally November 5, 2026; evidence and deployment limits are
   recorded in its scope note and the linked directory search plan.
+
+- FI-05 — Completed locally December 3, 2026. Build, type, lint and 881 automated
+  tests passed. Seven browser reads verified the real Next.js, Nest and disposable
+  MongoDB path. Production rollout remains pending.
 
 - FI-07 — Completed locally November 5, 2026; cropper,API upload and card evidence
   are recorded above and in the Next branch plan.

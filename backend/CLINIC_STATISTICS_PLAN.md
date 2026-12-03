@@ -2,11 +2,9 @@
 
 Date: December 3, 2026 (Asia/Seoul)
 
-Status: **In progress.** Step 1 is complete. The owner
-selected scheduled visit date as the period basis for every count, including
-cancellations. The reporting defaults and API contract below are the baseline
-for the backend implementation. Next.js integration and combined acceptance are
-pending.
+Status: **Completed locally December 3, 2026 (Asia/Seoul).** All five delivery
+steps passed. The report uses scheduled visit date for every count, including
+cancellations. Production rollout and the usage trend follow-up remain pending.
 
 ## Goal and scope
 
@@ -19,9 +17,11 @@ selected period without downloading patient appointment lists.
 | Must have | Upcoming, canceled, completed and no-show counts for the selected visit dates |
 | Must have | Total and status breakdown, including pending and confirmed visits whose outcomes have not been recorded |
 | Must have | Clinic-timezone date selection, clear metric definitions, empty/loading/error states and refresh |
+| Must have | Horizontal appointment status chart with directly labeled counts |
+| Must have | Visit outcomes donut with counts, percentages and an explicit denominator |
 | Must have | Server-side aggregation with current-account checks and no patient or appointment identifiers in the response |
 | Nice to have — included | Today, next 7 days and this month presets; accessible responsive cards and an outcome summary |
-| Optional — deferred | Daily charts, previous-period comparisons, rates, doctor/specialty/source filters and exports |
+| Follow-up | Usage trend line, previous-period comparisons, doctor/specialty/source filters and exports |
 | Outside scope | Revenue, capacity/utilization, patient demographics, cancellation-event reporting, automatic outcomes and FI-06 change requests |
 
 ## Verified starting points
@@ -108,9 +108,25 @@ Required invariants:
 - An empty cohort returns every count as zero; a failed read never returns zeros.
 
 The four primary cards show upcoming, canceled, completed and no-show counts.
-Show total and the remaining status/time buckets in a compact summary so the
-cards are not mistaken for an exhaustive partition. No percentage denominators
-or charts are required for this release.
+Below them, an **Appointment status** horizontal bar chart shows Pending,
+Confirmed, Canceled, Completed and No-show on a common scale starting at zero.
+The five bars add up to total visits. Show the total above the chart and put the
+exact count beside each bar. Upcoming, In progress and Awaiting outcome describe
+Confirmed visits. Show their counts together below the chart.
+
+Show a **Visit outcomes** donut for the same selected period, which defaults to
+the current month. Completed, Canceled and No-show each show an exact count and
+a percentage of visits with a recorded outcome. The denominator is
+`completed + canceled + noShow`. Show `total − denominator` separately as visits
+without a recorded outcome. If the denominator is zero, show the three counts,
+a clear empty state and no percentages. The donut and legend share the cards'
+period and refresh state.
+
+Plan the **Usage trend** line as a follow-up. Return clinic-scoped, zero-filled
+daily buckets for a month view and monthly buckets for a year view in one query
+per view. Plot completed visits as the main usage measure. Evaluate a second
+series for all scheduled visits to show demand. Mark incomplete periods and keep
+scheduled visit date as the period basis.
 
 ## Backend contract and read design
 
@@ -227,6 +243,11 @@ GraphQL request errors may omit `data` entirely. The backend formatter emits
 - Announce loading/error status accessibly, preserve keyboard focus, and stack
   cards/inputs on narrow screens. A successful empty result says no visits were
   scheduled in the selected period and displays zeros.
+- Build the status chart from the same validated response as the cards. Use
+  text labels and counts that remain readable at mobile widths and available to
+  screen readers. Color can reinforce the labels. Zero counts have zero-width
+  bars. During loading, errors or stale refreshes, use the same display state
+  for the chart and cards.
 
 ## Delivery steps and manual commit boundaries
 
@@ -238,9 +259,9 @@ actual diff. No dates, sprint allocation or delivery estimates are commitments.
 | --- | --- | --- | --- |
 | 1 — Finalize policy and contract | backend | **Complete December 3, 2026.** Finalized range, presets, metric boundaries, freshness, UI placement, GraphQL schema, error codes and acceptance fixtures. Checked the existing formatter and workspace transport, validated the SDL and variable coercion, and verified fixture counts and timezone examples. | `docs(backend): finalize clinic statistics contract` |
 | 2 — Implement aggregate read | backend | **Complete locally December 3, 2026.** Added service, DTOs, resolver and wiring. Verified current-account checks, date/status boundaries, index use, volume, snapshot consistency and session cleanup against disposable MongoDB. | `feat(backend): add clinic appointment statistics` |
-| 3 — Add frontend contract | next | Add query, types and API adapter with tests for success, empty result, validation/authorization errors, aborts and unavailable responses. Verify bearer/no-store behavior through the existing helper. | `feat(next): add clinic statistics API adapter` |
-| 4 — Deliver Statistics tab | next | Add period controls, primary cards and complete summary. Verify presets in clinic time, stale/out-of-order handling, role visibility, session changes, mobile and keyboard behavior. | `feat(next): add clinic workspace statistics` |
-| 5 — Combined acceptance and closeout | backend + next | Run the matrix below against real Nest/disposable MongoDB and production Next. Reconcile server counts with fixtures, verify browser behavior, update the roadmap and relevant detailed docs only after the agreed scope passes. | `test(backend): verify clinic statistics acceptance`; `test(next): verify clinic statistics workspace` |
+| 3 — Add frontend contract | next | **Complete locally.** Added and verified the query, types and adapter with authenticated no-store reads and response validation. | `feat(next): add clinic statistics API adapter` |
+| 4 — Deliver Statistics tab | next | **Complete locally December 3, 2026.** Added period controls, primary cards, a horizontal status chart, an outcomes donut and a confirmed-visit breakdown. Verified date and refresh behavior, role visibility, session expiry, keyboard entry and mobile layout. | `feat(next): add clinic workspace statistics` |
+| 5 — Combined acceptance and closeout | backend + next | **Complete locally December 3, 2026.** Reconciled the real Nest API, Chrome UI and disposable MongoDB after booking, cancellation and completion. Verified 390px layout, date controls, keyboard entry, session boundaries and clinic isolation. | `docs(backend): record clinic statistics acceptance` · `docs(next): record clinic statistics browser acceptance` |
 
 Backend application: `.worktrees/backend/backend/`, branch `backend`.
 Next application: `.worktrees/next/next/`, branch `next`. Read each worktree's
@@ -302,6 +323,8 @@ is a valid single-date request with all counts zero. A reversed range such as
 | Consistency/failure | Concurrent booking/cancel/outcome reads preserve invariants from one snapshot; unavailable DB, expired deadline and malformed response are errors, not zeros; read sessions always close |
 | Volume | More than 5,000 visits counted exactly, indexed clinic/time prefilter verified with explain, bounded response independent of row count |
 | UI/lifecycle | Clinic-only tab, all presets/custom range, empty/loading/error/retry states, rapid range changes, same-period stale refresh, sign-out/account switch, tab return and existing workspace refresh |
+| Status chart | Bar lengths share a zero baseline, five directly labeled counts match the selected period and sum to total, zero counts display correctly, and all values are readable at 390px and by screen readers |
+| Outcomes donut | Three slices use recorded outcomes as the denominator. Counts and percentages match the labeled period. Unresolved visits appear separately. A zero denominator has no slices or percentages. |
 | Combined/browser | Real authenticated Next-to-Nest read, fixture reconciliation after booking/cancel/outcome and refresh, desktop and 390px mobile, keyboard controls/focus and readable status announcements |
 
 Run backend build, full TypeScript, lint and relevant unit/API/disposable MongoDB
@@ -326,12 +349,39 @@ between the timezone read and aggregation was visible on the next snapshot.
 The abort test confirmed that the service closed its session. Initial local
 socket restrictions cleared on approved loopback reruns.
 
-Keep FI-05 **Planned** until implementation starts, then **In progress** until
-backend and Next acceptance is complete. Record actual completion date/evidence
-and remaining deployment limits in this plan and the roadmap. Update each
-worktree's required implementation records after delivered code; planning is not
-a delivered feature and does not require an AI/session/sprint log entry. No active
-sprint covers December 3; assign a sprint only when separately requested.
+Step 4 verification passed on December 3, 2026 (Asia/Seoul). Next.js typecheck,
+230 tests and the isolated production build passed. Chrome with synthetic API
+responses verified keyboard entry, 390px layout, date presets, custom range
+fallback when profile timezone is missing, retry and stale results, empty
+outcomes, session expiry and doctor tab visibility.
+
+Step 5 passed on December 3, 2026 (Asia/Seoul). The isolated production Next.js
+build ran with real sign-in through the Next session endpoint, real GraphQL
+requests to Nest AppModule, and a disposable MongoDB replica set. The backend
+build, full TypeScript and lint passed. Fresh tests passed across 191 backend
+unit, 236 API, 224 MongoDB integration and 230 Next.js cases (881 total).
+Next.js typecheck also passed.
+
+| Clinic report | Total | Upcoming | Canceled | Completed | No-show | Awaiting outcome |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Initial | 4 | 0 | 1 | 1 | 1 | 1 |
+| After booking | 5 | 1 | 1 | 1 | 1 | 1 |
+| After cancellation | 5 | 0 | 2 | 1 | 1 | 1 |
+| After clinic records completion | 5 | 0 | 2 | 2 | 1 | 0 |
+
+All four rows matched MongoDB independently, the GraphQL counts, and the
+browser's cards and bars after refresh. The final donut showed Completed 40%,
+Canceled 40% and No-show 20%, with zero unresolved visits. Chrome verified
+seven successful statistics reads, desktop keyboard entry and retained focus,
+the freshness announcement, a clinic timezone different from the browser
+timezone, 390px layout, an empty Today report and a custom historical range.
+The doctor query returned FORBIDDEN, the doctor workspace omitted Statistics,
+and a second clinic saw only its single visit. Sign-out cleared the report.
+
+Combined acceptance used synthetic accounts and an owned disposable database.
+The runner stopped Nest, Next.js, Chrome and MongoDB and removed its fixtures.
+Production rollout and performance remain unverified. No active sprint covers
+December 3, 2026.
 
 Release the additive backend query before the Next tab. Check target database
 snapshot support/indexes, authenticated endpoint access and intended clinic
