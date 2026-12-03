@@ -393,7 +393,10 @@ The donut shows percentages of recorded outcomes and displays unresolved visits
 separately. `libs/hooks/useClinicStatistics.ts` refreshes on entry, return to a
 visible browser tab, workspace updates and manual refresh. It aborts superseded
 reads and retains previous counts only for a failed refresh of the same period.
-Combined acceptance against the real API is tracked in FI-05 Step 5.
+FI-05 Step 5 passed locally December 3, 2026. Chrome signed in through the
+production Next build and verified reports against the real Nest API and
+disposable MongoDB after booking, cancellation and completion. The run covered
+desktop keyboard entry, 390px layout, sign-out and clinic isolation.
 
 `libs/workspace.ts` maps clinic-local dates into exact UTC overlap windows, including
 23/25-hour DST dates and midnight gaps; no browser-local midnight assumption is

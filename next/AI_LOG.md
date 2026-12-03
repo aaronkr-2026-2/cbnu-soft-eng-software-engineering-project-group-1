@@ -1245,3 +1245,23 @@ browser verification; existing Step4 acceptance limits remain. No staging/commit
 **Something the AI got wrong that I had to catch:** The initial Chrome probe sent an ineffective Enter event and timed out. The disposable probe now uses Space with browser key-event metadata and verifies focus and activation.
 
 **One decision I can explain without AI:** Restricting donut percentages to recorded outcomes makes the three slices meaningful. Showing the unresolved count separately makes the denominator clear.
+
+## FI-05 Step 5 combined clinic statistics acceptance — 2026-12-03
+
+**Tool(s) used:** Codex, Nest and Next builds, TypeScript, Oxlint, Jest, Node tests, Chrome and disposable MongoDB.
+
+**What I asked for:** Complete Step 5 and mark FI-05 COMPLETED.
+
+**Pre-planning:** Backend count and frontend UI suites had passed independently. The dashboard needed combined acceptance with a real session and appointment writes.
+
+**Planning:** Compare database rows, GraphQL totals and browser rendering before and after each lifecycle change.
+
+**Implementation process:** Ran the full affected suites and the disposable combined acceptance. Real production Next app → Nest AppModule → disposable MongoDB passed in Chrome. Seven statistics reads verified keyboard entry, 390px layout, period changes, second-clinic isolation and doctor denial. Stored, API and UI counts reconciled after booking, cancellation and completion. Backend build/types/lint, Next build/types and 881 tests passed. Rollout and usage trends remain pending.
+
+**What I kept as-is:** Application code and the scheduled-visit date basis.
+
+**What I changed or rejected, and why:** Marked FI-05 complete locally after verifying all three layers. Recorded rollout and trend work separately.
+
+**Something the AI got wrong that I had to catch:** The first harness attempts used an invalid fixture username, seeded an elapsed appointment before migration and submitted before browser hydration. The final harness fixes those assumptions and checks the seven browser reads it actually performs.
+
+**One decision I can explain without AI:** Reconcile stored rows and visible counts after real mutations so the report proves actual behavior across the stack.
