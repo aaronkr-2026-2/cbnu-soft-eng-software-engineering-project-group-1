@@ -38,6 +38,7 @@ initial recommendation; choose the next item explicitly before creating its plan
 | FI-07 | Square directory photos and upload cropper | Display doctor and clinic card photos at 1:1 and let members crop replacement photos before uploading           | Medium         | **Completed** | `next/IMAGE_CROPPER_PLAN.md` on branch `next`               | November 5, 2026  |
 | FI-08 | Email verification                         | Verify email ownership with an expiring code before creating a new email/password account                       | Medium         | **Completed** | [Email verification plan](EMAIL_VERIFICATION_PLAN.md)       | November 13, 2026 |
 | FI-09 | Package adoption and modular refactoring | Reduce custom infrastructure and split large backend/frontend functions while preserving existing behavior | Larger | **Completed locally** | [Refactoring plan](PACKAGE_REFACTORING_PLAN.md) | November 23, 2026 |
+| FI-10 | Browser demo workspace | Try booking, calendars and clinic statistics with three fictional roles, local storage and a 60-minute session | Larger | **Planned** | [Browser demo plan](BROWSER_DEMO_PLAN.md) | — |
 
 ## Scope notes for future plans
 
@@ -292,6 +293,16 @@ Actual partial-body socket losses also reconcile booking/cancel; ordinary confli
 remain intact.220Next tests/types and both corrected builds pass; unchanged backend
 959-test evidence retained (1,179total). NEXT-022 is resolved. BullMQ stays deferred;
 production limits and B-033 remain. See the plan's resumed acceptance for full proof.
+
+### FI-10 — Browser demo workspace — Planned
+
+Give students a shareable demo link with fictional clinic, doctor and patient
+roles. The roles share appointments in one browser so students can book,
+switch roles, cancel or record outcomes, and see clinic statistics change.
+Changes stay on the device for a 60-minute session. **Reset demo** restores
+the original fixtures and keeps the session's expiry. Demo actions make zero
+live API calls. The [dedicated plan](BROWSER_DEMO_PLAN.md) defines the local
+adapter, storage lifecycle, four delivery steps and classroom acceptance.
 
 ## Modular delivery workflow
 
