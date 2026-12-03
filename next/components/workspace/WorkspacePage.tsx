@@ -24,6 +24,17 @@ import { WorkspaceReview, type WorkspaceTask } from './WorkspaceReview';
 import { LiveCalendar } from './LiveCalendar';
 import { TeamSchedules } from './TeamSchedules';
 import { StaffBooking } from './StaffBooking';
+import { ClinicStatistics } from './ClinicStatistics';
+
+function supportedTimezone(timezone?: string | null) {
+  if (!timezone) return '';
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: timezone });
+    return timezone;
+  } catch {
+    return '';
+  }
+}
 export function WorkspacePage() {
   return (
     <div className="landing site-shell care-page workspace-page">
@@ -101,15 +112,16 @@ function Workspace() {
         await getAccessToken(),
         controller.signal,
       );
-      const timezone =
+      const timezone = supportedTimezone(
         result.memberType === 'CLINIC'
           ? result.clinicTimezone
           : result.clinicId
             ? (await publicMember(result.clinicId, controller.signal))
                 .clinicTimezone
-            : undefined;
-      if (!timezone) throw new Error('Clinic timezone unavailable.');
-      new Intl.DateTimeFormat('en', { timeZone: timezone }).format(new Date());
+            : undefined,
+      );
+      if (!timezone && result.memberType !== 'CLINIC')
+        throw new Error('Clinic timezone unavailable.');
       if (!controller.signal.aborted) {
         setProfile(result);
         setZone(timezone);
@@ -155,7 +167,7 @@ function Workspace() {
   function refresh() {
     setEpoch((value) => value + 1);
   }
-  if (!profile || !zone)
+  if (!profile || (profile.memberType !== 'CLINIC' && !zone))
     return error ? (
       <Alert
         severity="warning"
@@ -168,15 +180,15 @@ function Workspace() {
     );
   const clinic = profile.memberType === 'CLINIC';
   const tabs = clinic
-    ? ['calendar', 'team', 'schedules', 'staff booking']
+    ? ['calendar', 'team', 'schedules', 'staff booking', 'statistics']
     : ['calendar'];
   return (
     <>
       <p className="care-meta">
         {profile.clinicName ||
           profile.memberFullName ||
-          displayUsername(profile.memberNick)} ·
-        All dates and times in {zone}
+          displayUsername(profile.memberNick)}
+        {zone && ` · All dates and times in ${zone}`}
       </p>
       {error && <Alert severity="warning">{error}</Alert>}
       {clinic && teamBusy && <p role="status">Loading clinic doctors…</p>}
@@ -211,7 +223,12 @@ function Workspace() {
           <Button onClick={() => setOpen(true)}>Check previous request</Button>
         </Alert>
       )}
-      {tab === 'calendar' && (
+      {!zone && ['calendar', 'schedules', 'staff booking'].includes(tab) && (
+        <Alert severity="warning" action={<Button onClick={refresh}>Try again</Button>}>
+          Your clinic timezone is unavailable.
+        </Alert>
+      )}
+      {tab === 'calendar' && zone && (
         <LiveCalendar
           profile={profile}
           zone={zone}
@@ -222,7 +239,7 @@ function Workspace() {
           onTimezoneChange={setZone}
         />
       )}
-      {clinic && (tab === 'team' || tab === 'schedules') && (
+      {clinic && (tab === 'team' || (tab === 'schedules' && zone)) && (
         <TeamSchedules
           key={tab}
           mode={tab}
@@ -234,13 +251,20 @@ function Workspace() {
           review={review}
         />
       )}
-      {clinic && tab === 'staff booking' && (
+      {clinic && tab === 'staff booking' && zone && (
         <StaffBooking
           clinicId={profile._id}
           zone={zone}
           team={team}
           locked={locked || !!teamError || teamBusy}
           review={review}
+        />
+      )}
+      {clinic && (
+        <ClinicStatistics
+          zone={zone}
+          active={tab === 'statistics'}
+          workspaceRefresh={epoch}
         />
       )}
       {task && (

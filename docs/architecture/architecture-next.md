@@ -385,8 +385,15 @@ clinic-local date strings to the guarded `myClinicStatistics` query through the
 same bearer and no-store transport. Nest derives the clinic scope and timezone.
 The adapter checks the response dates, timezone, evaluation time and count totals
 before returning the aggregate values. It preserves authentication errors,
-reports unavailable data as an error and discards aborted results. The Statistics
-tab and combined browser acceptance are pending.
+reports unavailable data as an error and discards aborted results.
+`components/workspace/ClinicStatistics.tsx` renders the clinic-only Statistics
+section. It defaults to the current clinic month and supports presets and custom
+ranges. The status bars and outcome donut share one snapshot and selected period.
+The donut shows percentages of recorded outcomes and displays unresolved visits
+separately. `libs/hooks/useClinicStatistics.ts` refreshes on entry, return to a
+visible browser tab, workspace updates and manual refresh. It aborts superseded
+reads and retains previous counts only for a failed refresh of the same period.
+Combined acceptance against the real API is tracked in FI-05 Step 5.
 
 `libs/workspace.ts` maps clinic-local dates into exact UTC overlap windows, including
 23/25-hour DST dates and midnight gaps; no browser-local midnight assumption is

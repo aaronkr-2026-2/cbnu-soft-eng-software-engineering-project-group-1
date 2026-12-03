@@ -1225,3 +1225,23 @@ browser verification; existing Step4 acceptance limits remain. No staging/commit
 **Something the AI got wrong that I had to catch:** No AI error identified during this task.
 
 **One decision I can explain without AI:** The dates describe the requested period. The authenticated clinic determines whose visits are counted.
+
+## FI-05 Step 4 clinic Statistics tab — 2026-12-03
+
+**Tool(s) used:** Codex, TypeScript, Node tests, an isolated Next.js production build and headless Chrome.
+
+**What I asked for:** Update the FI-05 plan and implement Step 4 with a monthly outcomes donut. Plan the line chart as a separate follow-up.
+
+**Pre-planning:** The existing clinic aggregate provides all status and outcome totals. Trend data needs date buckets.
+
+**Planning:** Use the same selected period for the count cards, status bars and donut. Calculate the donut from recorded outcomes and show unresolved visits separately.
+
+**Implementation process:** Added the clinic-only workspace section, clinic date controls, charts and abortable refresh behavior. Typecheck, 230 tests and production build passed. Chrome with synthetic API responses verified keyboard activation, 390px layout, date controls, missing profile timezone fallback, stale/empty states, session expiry and doctor visibility. Combined live-stack acceptance remains Step 5.
+
+**What I kept as-is:** The authenticated statistics query and server count definitions.
+
+**What I changed or rejected, and why:** Used CSS charts and text labels with the existing counts. The usage line remains a follow-up because it needs daily or monthly totals.
+
+**Something the AI got wrong that I had to catch:** The initial Chrome probe sent an ineffective Enter event and timed out. The disposable probe now uses Space with browser key-event metadata and verifies focus and activation.
+
+**One decision I can explain without AI:** Restricting donut percentages to recorded outcomes makes the three slices meaningful. Showing the unresolved count separately makes the denominator clear.
