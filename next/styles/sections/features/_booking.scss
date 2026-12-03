@@ -1,5 +1,57 @@
 @use '../../variables' as v;
 @use 'sass:color';
+
+.booking-progress {
+  margin: 1rem 0 1.5rem;
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: v.$mutedTextColor;
+    overflow-wrap: anywhere;
+  }
+  &__number {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid v.$borderColor;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  li[aria-current='step'] {
+    color: v.$primary;
+    font-weight: 700;
+    .booking-progress__number {
+      border: 2px solid v.$primary;
+    }
+  }
+  .is-complete .booking-progress__number {
+    color: v.$whiteColor;
+    background: v.$primary;
+    border-color: v.$primary;
+  }
+  &__accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .care-page {
   .care-main {
     padding-top: 3rem;

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { availableSlots } from '../../libs/api/booking';
-import { dateInZone } from '../../libs/booking';
+import { dateInZone, sameTarget } from '../../libs/booking';
+import { bookingSlotReadKey } from '../../libs/booking-handoff';
 import { isWorkingDate } from '../../libs/booking-calendar';
 import type { BookingSelection } from './useBookingSelection';
 
@@ -20,10 +21,14 @@ export function useBookingSlots(selection: BookingSelection) {
     setLoading,
     setError,
     setLinkedChecked,
+    setCheckedSlotsKey,
+    reviewRequested,
   } = selection;
+  const readKey = bookingSlotReadKey(selection);
   useEffect(() => {
     setSlots([]);
     setSelected('');
+    setCheckedSlotsKey('');
     if (!clinicId || !doctorId || !specialty || !date) return;
     if (!isWorkingDate(date)) {
       setLoading('');
@@ -42,6 +47,7 @@ export function useBookingSlots(selection: BookingSelection) {
       .then((rows) => {
         if (controller.signal.aborted) return;
         setSlots(rows);
+        setCheckedSlotsKey(readKey);
         if (
           linkedTarget &&
           appliedTarget.current !== linkedKey &&
@@ -52,11 +58,11 @@ export function useBookingSlots(selection: BookingSelection) {
           date ===
             dateInZone(new Date(linkedTarget.startsAt), clinic.clinicTimezone)
         ) {
-          const match = rows.find(
-            (row) => row.startsAt === linkedTarget.startsAt,
-          );
+          const match = rows.find((row) => sameTarget(row, linkedTarget));
           setSelected(
-            match && (match.state === 'AVAILABLE' || match.canJoinWaitlist)
+            match &&
+              (match.state === 'AVAILABLE' ||
+                (!reviewRequested && match.canJoinWaitlist))
               ? match.startsAt
               : '',
           );
@@ -82,5 +88,6 @@ export function useBookingSlots(selection: BookingSelection) {
     retry,
     linkedKey,
     clinic?.clinicTimezone,
+    reviewRequested,
   ]);
 }

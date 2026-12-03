@@ -1,14 +1,23 @@
 import { Alert, Button } from '@mui/material';
 import { memberName } from '../../libs/api/public-members';
 import { dateInZone, label, timeLabel } from '../../libs/booking';
+import { bookingSlotReadKey } from '../../libs/booking-handoff';
 import { BookingCalendar } from './BookingCalendar';
 import { CommitmentView } from './CommitmentView';
 import type { BookingSelection } from './useBookingSelection';
 import type { useReplacementSource } from './useReplacementSource';
 
-type SelectionProps = { selection: BookingSelection; uncertain: boolean };
+type SelectionProps = {
+  selection: BookingSelection;
+  uncertain: boolean;
+  onEdit?: () => void;
+};
 
-export function CareTeamSelection({ selection, uncertain }: SelectionProps) {
+export function CareTeamSelection({
+  selection,
+  uncertain,
+  onEdit,
+}: SelectionProps) {
   const {
     clinics,
     doctors,
@@ -38,6 +47,7 @@ export function CareTeamSelection({ selection, uncertain }: SelectionProps) {
             <select
               value={clinicId}
               onChange={(event) => {
+                onEdit?.();
                 setClinicId(event.target.value);
                 setDoctorId('');
                 setSpecialty('');
@@ -57,7 +67,10 @@ export function CareTeamSelection({ selection, uncertain }: SelectionProps) {
             <select
               value={doctorId}
               disabled={!clinicId || loading === 'doctors'}
-              onChange={(event) => setDoctorId(event.target.value)}
+              onChange={(event) => {
+                onEdit?.();
+                setDoctorId(event.target.value);
+              }}
             >
               <option value="">Choose a doctor</option>
               {doctors.map((row) => (
@@ -72,7 +85,10 @@ export function CareTeamSelection({ selection, uncertain }: SelectionProps) {
             <select
               value={specialty}
               disabled={!doctor}
-              onChange={(event) => setSpecialty(event.target.value)}
+              onChange={(event) => {
+                onEdit?.();
+                setSpecialty(event.target.value);
+              }}
             >
               <option value="">Choose a specialty</option>
               {doctor?.doctorSpecializations?.map((value) => (
@@ -101,6 +117,7 @@ export function CareTeamSelection({ selection, uncertain }: SelectionProps) {
 export function AppointmentTimeSelection({
   selection,
   uncertain,
+  onEdit,
 }: SelectionProps) {
   const {
     date,
@@ -122,7 +139,10 @@ export function AppointmentTimeSelection({
         value={date}
         minimum={dateInZone(new Date(), clinic?.clinicTimezone || 'UTC')}
         disabled={!doctor || uncertain}
-        onChange={setDate}
+        onChange={(value) => {
+          onEdit?.();
+          setDate(value);
+        }}
       />
       <p className="care-meta">
         Times are shown in {clinic?.clinicTimezone || 'the clinic timezone'}.
@@ -153,7 +173,10 @@ export function AppointmentTimeSelection({
                 value={row.startsAt}
                 checked={selected === row.startsAt}
                 disabled={!eligible}
-                onChange={() => setSelected(row.startsAt)}
+                onChange={() => {
+                  onEdit?.();
+                  setSelected(row.startsAt);
+                }}
               />
               <strong>
                 {timeLabel(row.startsAt, row.clinicTimezone, false)}
@@ -228,6 +251,7 @@ export function VisitSummary({
         disabled={
           !slot ||
           !!loading ||
+          selection.checkedSlotsKey !== bookingSlotReadKey(selection) ||
           uncertain ||
           sourceLoading ||
           (replacing && !original)

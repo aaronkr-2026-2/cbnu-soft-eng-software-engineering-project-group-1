@@ -3,7 +3,7 @@ import type { NextRouter } from 'next/router';
 import type { Slot } from '../../types/booking';
 import { publicMember } from '../../libs/api/booking';
 import { fetchMembers, type PublicMember } from '../../libs/api/public-members';
-import { dateInZone, idPattern } from '../../libs/booking';
+import { dateInZone, idPattern, sameTarget } from '../../libs/booking';
 import { workingDate } from '../../libs/booking-calendar';
 import { linkedBookingTarget } from '../../libs/notification';
 
@@ -14,6 +14,9 @@ export function useBookingSelection(router: NextRouter) {
     : '';
   const appliedTarget = useRef('');
   const [linkedChecked, setLinkedChecked] = useState(false);
+  const [checkedSlotsKey, setCheckedSlotsKey] = useState('');
+  const [doctorsLoadedFor, setDoctorsLoadedFor] = useState('');
+  const reviewRequested = router.query.review === '1';
   const [clinics, setClinics] = useState<PublicMember[]>([]),
     [doctors, setDoctors] = useState<PublicMember[]>([]),
     [clinicId, setClinicId] = useState(''),
@@ -36,12 +39,16 @@ export function useBookingSelection(router: NextRouter) {
       setSpecialty(linkedTarget.specialty);
       setSelected('');
     }
-    // linkedKey contains every input of the target; user edits do not reapply it.
+    // Target/entry intent changes reapply the link; ordinary edits never do.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [linkedKey]);
+  }, [linkedKey, reviewRequested]);
   const clinic = clinics.find((row) => row._id === clinicId),
     doctor = doctors.find((row) => row._id === doctorId),
-    slot = slots.find((row) => row.startsAt === selected);
+    slot = slots.find(
+      (row) =>
+        row.startsAt === selected &&
+        sameTarget(row, { clinicId, doctorId, specialty, startsAt: selected }),
+    );
   useEffect(() => {
     if (!router.isReady) return;
     const controller = new AbortController();
@@ -79,6 +86,7 @@ export function useBookingSelection(router: NextRouter) {
   }, [router.isReady, router.query.clinicId, directoryRetry]);
   useEffect(() => {
     if (previousClinic.current !== clinicId) {
+      setDoctorsLoadedFor('');
       setDoctors([]);
       setDoctorId('');
       setSpecialty('');
@@ -115,6 +123,7 @@ export function useBookingSelection(router: NextRouter) {
         }
         if (controller.signal.aborted) return;
         setDoctors(rows);
+        setDoctorsLoadedFor(clinicId);
         setDoctorId((current) =>
           rows.some((row) => row._id === current)
             ? current
@@ -182,6 +191,9 @@ export function useBookingSelection(router: NextRouter) {
     linkedTarget,
     linkedKey,
     linkedChecked,
+    checkedSlotsKey,
+    doctorsLoadedFor,
+    reviewRequested,
     appliedTarget,
     clinic,
     doctor,
@@ -197,6 +209,7 @@ export function useBookingSelection(router: NextRouter) {
     setRetry,
     setDirectoryRetry,
     setLinkedChecked,
+    setCheckedSlotsKey,
   };
 }
 

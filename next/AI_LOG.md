@@ -1306,3 +1306,46 @@ Enter probe (missing Enter text); final checks pass.
 
 **One decision I can explain without AI:** I fetch month availability before
 allowing date selection so full dates are disabled rather than discovered afterward.
+
+## FI-13 Step 1 — booking progress and profile handoff — 2026-12-03
+
+**Tool(s) used:** Codex, apply_patch, installed Next documentation/reference source,
+TypeScript, Node tests, isolated Webpack build, real Nest/owned Mongo replica and
+headless Chrome with in-memory email delivery.
+
+**What I asked for:** Start the refined clearer-booking plan, stopping after its
+first implementation step for manual review/commit.
+
+**Pre-planning:** I checked clean next/backend worktrees, owning instructions/logs,
+FI-13 scope, current selection/slot/session/dialog flows and real API contracts.
+The existing auth return already preserves exact booking parameters.
+
+**Planning:** I opted profile links into one-time verified review, kept legacy
+links manual and used completed-read keys so old slot data cannot open a new
+selection. I retained the mutation/reconciliation state machine and worktree split.
+
+**Implementation process:** I added profile review intent, useBookingHandoff,
+completed slot-read keys, edit/close suppression and accessible progress in form/
+dialog. All249tests/types and isolated production build pass. Real API/Chrome
+verifies guest sign-in and patient signup return to review with no write, close/
+refresh/Back/reload without automatic writes, stale/invalid and legacy links, plus
+390px keyboard explicit confirmation yielding one appointment. Email was captured
+in memory only; settled mobile screenshot inspected. Steps2–4 and production remain
+pending. No sprint covers December3; closed history is unchanged.
+
+**What I kept as-is:** API schema, backend application, patient/session ownership,
+booking policies, consent/Keep/Replace, lost-response reconciliation, packages and
+main checkout. No staging/commit/push/merge/deployment.
+
+**What I changed or rejected, and why:** I blocked automatic review for waitlists
+and replacement links, and kept waitlist progress distinct from confirmation.
+I avoided resetting the existing action lifecycle during target/receipt changes.
+
+**Something the AI got wrong that I had to catch:** I corrected the temporary
+logout probe to include required JSON/session headers after it was rejected; the
+application session boundary was correct. Syntax checking caught an extra bracket
+in the temporary browser harness, and I waited for modal animation before its
+final screenshot instead of judging a transitional frame.
+
+**One decision I can explain without AI:** A profile link may open a freshly
+checked review, but only an explicit confirmation may send the booking request.

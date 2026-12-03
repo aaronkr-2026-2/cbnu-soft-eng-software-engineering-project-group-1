@@ -8,6 +8,9 @@ import { ActionDialog } from './ActionDialog';
 import { useBookingSelection } from './useBookingSelection';
 import { useBookingSlots } from './useBookingSlots';
 import { useReplacementSource } from './useReplacementSource';
+import { useBookingHandoff } from './useBookingHandoff';
+import { BookingProgress, bookingOutcomeLabel } from './BookingProgress';
+import { bookingSlotReadKey } from '../../libs/booking-handoff';
 import {
   CareTeamSelection,
   AppointmentTimeSelection,
@@ -48,13 +51,57 @@ function BookingForm() {
   const [action, setAction] = useState<Action>();
   const [open, setOpen] = useState(false);
   const [uncertain, setUncertain] = useState(false);
+  const [receipt, setReceipt] = useState<Receipt>();
+  const handoff = useBookingHandoff({
+    selection,
+    blocked:
+      open ||
+      !!action ||
+      uncertain ||
+      sourceLoading ||
+      'replaceId' in router.query ||
+      'replaceKind' in router.query,
+    onReview: review,
+  });
+  const progress = (
+    <BookingProgress
+      step={
+        receipt
+          ? 3
+          : open || uncertain
+            ? 2
+            : selection.doctor && clinic && specialty
+              ? 1
+              : 0
+      }
+      outcome={bookingOutcomeLabel(
+        receipt,
+        action?.kind === 'WAITLIST' || slot?.state === 'OCCUPIED',
+      )}
+    />
+  );
+  function editSelection() {
+    handoff.dismiss();
+    setReceipt(undefined);
+  }
   function keepOriginal() {
     void router.replace('/book', undefined, { shallow: true });
     setOriginal(undefined);
     setSourceError('');
   }
   function review() {
-    if (!slot || uncertain) return;
+    if (
+      !slot ||
+      uncertain ||
+      selection.loading ||
+      sourceLoading ||
+      (replacing && !original) ||
+      selection.checkedSlotsKey !== bookingSlotReadKey(selection) ||
+      (slot.state !== 'AVAILABLE' && !slot.canJoinWaitlist)
+    )
+      return;
+    handoff.dismiss();
+    setReceipt(undefined);
     setAction({
       operation: original ? 'REPLACE' : 'CREATE',
       kind: slot.state === 'AVAILABLE' ? 'APPOINTMENT' : 'WAITLIST',
@@ -63,14 +110,21 @@ function BookingForm() {
     });
     setOpen(true);
   }
-  function complete(_receipt: Receipt) {
+  function complete(result: Receipt) {
+    setReceipt(result);
     setUncertain(false);
     setRetry((value) => value + 1);
     if (replacing) keepOriginal();
   }
   return (
     <>
-      {linkedTarget && (
+      {progress}
+      {handoff.message && (
+        <Alert severity="info" role="status">
+          {handoff.message}
+        </Alert>
+      )}
+      {linkedTarget && !selection.reviewRequested && (
         <Alert severity="info">
           This link refers to one exact doctor, specialty and time.{' '}
           {linkedChecked
@@ -113,10 +167,15 @@ function BookingForm() {
       )}
       <div className="care-book-grid">
         <div>
-          <CareTeamSelection selection={selection} uncertain={uncertain} />
+          <CareTeamSelection
+            selection={selection}
+            uncertain={uncertain}
+            onEdit={editSelection}
+          />
           <AppointmentTimeSelection
             selection={selection}
             uncertain={uncertain}
+            onEdit={editSelection}
           />
         </div>
         <VisitSummary
@@ -132,10 +191,12 @@ function BookingForm() {
         <ActionDialog
           action={action}
           open={open}
+          progress={progress}
           zone={clinic?.clinicTimezone || undefined}
           onUncertain={() => setUncertain(true)}
           onComplete={complete}
           onClose={(pending) => {
+            handoff.dismiss();
             setOpen(false);
             if (!pending) {
               setAction(undefined);

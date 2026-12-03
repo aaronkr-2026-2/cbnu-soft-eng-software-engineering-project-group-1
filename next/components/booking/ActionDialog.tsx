@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import {
   Alert,
   Button,
@@ -19,6 +20,7 @@ export function ActionDialog({
   onClose,
   onUncertain,
   onComplete,
+  progress,
 }: {
   action: Action;
   open: boolean;
@@ -26,6 +28,7 @@ export function ActionDialog({
   onClose: (uncertain: boolean) => void;
   onUncertain: () => void;
   onComplete: (receipt: Receipt) => void;
+  progress?: ReactNode;
 }) {
   const {
     current,
@@ -59,6 +62,7 @@ export function ActionDialog({
     >
       <DialogTitle id="care-action-title">{title}</DialogTitle>
       <DialogContent>
+        {progress}
         {receipt ? (
           <>
             <Alert

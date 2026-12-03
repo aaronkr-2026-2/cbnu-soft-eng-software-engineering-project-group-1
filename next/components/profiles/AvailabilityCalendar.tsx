@@ -254,7 +254,7 @@ function Calendar({
                   <Button
                     key={slot.startsAt}
                     component={Link}
-                    href={slotBookingLink(slot)}
+                    href={slotBookingLink(slot, { review: true })}
                     variant="outlined"
                     aria-label={`Book ${timeLabel(slot.startsAt, timezone)}`}
                   >

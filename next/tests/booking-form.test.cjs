@@ -210,6 +210,8 @@ const viewState = {
   slot,
   loading: '',
   error: '',
+  retry: 0,
+  checkedSlotsKey: `${clinicId}:${doctorId}:${target.specialty}:2035-01-01:0:Asia/Seoul`,
   setClinicId() {},
   setDoctorId() {},
   setSpecialty() {},

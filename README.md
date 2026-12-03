@@ -157,6 +157,9 @@ this does not establish deployed integration or enable automatic waitlist bookin
   valid sessions. Sign-out clears browser state/cookies without claiming backend
   revocation. Email/password/refresh browser integration passed locally; real
   Google login and production proxy/TLS behavior remain unverified.
+- **Next.js booking handoff:** Profile-selected appointment times survive sign-in/
+  signup and open a freshly checked review, with visible booking progress. Final
+  confirmation remains explicit.
 - **Next.js patient care:** `/book`, `/appointments`, and `/waitlist` provide real
   clinic-local times with a visual month calendar, immediate confirmation, private paginated lists/details,
   cancellation, consent-based enrollment/withdrawal, structured Keep/Replace

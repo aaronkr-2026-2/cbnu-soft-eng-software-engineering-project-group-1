@@ -1241,3 +1241,38 @@ the existing booking target, and Nest owns final conflict/booking enforcement.
 The browser receives no patient details. Five empty stars are explicitly unrated;
 reviews/aggregates are deferred. Backend schema must deploy before the new GraphQL
 selections. Production rollout remains unverified.
+
+## Booking handoff and progress — FI-13 Step 1, December 3, 2026
+
+Profile calendar links opt into `review=1` through `slotBookingLink`; ordinary
+notification/legacy links remain manual. `PatientGate`/`authReturn` retain the
+exact internal target and marker through the existing session bridge and patient
+signup. The marker is presentation intent, never booking authorization.
+
+`useBookingSlots` records a completed read key bound to clinic, doctor, specialty,
+clinic-local date, retry and timezone. Selection also matches the full slot target,
+so a previous response cannot authorize a changed selection's review. Profile
+handoffs select only AVAILABLE slots, even when an occupied slot permits waitlisting.
+`useBookingHandoff` opens review at most once per target after a fresh matching
+future-slot response. Edits and review closure consume the intent; existing dialogs,
+replacement links and uncertain requests block automatic handoff. Errors/past/
+malformed/unavailable targets stay on selection with an explanation and retry where
+applicable. There is no automatic booking mutation or automatic waitlist conversion.
+
+`BookingProgress` appears on the booking form and inside its review dialog, with
+one current step. Receipt status determines the final label; waitlists use
+“Waitlist joined,” never appointment confirmation. Existing `useCareAction`,
+Keep/Replace/consent and read-only uncertain-write reconciliation are preserved.
+Main-calendar availability modes and fuller review/receipt controls are still
+FI-13 Steps 2–3. No backend application/API change was needed for Step 1.
+
+Next typecheck, all249tests and isolated production build pass. Real Next/Nest/
+owned replica-MongoDB Chrome checks cover guest sign-in and new patient signup
+(in-memory email delivery only), one-time review, close/refresh, Back/reload without
+writes, occupied/malformed links, legacy manual review and390px keyboard final
+confirmation producing one CONFIRMED record. Browser timezone was Los Angeles;
+times remain clinic-local. The settled mobile screenshot was visually inspected.
+Owned processes/database were cleaned; production deployment and real Google
+provider handoff remain unverified. Temporary evidence:
+`/private/tmp/medconnect-fi13-step1-evidence.json` and
+`/private/tmp/medconnect-fi13-step1-mobile.png`.

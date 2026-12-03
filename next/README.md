@@ -73,7 +73,9 @@ Coordinated branch integration and production deployment remain pending.
   bookings/waitlists, agree to closure and delete their account with sign-out recovery.
 - `/account-deleted`: public confirmation after confirmed closure and browser sign-out.
 - `/book`: clinic, doctor, specialty, visual month calendar and real 30-minute slot
-  selection; review and immediate appointment confirmation or waitlist enrollment.
+  selection; review and immediate appointment confirmation or waitlist enrollment. Profile-selected
+  appointments preserve their time through sign-in/signup and open verified review
+  once, with booking progress; confirmation remains an explicit action.
 - `/appointments`: patient-scoped paginated visits/history, status filters,
   fresh details, cancellation, and replacement links.
 - `/waitlist`: patient-scoped paginated entries, status filters, queue position,
