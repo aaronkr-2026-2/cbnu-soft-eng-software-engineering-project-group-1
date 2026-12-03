@@ -61,6 +61,7 @@ flowchart TD
   Notifications[NotificationService - in-app delivery and private inbox]
   Lifecycle[AppointmentWaitlistLifecycleService]
   Calendar[AppointmentCalendarService - snapshot polling]
+  Statistics[AppointmentStatisticsService - clinic counts]
   Promotion[AppointmentPromotionService - gated polling]
   Commitments[AppointmentCommitmentService]
   Waitlist[WaitlistService]
@@ -110,6 +111,8 @@ flowchart TD
   GQL -->|Scoped entry reads and counts| Waitlist
   GQL -->|Authorized calendar window and revision polling| Calendar
   Calendar -->|Read-only MongoDB snapshot: own appointments and timezone metadata| Models
+  GQL -->|Guarded clinic statistics query| Statistics
+  Statistics -->|Read-only MongoDB snapshot: clinic metadata and appointment counts| Models
   GQL -->|Owned notification target query| NoticeTarget
   NoticeTarget -->|Owned notice| Notifications
   NoticeTarget -->|Own current appointment| Booking
@@ -195,6 +198,7 @@ There is no global `/api/v1` prefix. REST and GraphQL share the same HTTP server
 | GraphQL | `bookAppointment(input)`, `getAppointment(id)`, `myAppointments(input)` | Bearer authentication via `MemberAccessGuard`; delegates to `AppointmentService` |
 | GraphQL | `getNotification`, `notificationContext`, `myNotifications`, `markNotificationRead` | Guarded patient-owned inbox/current-target reads and read state; separate ADMIN delivery-status counts |
 | GraphQL | `myCalendar`, `calendarUpdates` | Current clinic/doctor scope; consistent snapshots and revision polling through AppointmentCalendarService |
+| GraphQL | `myClinicStatistics(input)` | Active clinic only. Returns own appointment counts over 1–31 inclusive clinic-local dates. |
 | GraphQL | `createClinicAppointment`, `cancelAppointment`, `setAppointmentOutcome` | Guarded actor/participant permissions; shared AppointmentService rules and transactional outbox |
 | GraphQL | `getAvailableSlots`, `setDoctorWeeklyHours`, `setDoctorDateOverrides` | Public bounded slot reads; own-clinic guarded schedule writes |
 | GraphQL | `myClinicDoctors`, `reviewDoctorAffiliation` | Own-clinic affiliation discovery/review through MemberService |
@@ -575,6 +579,21 @@ timezone context, cursor revisions and oversized-window errors. No frontend, liv
 proxy/hosting, browser recovery or production throughput verification is implied.
 Existing onboarding/schedule/staff mutations supply the other backend contracts;
 frontend workspace/calendar controls remain deferred per user instruction.
+
+### Clinic appointment statistics (FI-05 backend)
+
+The guarded `myClinicStatistics` query delegates to `AppointmentStatisticsService`
+in `backend/src/components/appointment/`. The service rechecks the clinic's active
+account and auth version, loads its timezone, and aggregates appointments in the same
+primary read-only MongoDB snapshot. A clinic ID and UTC start-time index narrow the
+scan before the exact local visit-date filter. Current stored statuses and a single
+server clock determine the counts. Cancellations use the scheduled visit date.
+
+The response contains counts, the selected dates, timezone and evaluation time.
+No patient or appointment identifiers leave this read path. The database work has
+a ten-second abort deadline. A failed read returns an error. A successful empty
+period returns zeros. See the [FI-05 plan](../../backend/CLINIC_STATISTICS_PLAN.md)
+for the wire contract and metric definitions.
 
 ### Notification target resolution and delivery journeys (Step 11 backend only)
 

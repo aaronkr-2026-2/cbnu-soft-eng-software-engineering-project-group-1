@@ -1472,3 +1472,15 @@ These entries summarize SESSION_LOG.md. Dates and validation results refer to th
 **Something the AI got wrong that I had to catch:** I challenged the claim that Step8was complete while a required socket-disconnect finding remained unresolved. Codex had confused documented limitations with passed acceptance (B-038). It reopened status, established the cause against baseline, added the scoped fix and only then closed acceptance. The recovery gap itself predates the refactor; the premature completion claim was the agent's mistake.
 
 **One decision I can explain without AI:** One JavaScript fetch can appear twice on the wire when a browser retries a reused connection. The client must read current owned state before treating the resulting new exact-slot conflict as a request failure; it must never issue another mutation to check.
+
+## FI-05 Step 2 clinic appointment statistics — 2026-12-03
+
+**Tool(s) used:** Codex, Nest build, TypeScript, Oxlint, Jest and disposable MongoDB.
+**What I asked for:** “step 2” of the clinic statistics plan.
+**Pre-planning:** The appointment schema already stored clinic ID, UTC start and status with a compound index. The calendar service demonstrated snapshot reads.
+**Planning:** Use clinic-local visit dates, scoped aggregation and one snapshot for account metadata and counts.
+**Implementation process:** Added guarded GraphQL DTOs, resolver and statistics service. Build, full types, lint, 191 unit, 236 API and 224 disposable MongoDB integration tests passed. Approved loopback reruns cleared the initial socket restriction. Next.js integration is pending.
+**What I kept as-is:** Appointment writes, stored statuses and the existing schema/indexes.
+**What I changed or rejected, and why:** Used an indexed UTC prefilter and exact local-date grouping. The explain plan examined 5,001 matching documents from 12,501 fixtures.
+**Something the AI got wrong that I had to catch:** No AI error identified during this task.
+**One decision I can explain without AI:** Counting by visit date puts scheduled, canceled and completed visits from the same period in one report.

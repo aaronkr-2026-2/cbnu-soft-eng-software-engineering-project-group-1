@@ -2,10 +2,11 @@
 
 Date: December 3, 2026 (Asia/Seoul)
 
-Status: **Planned. Step 1 complete on December 3, 2026 (Asia/Seoul).** The owner
+Status: **In progress.** Step 1 is complete. The owner
 selected scheduled visit date as the period basis for every count, including
 cancellations. The reporting defaults and API contract below are the baseline
-for Step 2. Application implementation begins in Step 2.
+for the backend implementation. Next.js integration and combined acceptance are
+pending.
 
 ## Goal and scope
 
@@ -184,10 +185,10 @@ GraphQL request errors may omit `data` entirely. The backend formatter emits
   read failure is a controlled unavailable result, never a successful empty one.
 - First match `{ clinicId, startsAt }` against a conservative UTC envelope
   around the validated local dates using an existing compound index. Then use
-  MongoDB timezone-aware local-date formatting and an exact inclusive date filter
-  before one conditional group aggregation. A possible envelope is UTC midnight
+  MongoDB timezone-aware date parts and an exact inclusive date filter
+  before one conditional group aggregation. The envelope spans UTC midnight
   of `fromDate` minus one day through UTC midnight of `toDate` plus two days,
-  exclusive; verify it against supported timezone/date extremes in Step 2.
+  exclusive.
   The envelope is only a prefilter; it must not determine final membership.
 - This approach avoids assuming a 24-hour local day, browser offset conversion,
   and full appointment downloads. Review the execution plan using representative
@@ -236,7 +237,7 @@ actual diff. No dates, sprint allocation or delivery estimates are commitments.
 | Step | Worktree | Deliverable and acceptance | Proposed commit |
 | --- | --- | --- | --- |
 | 1 — Finalize policy and contract | backend | **Complete December 3, 2026.** Finalized range, presets, metric boundaries, freshness, UI placement, GraphQL schema, error codes and acceptance fixtures. Checked the existing formatter and workspace transport, validated the SDL and variable coercion, and verified fixture counts and timezone examples. | `docs(backend): finalize clinic statistics contract` |
-| 2 — Implement aggregate read | backend | Add service, DTOs, resolver and wiring. Test ownership/current-auth checks, exact date membership, all bucket boundaries and count invariants against disposable MongoDB. Verify index use and more than 5,000 matching rows. | `feat(backend): add clinic appointment statistics` |
+| 2 — Implement aggregate read | backend | **Complete locally December 3, 2026.** Added service, DTOs, resolver and wiring. Verified current-account checks, date/status boundaries, index use, volume, snapshot consistency and session cleanup against disposable MongoDB. | `feat(backend): add clinic appointment statistics` |
 | 3 — Add frontend contract | next | Add query, types and API adapter with tests for success, empty result, validation/authorization errors, aborts and unavailable responses. Verify bearer/no-store behavior through the existing helper. | `feat(next): add clinic statistics API adapter` |
 | 4 — Deliver Statistics tab | next | Add period controls, primary cards and complete summary. Verify presets in clinic time, stale/out-of-order handling, role visibility, session changes, mobile and keyboard behavior. | `feat(next): add clinic workspace statistics` |
 | 5 — Combined acceptance and closeout | backend + next | Run the matrix below against real Nest/disposable MongoDB and production Next. Reconcile server counts with fixtures, verify browser behavior, update the roadmap and relevant detailed docs only after the agreed scope passes. | `test(backend): verify clinic statistics acceptance`; `test(next): verify clinic statistics workspace` |
@@ -314,6 +315,16 @@ paragraph have been executed as part of planning; report actual results during
 implementation and do not reuse historical pass counts as fresh evidence.
 
 ## Completion and rollout
+
+Step 2 verification passed on December 3, 2026 (Asia/Seoul). Backend build, full
+TypeScript, lint, 191 unit tests, 236 API tests and 224 disposable MongoDB
+integration tests passed. The aggregation explain plan used a clinic/start-time
+index and examined 5,001 matching documents from 12,501 fixtures. Tests covered
+two-clinic isolation, cancellation date vs. visit date, confirmed time boundaries,
+DST, a skipped date, a quarter-hour timezone and the year 9999 boundary. A write
+between the timezone read and aggregation was visible on the next snapshot.
+The abort test confirmed that the service closed its session. Initial local
+socket restrictions cleared on approved loopback reruns.
 
 Keep FI-05 **Planned** until implementation starts, then **In progress** until
 backend and Next acceptance is complete. Record actual completion date/evidence

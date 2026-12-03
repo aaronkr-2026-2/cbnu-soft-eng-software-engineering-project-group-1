@@ -10,6 +10,7 @@ import {
   NOTIFICATION_OUTBOX,
 } from '../src/schemas/notification.model.js';
 import { AppointmentCalendarService } from '../src/components/appointment/appointment-calendar.service.js';
+import { AppointmentStatisticsService } from '../src/components/appointment/appointment-statistics.service.js';
 import { AppointmentSource } from '../src/libs/enum/appointment.enum.js';
 import { NotificationService } from '../src/components/notification/notification.service.js';
 import { AppointmentWaitlistLifecycleService } from '../src/components/appointment/appointment-waitlist-lifecycle.service.js';
@@ -1060,6 +1061,345 @@ describe('Specialty-aware booking policy through the real API and MongoDB', () =
       .set('Authorization', `Bearer ${bearer}`)
       .send({ query, variables });
   };
+
+  describe('Clinic appointment statistics', () => {
+    const query = `query Statistics($input: ClinicStatisticsInput!) {
+      myClinicStatistics(input: $input) {
+        fromDate toDate clinicTimezone asOf total pending confirmed upcoming
+        inProgress awaitingOutcome canceled completed noShow
+      }
+    }`;
+    const day = '2026-12-03';
+    const period = { fromDate: day, toDate: day };
+    const statistics = (input: object = period, owner = clinic) =>
+      clinicGraphql(query, { input }, owner);
+    const visit = (local: string, changes: Record<string, unknown> = {}) => {
+      const startsAt = new Date(`${local}:00+09:00`);
+      return legacy({
+        startsAt,
+        endsAt: new Date(+startsAt + 30 * 60_000),
+        ...changes,
+      });
+    };
+    const appointments = () => connection.db!.collection('appointments');
+    const members = () => connection.db!.collection('members');
+    const zeroCounts = {
+      total: 0,
+      pending: 0,
+      confirmed: 0,
+      upcoming: 0,
+      inProgress: 0,
+      awaitingOutcome: 0,
+      canceled: 0,
+      completed: 0,
+      noShow: 0,
+    };
+
+    it('counts scheduled visit dates, stored clinic ownership and all status boundaries', async () => {
+      const asOf = '2026-12-03T03:00:00.000Z';
+      freezeTime(Date.parse(asOf));
+      await appointments().insertMany([
+        visit(`${day}T12:00`, { status: 'CONFIRMED', source: 'ONLINE' }),
+        visit(`${day}T11:45`, { status: 'CONFIRMED', source: 'PHONE' }),
+        visit(`${day}T11:30`, { status: 'CONFIRMED', source: 'WALK_IN' }),
+        visit(`${day}T00:00`, { status: 'COMPLETED' }),
+        visit(`${day}T09:00`, { status: 'NO_SHOW' }),
+        visit(`${day}T12:30`),
+        visit(`${day}T13:00`, {
+          status: 'CANCELED',
+          canceledAt: new Date('2026-12-02T03:00Z'),
+        }),
+        visit('2026-12-02T23:45', { status: 'COMPLETED' }),
+        visit('2026-12-04T00:00', {
+          status: 'CANCELED',
+          canceledAt: new Date(asOf),
+        }),
+        visit(`${day}T12:00`, {
+          clinicId: clinic2,
+          doctorId: doctor3,
+          status: 'CONFIRMED',
+        }),
+      ]);
+      await members().updateOne(
+        { _id: doctor },
+        { $set: { clinicId: clinic2 } },
+      );
+      const result = await statistics();
+      expect(result.headers['cache-control']).toBe('no-store');
+      expect(result.body).toEqual({
+        data: {
+          myClinicStatistics: {
+            ...period,
+            asOf,
+            clinicTimezone: 'Asia/Seoul',
+            total: 7,
+            pending: 1,
+            confirmed: 3,
+            upcoming: 1,
+            inProgress: 1,
+            awaitingOutcome: 1,
+            canceled: 1,
+            completed: 1,
+            noShow: 1,
+          },
+        },
+      });
+      expect(
+        (await statistics(period, clinic2)).body.data.myClinicStatistics,
+      ).toMatchObject({ ...zeroCounts, total: 1, confirmed: 1, upcoming: 1 });
+    });
+
+    it('rejects non-clinic roles and missing, stale, inactive or deleted accounts', async () => {
+      const admin = id();
+      await members().insertOne({
+        _id: admin,
+        ...usernameFor(admin),
+        memberType: 'ADMIN',
+        memberStatus: 'ACTIVE',
+      });
+      for (const owner of [patient, doctor, admin]) {
+        expect(
+          (await statistics(period, owner)).body.errors[0].extensions.code,
+        ).toBe('FORBIDDEN');
+      }
+      const anonymous = await request(app.getHttpServer())
+        .post('/graphql')
+        .send({ query, variables: { input: period } });
+      expect(anonymous.body.errors[0].extensions.code).toBe('UNAUTHENTICATED');
+      for (const fields of [
+        { authVersion: 1, memberStatus: 'ACTIVE', deletedAt: null },
+        { authVersion: 0, memberStatus: 'BLOCK', deletedAt: null },
+        { authVersion: 0, memberStatus: 'ACTIVE', deletedAt: new Date() },
+      ]) {
+        await members().updateOne({ _id: clinic }, { $set: fields });
+        expect((await statistics()).body).toMatchObject({
+          data: null,
+          errors: [{ extensions: { code: 'UNAUTHENTICATED' } }],
+        });
+      }
+    });
+
+    it.each([
+      { fromDate: '2026-02-30', toDate: '2026-03-01' },
+      { fromDate: '2026-12-04', toDate: day },
+      { fromDate: '2026-01-01', toDate: '2026-02-01' },
+      { fromDate: '0999-12-03', toDate: '0999-12-03' },
+      { fromDate: '2026-12-3', toDate: day },
+      { ...period, clinicId: 'another-clinic' },
+      { fromDate: day },
+    ])('rejects invalid range or variables %j', async (input) => {
+      expect((await statistics(input)).body.errors[0].extensions.code).toBe(
+        'BAD_USER_INPUT',
+      );
+    });
+
+    it.each([
+      [
+        'America/New_York',
+        '2026-10-15',
+        '2026-11-14',
+        [
+          '2026-10-15T03:59:59Z',
+          '2026-10-15T04:00:00Z',
+          '2026-11-15T04:59:59Z',
+          '2026-11-15T05:00:00Z',
+        ],
+        2,
+      ],
+      [
+        'America/New_York',
+        '2026-03-08',
+        '2026-03-08',
+        [
+          '2026-03-08T04:59:59Z',
+          '2026-03-08T05:00:00Z',
+          '2026-03-09T03:59:59Z',
+          '2026-03-09T04:00:00Z',
+        ],
+        2,
+      ],
+      [
+        'Asia/Kathmandu',
+        '2028-02-29',
+        '2028-02-29',
+        [
+          '2028-02-28T18:14:59Z',
+          '2028-02-28T18:15:00Z',
+          '2028-02-29T18:14:59Z',
+          '2028-02-29T18:15:00Z',
+        ],
+        2,
+      ],
+      [
+        'Pacific/Apia',
+        '2011-12-30',
+        '2011-12-30',
+        ['2011-12-30T09:59:59Z', '2011-12-30T10:00:00Z'],
+        0,
+      ],
+      [
+        'America/New_York',
+        '9999-12-31',
+        '9999-12-31',
+        [
+          '9999-12-31T04:59:59Z',
+          '9999-12-31T05:00:00Z',
+          '+010000-01-01T04:59:59Z',
+          '+010000-01-01T05:00:00Z',
+        ],
+        2,
+      ],
+    ] as const)(
+      'counts exact visit-date boundaries in %s for %s through %s',
+      async (zone, fromDate, toDate, instants, total) => {
+        await members().updateOne(
+          { _id: clinic },
+          { $set: { clinicTimezone: zone } },
+        );
+        await appointments().insertMany(
+          instants.map((instant) =>
+            legacy({ startsAt: new Date(instant), status: 'CANCELED' }),
+          ),
+        );
+        expect((await statistics({ fromDate, toDate })).body).toMatchObject({
+          data: {
+            myClinicStatistics: {
+              ...zeroCounts,
+              total,
+              canceled: total,
+              clinicTimezone: zone,
+              fromDate,
+              toDate,
+            },
+          },
+        });
+      },
+    );
+
+    it('returns an unavailable error for missing or invalid timezone and malformed in-period data', async () => {
+      const unavailable = async () =>
+        expect((await statistics()).body).toEqual({
+          data: null,
+          errors: [
+            {
+              message: 'Service unavailable',
+              extensions: { code: 'SERVICE_UNAVAILABLE' },
+            },
+          ],
+        });
+      await members().updateOne(
+        { _id: clinic },
+        { $unset: { clinicTimezone: '' } },
+      );
+      await unavailable();
+      await members().updateOne(
+        { _id: clinic },
+        { $set: { clinicTimezone: 'Invalid/Timezone' } },
+      );
+      await unavailable();
+      await members().updateOne(
+        { _id: clinic },
+        { $set: { clinicTimezone: 'Asia/Seoul' } },
+      );
+      const row = visit(`${day}T12:00`, { status: 'UNKNOWN_STATUS' });
+      await appointments().insertOne(row);
+      await unavailable();
+      await appointments().updateOne(
+        { _id: row._id },
+        { $set: { status: 'CONFIRMED' }, $unset: { endsAt: '' } },
+      );
+      await unavailable();
+    });
+
+    it('counts over 5,000 appointments and uses a clinic/time index for the aggregation', async () => {
+      const model = connection.model(APPOINTMENT_MODEL_NAME);
+      await model.init();
+      await appointments().insertMany(
+        Array.from({ length: 12_501 }, (_, index) =>
+          visit(index < 5_001 ? `${day}T12:00` : '2026-11-01T12:00', {
+            status: 'CANCELED',
+          }),
+        ),
+      );
+      const aggregate = jest.spyOn(model.collection, 'aggregate');
+      expect((await statistics()).body.data.myClinicStatistics).toMatchObject({
+        ...zeroCounts,
+        total: 5_001,
+        canceled: 5_001,
+      });
+      const [pipeline] = aggregate.mock.calls[0];
+      const explained = await appointments()
+        .aggregate(pipeline)
+        .explain('executionStats');
+      const cursor = explained.stages?.[0]?.$cursor ?? explained;
+      expect(JSON.stringify(cursor.queryPlanner.winningPlan)).toMatch(
+        /"indexName":"clinicId_1_startsAt_1(?:__id_1)?"/,
+      );
+      expect(cursor.executionStats.totalDocsExamined).toBe(5_001);
+    });
+
+    it('pins the clinic timezone and visit counts to the same committed snapshot', async () => {
+      const row = visit(`${day}T12:00`, { status: 'CONFIRMED' });
+      await appointments().insertOne(row);
+      const collection = connection.model('Member').collection;
+      const original = collection.findOne.bind(collection);
+      let changed = false;
+      jest
+        .spyOn(collection, 'findOne')
+        .mockImplementation(async (filter, options) => {
+          const result = await original(filter, options);
+          if (options?.session?.snapshotEnabled && !changed) {
+            await members().updateOne(
+              { _id: clinic },
+              { $set: { clinicTimezone: 'UTC' } },
+            );
+            await appointments().updateOne(
+              { _id: row._id },
+              { $set: { status: 'COMPLETED' } },
+            );
+            changed = true;
+          }
+          return result;
+        });
+      expect((await statistics()).body.data.myClinicStatistics).toMatchObject({
+        clinicTimezone: 'Asia/Seoul',
+        total: 1,
+        confirmed: 1,
+        completed: 0,
+      });
+      expect((await statistics()).body.data.myClinicStatistics).toMatchObject({
+        clinicTimezone: 'UTC',
+        total: 1,
+        confirmed: 0,
+        completed: 1,
+      });
+    });
+
+    it('closes the snapshot on a deadline and rejects a stale principal in the service', async () => {
+      const service = app.get(AppointmentStatisticsService);
+      const principal = {
+        _id: clinic,
+        memberType: MemberType.CLINIC,
+        authVersion: 0,
+      };
+      await members().updateOne({ _id: clinic }, { $set: { authVersion: 1 } });
+      await expect(
+        service.statistics(period, principal),
+      ).rejects.toBeInstanceOf(UnauthorizedException);
+      await members().updateOne({ _id: clinic }, { $set: { authVersion: 0 } });
+      const session = await connection.startSession({ snapshot: true });
+      jest.spyOn(connection, 'startSession').mockResolvedValueOnce(session);
+      const timeout = jest
+        .spyOn(AbortSignal, 'timeout')
+        .mockReturnValueOnce(AbortSignal.abort());
+      await expect(service.statistics(period, principal)).rejects.toMatchObject(
+        { status: 503 },
+      );
+      expect(timeout).toHaveBeenCalledWith(10_000);
+      expect(session.hasEnded).toBe(true);
+    });
+  });
+
   const weeklyMutation =
     'mutation($input: DoctorWeeklyHoursInput!) { setDoctorWeeklyHours(input: $input) }';
   const overrideMutation =

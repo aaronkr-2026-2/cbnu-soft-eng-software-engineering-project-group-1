@@ -4,6 +4,8 @@ import { AppointmentNotificationService } from './appointment-notification.servi
 import { AppointmentNotificationResolver } from './appointment-notification.resolver.js';
 import { AppointmentCalendarService } from './appointment-calendar.service.js';
 import { AppointmentCalendarResolver } from './appointment-calendar.resolver.js';
+import { AppointmentStatisticsService } from './appointment-statistics.service.js';
+import { AppointmentStatisticsResolver } from './appointment-statistics.resolver.js';
 import { AppointmentWaitlistLifecycleService } from './appointment-waitlist-lifecycle.service.js';
 import { AppointmentPromotionService } from './appointment-promotion.service.js';
 import { WaitlistModule } from '../waitlist/waitlist.module.js';
@@ -81,6 +83,8 @@ const mongoUri = getMongoUri();
     AppointmentNotificationResolver,
     AppointmentCalendarService,
     AppointmentCalendarResolver,
+    AppointmentStatisticsService,
+    AppointmentStatisticsResolver,
     AppointmentPromotionService,
     AppointmentWaitlistLifecycleService,
     AppointmentCommitmentService,
