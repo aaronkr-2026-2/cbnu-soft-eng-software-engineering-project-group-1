@@ -33,7 +33,7 @@ initial recommendation; choose the next item explicitly before creating its plan
 | FI-02 | Appointment reminders                      | Notify patients before upcoming visits, starting with in-app reminders and considering email later              | Medium         | **Planned**   | [Appointment reminders plan](APPOINTMENT_REMINDERS_PLAN.md) | —                 |
 | FI-03 | Forgot-password recovery                   | Recover email/password account access through an expiring, single-use reset link                                | Medium         | **Completed**   | [Password recovery plan](PASSWORD_RECOVERY_PLAN.md)         | November 19, 2026 |
 | FI-04 | Add to personal calendar                   | Add a one-time appointment event through a checkbox before booking or a button after booking                    | Small          | **Backlog**   | Not created                                                 | —                 |
-| FI-05 | Clinic dashboard statistics                | View upcoming visits, cancellations, completed appointments and no-shows for a selected period                  | Medium         | **Backlog**   | Not created                                                 | —                 |
+| FI-05 | Clinic dashboard statistics                | View upcoming visits, cancellations, completed appointments and no-shows for a selected period                  | Medium         | **Planned**   | [Clinic statistics plan](CLINIC_STATISTICS_PLAN.md)          | —                 |
 | FI-06 | Doctor change requests                     | Let doctors request appointment cancellation or schedule changes for clinic approval                            | Larger         | **Backlog**   | Not created                                                 | —                 |
 | FI-07 | Square directory photos and upload cropper | Display doctor and clinic card photos at 1:1 and let members crop replacement photos before uploading           | Medium         | **Completed** | `next/IMAGE_CROPPER_PLAN.md` on branch `next`               | November 5, 2026  |
 | FI-08 | Email verification                         | Verify email ownership with an expiring code before creating a new email/password account                       | Medium         | **Completed** | [Email verification plan](EMAIL_VERIFICATION_PLAN.md)       | November 13, 2026 |
@@ -107,11 +107,18 @@ all calendar clients. Later appointment changes or cancellations do not automati
 update the saved event; communicate that when adding it. Calendar synchronization
 and subscriptions are outside this item's scope.
 
-### FI-05 — Clinic dashboard statistics
+### FI-05 — Clinic dashboard statistics — Planned
 
-Provide own-clinic aggregate counts over a selected period. Define date/timezone
-boundaries, included statuses and access rules in the plan. Verify counts against
-actual appointments and avoid exposing patient information in aggregate responses.
+The [dedicated plan](CLINIC_STATISTICS_PLAN.md) defines five delivery steps for a
+clinic-only Statistics workspace tab and server-side aggregate query. The owner
+selected scheduled visit date as the period basis for every count, including
+cancellations. Step 1 finalized this month as the default and a range of 1–31
+inclusive clinic-local dates. The summary distinguishes upcoming, in-progress and
+past confirmed visits awaiting an outcome. The plan covers current account and
+clinic ownership checks, snapshot consistency, aggregate-only responses, timezone
+boundaries and combined acceptance. The GraphQL contract and acceptance fixtures
+are ready for the Step 2 backend implementation. Charts, exports, doctor filters
+and cancellation-event reporting remain deferred.
 
 ### FI-06 — Doctor change requests
 
