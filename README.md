@@ -137,6 +137,12 @@ this does not establish deployed integration or enable automatic waitlist bookin
   are excluded. See [logging configuration](docs/architecture/architecture-backend.md#application-logging).
 - **Service monitoring:** API information, liveness and database readiness checks,
   and a public status page with manual refresh and automatic polling.
+- **Next.js doctor and clinic profiles:** Cards open `/doctors/[id]` and
+  `/clinics/[id]`, with photos, doctor education/experience/languages, clinic links
+  and clinic teams. Doctor availability uses clinic-local monthly slots; dates
+  without free times are disabled and free times link to booking review. Doctors
+  edit background through My Page. Five empty stars mean unrated; patient reviews
+  remain planned. Requires the extended backend member schema.
 - **Next.js discovery:** `/doctors` and `/clinics` share server name/city/specialty
   search, alphabetical sorting, removable filter chips, centered pagination, name suggestions and shareable
   URLs. Clinic cards open public clinic-specific doctor previews with View times

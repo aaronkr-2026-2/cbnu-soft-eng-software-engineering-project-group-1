@@ -137,11 +137,12 @@ export async function availableSlots(
   target: Omit<Target, 'startsAt'>,
   date: string,
   signal: AbortSignal,
+  toDate = date,
 ) {
   return (
     await request<{ getAvailableSlots: Slot[] }>(
       documents.AVAILABLE_SLOTS,
-      { input: { ...target, fromDate: date, toDate: date } },
+      { input: { ...target, fromDate: date, toDate } },
       signal,
       false,
     )

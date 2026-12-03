@@ -1224,3 +1224,20 @@ README setup change, backend source/env/dependency/live provider/staging/commit/
 merge/deployment changes.
 
 Manual Next commit: `fix(next): reconcile booking conflicts after lost responses`.
+
+## Detailed public profiles — December 3, 2026
+
+`pages/doctors/[id].tsx` and `pages/clinics/[id].tsx` compose the shared
+`MemberProfilePage`. Public member/team reads remain in the API helpers; the
+profile shows approved active doctors and active clinics, with keyed results and
+aborts to suppress obsolete route reads. Profile and dependent team/clinic read
+failures have distinct retry states. New optional background fields flow from
+Nest through `PublicMember`/`SelfProfile` and own-doctor My Page editing.
+
+`AvailabilityCalendar` and `useProfileAvailability` read a bounded month for the
+selected doctor/specialty. Clinic-local grouping enables only dates with a future
+AVAILABLE slot; loading/error/full dates cannot be selected. Slot links preserve
+the existing booking target, and Nest owns final conflict/booking enforcement.
+The browser receives no patient details. Five empty stars are explicitly unrated;
+reviews/aggregates are deferred. Backend schema must deploy before the new GraphQL
+selections. Production rollout remains unverified.

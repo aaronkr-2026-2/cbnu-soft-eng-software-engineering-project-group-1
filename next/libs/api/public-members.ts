@@ -21,6 +21,9 @@ export interface PublicMember {
   clinicName?: string | null;
   clinicTimezone?: string | null;
   doctorSpecializations?: string[] | null;
+  doctorEducation?: string | null;
+  doctorLanguages?: string[] | null;
+  doctorExperienceYears?: number | null;
 }
 export function memberName(member: PublicMember) {
   return (

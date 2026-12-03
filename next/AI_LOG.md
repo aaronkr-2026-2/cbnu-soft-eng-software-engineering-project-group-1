@@ -1265,3 +1265,44 @@ browser verification; existing Step4 acceptance limits remain. No staging/commit
 **Something the AI got wrong that I had to catch:** The first harness attempts used an invalid fixture username, seeded an elapsed appointment before migration and submitted before browser hydration. The final harness fixes those assumptions and checks the seven browser reads it actually performs.
 
 **One decision I can explain without AI:** Reconcile stored rows and visible counts after real mutations so the report proves actual behavior across the stack.
+
+## FI-11 detailed doctor and clinic profiles — 2026-12-03
+
+**Tool(s) used:** Codex; Sol 6.1 architecture review and available Terra 6.1
+component delegation (the instructed Terra 5.6 was unavailable); TypeScript,
+Node tests, isolated Next production build, real Nest/disposable MongoDB and Chrome.
+
+**What I asked for:** Save review suggestions to future improvements and implement
+card-linked detailed doctor/clinic pages with photos/background and slot calendars.
+
+**Pre-planning:** I traced the current cards, public member/profile DTOs and public
+slot API, inspected installed Next routing docs and the MediBridge reference, and
+confirmed that optional background fields required backend support.
+
+**Planning:** I kept Next changes in this worktree and, after explicit permission,
+backend fields/roadmap in the backend worktree. I reused clinic-timezone slot reads
+and existing booking links, preserving the backend as final booking authority.
+
+**Implementation process:** I added dedicated profile routes, card navigation,
+partial-error retries, public backgrounds, My Page doctor edits, clinic doctor
+selection, monthly availability and disabled dates. All238tests/types and isolated
+production build pass. Real API/Mongo/Chrome acceptance verifies saved background,
+wrong-role denial, public pages, photo, full-day disabling, keyboard date selection,
+booking link/click-through, clinic calendar, missing-ID state and390px layout with
+Los Angeles browser timezone. I visually inspected the mobile screenshot. No sprint
+covers December3; closed records are preserved. Production remains unverified.
+
+**What I kept as-is:** Patient booking review/auth/conflict handling, scheduling
+rules, image ownership and backend data authority. Main checkout is unchanged.
+
+**What I changed or rejected, and why:** I show five empty stars labeled No patient
+ratings yet; actual review submission and score aggregation remain roadmap FI-12.
+Backend FI-11–15 contains the shared plan and future suggestions.
+
+**Something the AI got wrong that I had to catch:** Review caught uppercase clinic
+IDs passing validation but producing an empty team; I now use the API's canonical
+clinic ID. I corrected test-harness method/cwd assumptions and a temporary native
+Enter probe (missing Enter text); final checks pass.
+
+**One decision I can explain without AI:** I fetch month availability before
+allowing date selection so full dates are disabled rather than discovered afterward.

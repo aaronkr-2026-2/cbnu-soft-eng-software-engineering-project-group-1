@@ -11,23 +11,17 @@ import {
   Rating,
   Typography,
 } from '@mui/material';
-import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import LocalHospitalOutlined from '@mui/icons-material/LocalHospitalOutlined';
 import type { PublicMember } from '../../libs/api/public-members';
 
 interface DoctorCardProps {
   doctor: PublicMember;
   clinicName?: string;
-  onViewProfile?: (doctor: PublicMember) => void;
 }
 
 const DEFAULT_DOCTOR_IMAGE = '/images/users/defaultUser.svg';
 
-export function DoctorCard({
-  doctor,
-  clinicName,
-  onViewProfile,
-}: DoctorCardProps) {
+export function DoctorCard({ doctor, clinicName }: DoctorCardProps) {
   const name =
     doctor.memberFullName?.trim() ||
     (doctor.memberNick.trim() ? displayUsername(doctor.memberNick) : 'Doctor');
@@ -54,52 +48,61 @@ export function DoctorCard({
       variant="outlined"
       className="doctor-summary-card"
     >
-      <CardMedia
-        component="img"
-        className="doctor-summary-card__image"
-        image={hasDoctorImage ? image : DEFAULT_DOCTOR_IMAGE}
-        alt={hasDoctorImage ? name : 'Default doctor image'}
-        loading="lazy"
-        onError={hasDoctorImage ? () => setFailedImage(image) : undefined}
-      />
-      <CardContent className="doctor-summary-card__content">
-        <Typography
-          component="h3"
-          variant="h6"
-          className="doctor-summary-card__name"
-        >
-          {name}
-        </Typography>
-        <Typography
-          component="p"
-          className="doctor-summary-card__specializations"
-        >
-          {specializations || 'Specialization not listed'}
-        </Typography>
-        {clinic && (
-          <Typography component="p" className="doctor-summary-card__clinic">
-            <LocalHospitalOutlined fontSize="small" aria-hidden="true" />
-            <span>{clinic}</span>
+      <Link
+        className="profile-card-link"
+        href={`/doctors/${encodeURIComponent(doctor._id)}`}
+        aria-label={`View profile for ${name}`}
+      >
+        <CardMedia
+          component="img"
+          className="doctor-summary-card__image"
+          image={hasDoctorImage ? image : DEFAULT_DOCTOR_IMAGE}
+          alt={hasDoctorImage ? name : 'Default doctor image'}
+          loading="lazy"
+          onError={hasDoctorImage ? () => setFailedImage(image) : undefined}
+        />
+        <CardContent className="doctor-summary-card__content">
+          <Typography
+            component="h3"
+            variant="h6"
+            className="doctor-summary-card__name"
+          >
+            {name}
           </Typography>
-        )}
-        {description && (
           <Typography
             component="p"
-            className="doctor-summary-card__description"
+            className="doctor-summary-card__specializations"
           >
-            {description}
+            {specializations || 'Specialization not listed'}
           </Typography>
-        )}
-        <div className="doctor-summary-card__rating">
-          {/* Ratings are pending backend support; these are not zero-star scores. */}
-          <span aria-hidden="true">
-            <Rating value={null} readOnly size="small" />
-          </span>
-          <Typography component="span" variant="body2">
-            Ratings coming soon
-          </Typography>
-        </div>
-      </CardContent>
+          {clinic && (
+            <Typography component="p" className="doctor-summary-card__clinic">
+              <LocalHospitalOutlined fontSize="small" aria-hidden="true" />
+              <span>{clinic}</span>
+            </Typography>
+          )}
+          {description && (
+            <Typography
+              component="p"
+              className="doctor-summary-card__description"
+            >
+              {description}
+            </Typography>
+          )}
+          <div
+            className="doctor-summary-card__rating"
+            aria-label="No patient ratings yet; five-star rating scale"
+          >
+            {/* Ratings are pending backend support; these are not zero-star scores. */}
+            <span aria-hidden="true">
+              <Rating value={null} readOnly size="small" />
+            </span>
+            <Typography component="span" variant="body2">
+              No patient ratings yet
+            </Typography>
+          </div>
+        </CardContent>
+      </Link>
       {doctor.clinicId && (
         <CardActions className="doctor-summary-card__actions">
           <Button
@@ -107,17 +110,6 @@ export function DoctorCard({
             href={`/book?${new URLSearchParams({ doctorId: doctor._id, clinicId: doctor.clinicId })}`}
           >
             View times
-          </Button>
-        </CardActions>
-      )}
-      {onViewProfile && (
-        <CardActions className="doctor-summary-card__actions">
-          <Button
-            endIcon={<ArrowForwardRounded />}
-            onClick={() => onViewProfile(doctor)}
-            aria-label={`View profile for ${name}`}
-          >
-            View profile
           </Button>
         </CardActions>
       )}

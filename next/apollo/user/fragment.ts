@@ -15,5 +15,8 @@ export const MEMBER_FIELDS = gql`
     clinicTimezone
     doctorClinicStatus
     doctorSpecializations
+    doctorEducation
+    doctorLanguages
+    doctorExperienceYears
   }
 `;
