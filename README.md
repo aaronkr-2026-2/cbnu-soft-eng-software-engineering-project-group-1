@@ -159,7 +159,8 @@ this does not establish deployed integration or enable automatic waitlist bookin
   Google login and production proxy/TLS behavior remain unverified.
 - **Next.js booking handoff:** Profile-selected appointment times survive sign-in/
   signup and open a freshly checked review, with visible booking progress. Final
-  confirmation remains explicit.
+  confirmation remains explicit. The booking calendar separates appointment and
+  waitlist modes, disabling dates without matching eligible times.
 - **Next.js patient care:** `/book`, `/appointments`, and `/waitlist` provide real
   clinic-local times with a visual month calendar, immediate confirmation, private paginated lists/details,
   cancellation, consent-based enrollment/withdrawal, structured Keep/Replace

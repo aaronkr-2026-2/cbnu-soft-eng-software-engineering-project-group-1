@@ -10,8 +10,8 @@ export function useProfileAvailability(
   month: string,
   minimum: string,
 ) {
-  const key = [clinicId, doctorId, specialty, month, minimum].join(':');
   const [retry, setRetry] = useState(0);
+  const key = [clinicId, doctorId, specialty, month, minimum, retry].join(':');
   const [result, setResult] = useState<{
     key: string;
     slots: Slot[];

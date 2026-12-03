@@ -1,4 +1,6 @@
-const { test } = require('node:test');
+const { test, afterEach } = require('node:test');
+const activeHarnesses = [];
+afterEach(() => activeHarnesses.splice(0).forEach((h) => h.unmount()));
 const assert = require('node:assert/strict');
 const { createHookHarness, deferred } = require('./helpers/hook-harness.cjs');
 const { bookingSlotReadKey } = require('../libs/booking-handoff.ts');
@@ -51,8 +53,8 @@ function flow({
   const reviews = [];
   const router = { isReady: true, query };
   h.mount(() => {
-    const selection = useBookingSelection(router);
-    useBookingSlots(selection);
+    const draft = useBookingSelection(router);
+    const selection = { ...draft, ...useBookingSlots(draft) };
     const handoff = useBookingHandoff({
       selection,
       blocked,
@@ -60,6 +62,7 @@ function flow({
     });
     return { selection, handoff };
   });
+  activeHarnesses.push(h);
   return { h, router, reviews };
 }
 test('only profile opt-in links request review, and exact selections survive a safe sign-in return', () => {
@@ -134,7 +137,11 @@ test('legacy/notification links and replacement links retain explicit manual rev
     query: { ...target },
     read: async () => [{ ...slot, state: 'OCCUPIED', canJoinWaitlist: true }],
   });
-  assert.equal((await h.flush()).selection.selected, slot.startsAt);
+  let state = await h.flush();
+  assert.equal(state.selection.selected, '');
+  state.selection.setMode('WAITLIST');
+  state = await h.flush();
+  assert.equal(state.selection.selected, slot.startsAt);
   h.unmount();
 });
 test('failed checks can retry reads and open once; invalid, passed and unknown-specialty links never auto-open', async () => {

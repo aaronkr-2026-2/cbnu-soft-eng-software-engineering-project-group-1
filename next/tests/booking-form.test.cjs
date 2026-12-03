@@ -1,4 +1,6 @@
-const { test } = require('node:test');
+const { test, afterEach } = require('node:test');
+const activeHarnesses = [];
+afterEach(() => activeHarnesses.splice(0).forEach((h) => h.unmount()));
 const assert = require('node:assert/strict');
 const { createHookHarness, deferred } = require('./helpers/hook-harness.cjs');
 const harness = (api = {}) =>
@@ -44,9 +46,9 @@ function selectionHarness(read) {
   const router = { isReady: true, query: { ...target } };
   h.mount(() => {
     const state = useBookingSelection(router);
-    useBookingSlots(state);
-    return state;
+    return { ...state, ...useBookingSlots(state) };
   });
+  activeHarnesses.push(h);
   return { h, router };
 }
 
@@ -74,11 +76,12 @@ test('obsolete slot reads abort and late results cannot overwrite a newer date o
   });
   let state = await h.flush();
   const old = reads.at(-1);
-  state.setDate('2035-01-02');
+  state.setMonth('2035-02');
+  state.setDate('2035-02-01');
   state = await h.flush();
   const current = reads.at(-1);
   assert.equal(old.signal.aborted, true);
-  const newer = { ...slot, startsAt: '2035-01-02T01:00:00.000Z' };
+  const newer = { ...slot, startsAt: '2035-02-01T01:00:00.000Z' };
   current.resolve([newer]);
   state = await h.flush();
   state.setSelected(newer.startsAt);
@@ -99,7 +102,7 @@ test('slot outages retain the care team/date draft and retry only the read', asy
     return [slot];
   });
   let state = await h.flush();
-  assert.equal(state.error, 'Temporarily unavailable');
+  assert.match(state.error, /load availability/);
   assert.equal(state.doctorId, doctorId);
   assert.equal(state.date, '2035-01-01');
   fail = false;
@@ -111,13 +114,11 @@ test('slot outages retain the care team/date draft and retry only the read', asy
   h.unmount();
 });
 
-test('weekend links do not request slots or invent eligibility', async () => {
-  const { h, router } = selectionHarness(() =>
-    assert.fail('Weekend must not fetch slots'),
-  );
+test('weekend targets are checked against month data without inventing eligibility', async () => {
+  const { h, router } = selectionHarness(async () => [slot]);
   router.query.startsAt = '2035-01-06T01:00:00.000Z';
   const state = await h.flush();
-  assert.match(state.error, /non-working days/);
+  assert.equal(state.slots.length, 0);
   assert.equal(state.selected, '');
   assert.equal(state.linkedChecked, true);
   h.unmount();
@@ -196,27 +197,26 @@ const viewState = {
   clinic,
   doctor,
   date: '2035-01-01',
-  slots: [
-    slot,
-    {
-      ...slot,
-      startsAt: '2035-01-01T02:00:00.000Z',
-      state: 'OCCUPIED',
-      canJoinWaitlist: true,
-    },
-    { ...slot, startsAt: '2035-01-01T03:00:00.000Z', state: 'UNAVAILABLE' },
-  ],
+  slots: [slot],
+  monthSlots: [slot],
+  month: '2035-01',
+  minimum: '2035-01-01',
+  mode: 'APPOINTMENT',
+  availableDates: ['2035-01-01'],
+  availabilityLoading: false,
   selected: slot.startsAt,
   slot,
   loading: '',
   error: '',
   retry: 0,
-  checkedSlotsKey: `${clinicId}:${doctorId}:${target.specialty}:2035-01-01:0:Asia/Seoul`,
+  checkedSlotsKey: `${clinicId}:${doctorId}:${target.specialty}:2035-01-01:0:Asia/Seoul:2035-01:APPOINTMENT`,
   setClinicId() {},
   setDoctorId() {},
   setSpecialty() {},
   setSelected() {},
   setDate() {},
+  setMonth() {},
+  setMode() {},
   setRetry() {},
 };
 const html = (Component, props) =>
@@ -235,9 +235,9 @@ test('selection views retain labels, clinic timezone, radio eligibility and unce
   });
   assert.match(times, /Asia\/Seoul/);
   assert.match(times, /<fieldset class="care-slots" disabled=""/);
-  assert.equal((times.match(/type="radio"/g) || []).length, 3);
+  assert.equal((times.match(/name="appointment-time"/g) || []).length, 1);
   assert.match(times, /Join waitlist/);
-  assert.match(times, /disabled=""[^>]*value="2035-01-01T03:00:00.000Z"/);
+  assert.doesNotMatch(times, /2035-01-01T03:00:00.000Z/);
 });
 
 test('visit review fails closed for unresolved sources or uncertain outcomes and preserves the selected visit', () => {
@@ -287,7 +287,6 @@ test('changing clinics clears dependent drafts and ignores the old care-team res
   state = await h.flush();
   state.setDoctorId(doctorId);
   state.setSpecialty('CARDIOLOGIST');
-  state.setSlots([slot]);
   state.setSelected(slot.startsAt);
   state.setClinicId(nextClinic._id);
   state = await h.flush();
@@ -295,7 +294,6 @@ test('changing clinics clears dependent drafts and ignores the old care-team res
   assert.equal(state.doctorId, '');
   assert.equal(state.specialty, '');
   assert.equal(state.selected, '');
-  assert.deepEqual(state.slots, []);
   reads[1].resolve([nextDoctor]);
   state = await h.flush();
   reads[0].resolve([doctor]);

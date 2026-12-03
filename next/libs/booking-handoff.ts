@@ -6,6 +6,8 @@ export function bookingSlotReadKey(value: {
   specialty: string;
   date: string;
   retry: number;
+  month?: string;
+  mode?: string;
   clinic?: { clinicTimezone?: string | null };
 }) {
   return [
@@ -15,5 +17,7 @@ export function bookingSlotReadKey(value: {
     value.date,
     value.retry,
     value.clinic?.clinicTimezone || '',
+    value.month || value.date.slice(0, 7),
+    value.mode || 'APPOINTMENT',
   ].join(':');
 }

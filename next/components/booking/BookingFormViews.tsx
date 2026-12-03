@@ -121,24 +121,80 @@ export function AppointmentTimeSelection({
 }: SelectionProps) {
   const {
     date,
+    month,
+    mode,
     slots,
     selected,
     loading,
     error,
     clinic,
     doctor,
+    availableDates,
+    minimum,
+    availabilityLoading,
+    monthSlots,
     setDate,
+    setMonth,
+    setMode,
     setSelected,
     setRetry,
   } = selection;
+  const waiting = mode === 'WAITLIST';
+  const paused =
+    waiting &&
+    monthSlots.some(
+      (row) =>
+        row.state === 'OCCUPIED' &&
+        row.waitlistEligible &&
+        !row.canJoinWaitlist,
+    );
   return (
     <section className="care-card" aria-labelledby="care-time-title">
       <span className="care-step">02 · YOUR TIME</span>
       <h2 id="care-time-title">Choose a day and time.</h2>
+      <fieldset className="care-mode" disabled={uncertain}>
+        <legend>What would you like to do?</legend>
+        {(['APPOINTMENT', 'WAITLIST'] as const).map((value) => (
+          <label key={value}>
+            <input
+              type="radio"
+              name="booking-mode"
+              value={value}
+              checked={mode === value}
+              onChange={() => {
+                onEdit?.();
+                setMode(value);
+                setSelected('');
+              }}
+            />
+            {value === 'APPOINTMENT' ? 'Book appointment' : 'Join waitlist'}
+          </label>
+        ))}
+      </fieldset>
+      {waiting && (
+        <p className="care-meta">
+          A waitlist entry is not a confirmed appointment. Enrollment requires
+          an occupied time at least 48 hours ahead and your explicit consent.
+        </p>
+      )}
       <BookingCalendar
         value={date}
-        minimum={dateInZone(new Date(), clinic?.clinicTimezone || 'UTC')}
-        disabled={!doctor || uncertain}
+        month={month}
+        minimum={
+          minimum || dateInZone(new Date(), clinic?.clinicTimezone || 'UTC')
+        }
+        availableDates={availableDates}
+        loading={availabilityLoading}
+        disabled={!doctor || uncertain || !!error}
+        unavailableLabel={
+          waiting ? 'no eligible waitlist times' : 'no available appointments'
+        }
+        onMonthChange={(value) => {
+          onEdit?.();
+          setMonth(value);
+          setDate('');
+          setSelected('');
+        }}
         onChange={(value) => {
           onEdit?.();
           setDate(value);
@@ -146,58 +202,56 @@ export function AppointmentTimeSelection({
       />
       <p className="care-meta">
         Times are shown in {clinic?.clinicTimezone || 'the clinic timezone'}.
-        Each visit lasts 30 minutes. Weekday hours are 9:00 AM–5:00 PM, with
-        lunch from 12:00–1:30 PM.
+        Each visit lasts 30 minutes.
       </p>
       {loading === 'times' ? (
-        <p role="status">Checking available times…</p>
+        <p role="status">Checking available dates and times…</p>
       ) : !doctor ? (
         <p>Choose a care team to see times.</p>
-      ) : !slots.length && !error ? (
-        <p>No appointment times are listed for this day. Try another date.</p>
+      ) : !error && !availableDates.length ? (
+        <p role="status">
+          {paused
+            ? 'Waitlist enrollment is currently unavailable for these times.'
+            : waiting
+              ? 'No eligible waitlist times this month. Try another month or specialty.'
+              : 'No available appointments this month. Try another month or specialty.'}
+        </p>
+      ) : !error && !slots.length ? (
+        <p role="status">
+          {waiting
+            ? 'Choose a date with eligible waitlist times.'
+            : 'Choose an available date to see appointment times.'}
+        </p>
       ) : null}
-      <fieldset className="care-slots" disabled={uncertain}>
-        <legend>Appointment times</legend>
-        {slots.map((row) => {
-          const eligible =
-            row.state === 'AVAILABLE' ||
-            (row.state === 'OCCUPIED' && row.canJoinWaitlist);
-          return (
-            <label
-              key={row.startsAt}
-              className={`care-slot care-slot--${row.state.toLowerCase()} ${selected === row.startsAt ? 'is-selected' : ''}`}
-            >
-              <input
-                type="radio"
-                name="appointment-time"
-                value={row.startsAt}
-                checked={selected === row.startsAt}
-                disabled={!eligible}
-                onChange={() => {
-                  onEdit?.();
-                  setSelected(row.startsAt);
-                }}
-              />
-              <strong>
-                {timeLabel(row.startsAt, row.clinicTimezone, false)}
-              </strong>
-              <span>
-                {row.state === 'AVAILABLE'
-                  ? 'Book'
-                  : row.state === 'UNAVAILABLE'
-                    ? 'Unavailable'
-                    : row.canJoinWaitlist
-                      ? 'Join waitlist'
-                      : 'Occupied'}
-              </span>
-            </label>
-          );
-        })}
+      <fieldset
+        className="care-slots"
+        disabled={uncertain || !!loading || !!error}
+      >
+        <legend>
+          {waiting ? 'Eligible waitlist times' : 'Available appointment times'}
+        </legend>
+        {slots.map((row) => (
+          <label
+            key={row.startsAt}
+            className={`care-slot care-slot--${row.state.toLowerCase()} ${selected === row.startsAt ? 'is-selected' : ''}`}
+          >
+            <input
+              type="radio"
+              name="appointment-time"
+              value={row.startsAt}
+              checked={selected === row.startsAt}
+              onChange={() => {
+                onEdit?.();
+                setSelected(row.startsAt);
+              }}
+            />
+            <strong>
+              {timeLabel(row.startsAt, row.clinicTimezone, false)}
+            </strong>
+            <span>{waiting ? 'Join waitlist' : 'Book'}</span>
+          </label>
+        ))}
       </fieldset>
-      <p className="care-meta">
-        Waitlists are for an occupied, exact doctor/time slot at least 48 hours
-        ahead. Inside 48 hours, openings are booked manually.
-      </p>
       <Button
         disabled={!doctor || uncertain || loading === 'times'}
         onClick={() => setRetry((value) => value + 1)}

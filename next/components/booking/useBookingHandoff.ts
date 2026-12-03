@@ -15,6 +15,7 @@ export function useBookingHandoff({
 }) {
   const {
     reviewRequested,
+    mode,
     linkedTarget,
     linkedKey,
     clinic,
@@ -31,7 +32,12 @@ export function useBookingHandoff({
   const key = linkedKey || 'invalid';
   let message = '';
   let ready = false;
-  if (reviewRequested && !handled.current.has(key) && !blocked) {
+  if (
+    reviewRequested &&
+    mode === 'APPOINTMENT' &&
+    !handled.current.has(key) &&
+    !blocked
+  ) {
     if (!linkedTarget)
       message =
         'This appointment link is invalid. Choose a doctor, date and time to continue.';

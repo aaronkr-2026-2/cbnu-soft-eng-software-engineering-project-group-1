@@ -11,16 +11,26 @@ export function monthRange(month: string, minimum: string) {
     toDate: days[days.length - 1],
   };
 }
-// Availability is authoritative from Nest; do not infer it from office hours.
-export function bookableDays(slots: Slot[], timezone: string, now: number) {
+export type AvailabilityMode = 'APPOINTMENT' | 'WAITLIST';
+export function eligibleSlot(slot: Slot, mode: AvailabilityMode, now: number) {
+  const start = Date.parse(slot.startsAt);
+  if (!Number.isFinite(start) || start <= now) return false;
+  return mode === 'APPOINTMENT'
+    ? slot.state === 'AVAILABLE'
+    : slot.state === 'OCCUPIED' &&
+        slot.canJoinWaitlist === true &&
+        start - now >= 48 * 3600000;
+}
+// Availability and enrollment gates come from Nest; do not infer office hours.
+export function eligibleSlotDays(
+  slots: Slot[],
+  timezone: string,
+  now: number,
+  mode: AvailabilityMode = 'APPOINTMENT',
+) {
   const dates = new Map<string, Slot[]>();
   for (const slot of slots) {
-    if (
-      slot.state !== 'AVAILABLE' ||
-      !Number.isFinite(Date.parse(slot.startsAt)) ||
-      Date.parse(slot.startsAt) <= now
-    )
-      continue;
+    if (!eligibleSlot(slot, mode, now)) continue;
     const date = dateInZone(new Date(slot.startsAt), timezone);
     const entries = dates.get(date) || [];
     entries.push(slot);
@@ -29,4 +39,7 @@ export function bookableDays(slots: Slot[], timezone: string, now: number) {
   for (const entries of dates.values())
     entries.sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   return dates;
+}
+export function bookableDays(slots: Slot[], timezone: string, now: number) {
+  return eligibleSlotDays(slots, timezone, now);
 }

@@ -1349,3 +1349,45 @@ final screenshot instead of judging a transitional frame.
 
 **One decision I can explain without AI:** A profile link may open a freshly
 checked review, but only an explicit confirmation may send the booking request.
+
+## FI-13 Step 2 — monthly booking and waitlist modes — 2026-12-03
+
+**Tool(s) used:** Codex, source/reference/installed-doc review, apply_patch, Yarn,
+TypeScript, Node tests, isolated production build and Chrome against real Nest and
+owned replica MongoDB. Test faults/flags stayed inside the disposable fixture.
+
+**What I asked for:** Implement Step2 of the refined booking journey in the next
+worktree, preserving backend/shared records in their own worktree.
+
+**Pre-planning:** I checked Step1 source and clean Next state, existing dirty shared
+backend records, profile availability helpers and public slot/flag contracts.
+
+**Planning:** I kept draft selection separate from keyed monthly results, shared
+eligibility/date-grid logic with profiles, and kept explicit appointment/waitlist
+choices. Nest remains the authority for availability and final writes.
+
+**Implementation process:** I added monthly read/selection composition, mode-aware
+eligible dates/times, stale/read-error suppression, cutoff clock and shared keyboard
+calendar; adapted meaningful handoff tests to the composed state and added7tests.
+All256tests/types/isolatedbuild pass. Real API/Chrome covers full/closed/held and48h
+rules, mode/consent reset, paused enrollment, specialty edits, read outage/retry,
+keyboard/390px month navigation and one explicit ACTIVE waitlist plus one explicit
+CONFIRMED visit. Profile handoff regression passes. Screenshot inspected; fixture
+cleaned. No sprint covers this date; Steps3–4 and rollout remain pending.
+
+**What I kept as-is:** Backend source/API/configuration, booking conflicts,
+Keep/Replace, action consent and uncertain-write reconciliation, dependencies,
+main checkout and prior backend documentation changes. No Git mutations/deploy.
+
+**What I changed or rejected, and why:** I removed duplicate profile date-grid code,
+kept full dates disabled in booking mode while exposing eligible dates in waitlist
+mode, and used server eligibility rather than inferred office hours or enrollment.
+
+**Something the AI got wrong that I had to catch:** An existing handoff test caught
+that the first monthly snapshot key omitted exact-link/review intent; I added those
+inputs so changed entry links abort old reads. I corrected a quoted selector in the
+temporary Chrome probe; production UI was unaffected. I also reran a test command
+from the correct application directory after a path-only failure.
+
+**One decision I can explain without AI:** A full day can be unavailable to book
+but still offer an eligible waitlist; separate modes make that distinction explicit.

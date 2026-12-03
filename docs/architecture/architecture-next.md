@@ -1276,3 +1276,46 @@ Owned processes/database were cleaned; production deployment and real Google
 provider handoff remain unverified. Temporary evidence:
 `/private/tmp/medconnect-fi13-step1-evidence.json` and
 `/private/tmp/medconnect-fi13-step1-mobile.png`.
+
+## Monthly booking and waitlist availability — FI-13 Step 2, December 3, 2026
+
+`useBookingSelection` now owns a booking draft (care team, specialty, month, date,
+mode and selected instant). `useBookingSlots` composes it with one read-only month
+snapshot and derived eligibility/selection. `BookPage` combines these values for
+the existing presentation/actions. Data transport remains the existing public
+`availableSlots` GraphQL adapter; Nest still owns final scheduling, conflicts and
+waitlist enrollment enforcement. No backend application/schema/API change.
+
+Monthly snapshots are keyed by care team, specialty, month, mode, retry, timezone,
+clinic-local current day and exact-link/review intent. Key mismatches hide old
+results immediately; cleanup aborts obsolete reads. Dates within the current month
+reuse its completed response. `monthRange` clips past dates and respects31inclusive
+days. A30-second clock removes expired times and waitlist times crossing48hours;
+midnight invalidates the read. Read failures expose retry and disable unknown dates.
+
+`eligibleSlotDays` is shared by profiles and booking. Appointment mode enables only
+future AVAILABLE times. Explicit waitlist mode enables only OCCUPIED times with
+server `canJoinWaitlist:true` still at least48hours ahead. Holds never enable either
+mode; closed dates are absent. Paused enrollment stays unavailable. Switching mode,
+month, doctor, specialty or date clears incompatible selection; a new review resets
+consent. No switch automatically submits, replaces or reuses an old acknowledgement.
+
+`BookingCalendar` is now the shared availability-aware grid for profiles and `/book`.
+It supports roving focus among enabled dates and Page Up/Down month navigation,
+including heading focus when a newly loaded month has no eligible date. Loading,
+full/closed/past and ineligible dates are disabled. Profile calendars continue to
+show appointments only. Step1's profile review opt-in and uncertain-request guard
+remain; actual mutations and reconciliation still live in `useCareAction`.
+
+All256Next tests (7new), typecheck and isolated production build pass. Real Next/
+Nest/owned replica MongoDB in Chrome verifies full/closed/held/near-date rules,
+explicit waitlist mode, selected-time/consent reset, one ACTIVE enrollment with no
+appointment, one separately confirmed appointment, specialty changes, intercepted
+availability-read failures/retry, runtime-disabled enrollment, cached date changes,
+31-day navigation, PageDown focus, profile review regression and390px layout.
+Browser timezone was Los Angeles. Screenshot visually inspected; no overflow or
+runtime application exceptions in the final run. Owned processes/database cleaned.
+Temporary evidence: `/private/tmp/medconnect-fi13-step2-evidence.json`,
+`/private/tmp/medconnect-fi13-step2-mobile.png` and
+`/private/tmp/medconnect-fi13-step2-tests.log`. Production is unverified; richer
+review/receipt controls and whole-journey acceptance remain Steps3–4.

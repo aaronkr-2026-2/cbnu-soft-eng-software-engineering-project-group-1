@@ -127,6 +127,32 @@
       grid-column: 1/-1;
     }
   }
+  .care-mode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    legend {
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    label:not(.care-slot) {
+      flex-direction: row;
+      align-items: center;
+      padding: 0.75rem;
+      border: 1px solid v.$borderColor;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      &:has(input:checked) {
+        border-color: v.$primary;
+        background: rgba(v.$primary, 0.05);
+      }
+      &:focus-within {
+        outline: 2px solid v.$primary;
+        outline-offset: 2px;
+      }
+    }
+  }
   label:not(.care-slot),
   .care-toolbar label {
     display: flex;

@@ -75,7 +75,9 @@ Coordinated branch integration and production deployment remain pending.
 - `/book`: clinic, doctor, specialty, visual month calendar and real 30-minute slot
   selection; review and immediate appointment confirmation or waitlist enrollment. Profile-selected
   appointments preserve their time through sign-in/signup and open verified review
-  once, with booking progress; confirmation remains an explicit action.
+  once, with booking progress; confirmation remains an explicit action. Monthly
+  availability disables full/closed dates for appointments. Separate waitlist mode
+  shows only eligible occupied times and requires fresh consent at review.
 - `/appointments`: patient-scoped paginated visits/history, status filters,
   fresh details, cancellation, and replacement links.
 - `/waitlist`: patient-scoped paginated entries, status filters, queue position,

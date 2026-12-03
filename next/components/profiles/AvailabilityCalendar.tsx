@@ -1,13 +1,10 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Alert, Button, MenuItem, TextField } from '@mui/material';
 import type { PublicMember } from '../../libs/api/public-members';
 import { dateInZone, label, timeLabel } from '../../libs/booking';
-import {
-  calendarDate,
-  monthDays,
-  shiftMonth,
-} from '../../libs/booking-calendar';
+import { calendarDate } from '../../libs/booking-calendar';
+import { BookingCalendar } from '../booking/BookingCalendar';
 import { bookableDays } from '../../libs/profile-availability';
 import { useProfileAvailability } from '../../libs/hooks/useProfileAvailability';
 import { slotBookingLink } from '../../libs/notification';
@@ -50,10 +47,6 @@ function Calendar({
   const [month, setMonth] = useState(() => minimum.slice(0, 7));
   const [specialty, setSpecialty] = useState(doctor.doctorSpecializations![0]);
   const [selection, setSelection] = useState({ key: '', date: '' });
-  const [focused, setFocused] = useState('');
-  const buttons = useRef(new Map<string, HTMLButtonElement>());
-  const heading = useId(),
-    help = useId();
   const { slots, loading, error, refresh } = useProfileAvailability(
     clinic._id,
     doctor._id,
@@ -77,12 +70,6 @@ function Calendar({
     enabled.includes(selection.date)
       ? selection.date
       : '';
-  const tabDate = enabled.includes(focused) ? focused : selected || enabled[0];
-  const monthLabel = new Intl.DateTimeFormat('en', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(calendarDate(`${month}-01`));
   const dateLabel = (day: string) =>
     new Intl.DateTimeFormat('en', {
       weekday: 'long',
@@ -91,30 +78,6 @@ function Calendar({
       year: 'numeric',
       timeZone: 'UTC',
     }).format(calendarDate(day));
-  function keyboard(event: KeyboardEvent<HTMLButtonElement>, day: string) {
-    const index = enabled.indexOf(day);
-    let next: string | undefined;
-    if (event.key === 'ArrowLeft') next = enabled[index - 1];
-    else if (event.key === 'ArrowRight') next = enabled[index + 1];
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-      const target =
-        calendarDate(day).getTime() +
-        (event.key === 'ArrowUp' ? -7 : 7) * 86400000;
-      next =
-        event.key === 'ArrowUp'
-          ? enabled
-              .filter((value) => calendarDate(value).getTime() <= target)
-              .at(-1)
-          : enabled.find((value) => calendarDate(value).getTime() >= target);
-    } else if (event.key === 'Home') next = enabled[0];
-    else if (event.key === 'End') next = enabled.at(-1);
-    else return;
-    event.preventDefault();
-    if (next) {
-      setFocused(next);
-      buttons.current.get(next)?.focus();
-    }
-  }
   return (
     <section
       className="profile-panel profile-availability"
@@ -140,88 +103,16 @@ function Calendar({
           </MenuItem>
         ))}
       </TextField>
-      <div className="care-calendar">
-        <div className="care-calendar__heading">
-          <button
-            type="button"
-            aria-label="Previous month"
-            disabled={month <= minimum.slice(0, 7)}
-            onClick={() => setMonth(shiftMonth(`${month}-01`, -1).slice(0, 7))}
-          >
-            ‹
-          </button>
-          <h3 id={heading}>{monthLabel}</h3>
-          <button
-            type="button"
-            aria-label="Next month"
-            onClick={() => setMonth(shiftMonth(`${month}-01`, 1).slice(0, 7))}
-          >
-            ›
-          </button>
-        </div>
-        <table
-          role="grid"
-          aria-labelledby={heading}
-          aria-describedby={help}
-          aria-busy={loading}
-        >
-          <thead>
-            <tr>
-              {[
-                'Sunday',
-                'Monday',
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-              ].map((day) => (
-                <th key={day} scope="col" abbr={day}>
-                  {day.slice(0, 2)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {monthDays(month).map((week, row) => (
-              <tr key={row}>
-                {week.map((day, col) => (
-                  <td
-                    key={day || `empty-${col}`}
-                    aria-selected={day ? selected === day : undefined}
-                  >
-                    {day && (
-                      <button
-                        type="button"
-                        ref={(element) => {
-                          if (element) buttons.current.set(day, element);
-                          else buttons.current.delete(day);
-                        }}
-                        disabled={loading || !!error || !enabled.includes(day)}
-                        tabIndex={
-                          !loading && !error && day === tabDate ? 0 : -1
-                        }
-                        aria-label={`${dateLabel(day)}${!loading && !error && !enabled.includes(day) ? ', no available appointments' : ''}`}
-                        aria-current={day === minimum ? 'date' : undefined}
-                        className={day === selected ? 'is-selected' : undefined}
-                        onFocus={() => setFocused(day)}
-                        onKeyDown={(event) => keyboard(event, day)}
-                        onClick={() => setSelection({ key, date: day })}
-                      >
-                        {Number(day.slice(-2))}
-                      </button>
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p id={help} className="care-meta">
-        Full, closed and past dates are disabled. Use arrow keys to move between
-        available dates and Enter or Space to select.
-      </p>
+      <BookingCalendar
+        value={selected}
+        minimum={minimum}
+        month={month}
+        onMonthChange={setMonth}
+        availableDates={enabled}
+        loading={loading}
+        disabled={!!error}
+        onChange={(date) => setSelection({ key, date })}
+      />
       {loading && <p role="status">Checking available dates…</p>}
       {error && (
         <Alert

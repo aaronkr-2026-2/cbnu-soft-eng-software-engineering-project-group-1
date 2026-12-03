@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { NextRouter } from 'next/router';
-import type { Slot } from '../../types/booking';
+import type { AvailabilityMode } from '../../libs/profile-availability';
+import type { useBookingSlots } from './useBookingSlots';
 import { publicMember } from '../../libs/api/booking';
 import { fetchMembers, type PublicMember } from '../../libs/api/public-members';
-import { dateInZone, idPattern, sameTarget } from '../../libs/booking';
+import { dateInZone, idPattern } from '../../libs/booking';
 import { workingDate } from '../../libs/booking-calendar';
 import { linkedBookingTarget } from '../../libs/notification';
 
@@ -12,9 +13,6 @@ export function useBookingSelection(router: NextRouter) {
   const linkedKey = linkedTarget
     ? `${linkedTarget.doctorId}:${linkedTarget.clinicId}:${linkedTarget.specialty}:${linkedTarget.startsAt}`
     : '';
-  const appliedTarget = useRef('');
-  const [linkedChecked, setLinkedChecked] = useState(false);
-  const [checkedSlotsKey, setCheckedSlotsKey] = useState('');
   const [doctorsLoadedFor, setDoctorsLoadedFor] = useState('');
   const reviewRequested = router.query.review === '1';
   const [clinics, setClinics] = useState<PublicMember[]>([]),
@@ -22,17 +20,17 @@ export function useBookingSelection(router: NextRouter) {
     [clinicId, setClinicId] = useState(''),
     [doctorId, setDoctorId] = useState(''),
     [specialty, setSpecialty] = useState(''),
-    [date, setDate] = useState('');
-  const [slots, setSlots] = useState<Slot[]>([]),
-    [selected, setSelected] = useState(''),
+    [date, setDate] = useState(''),
+    [month, setMonth] = useState(''),
+    [mode, setMode] = useState<AvailabilityMode>('APPOINTMENT');
+  const [selected, setSelected] = useState(''),
     [loading, setLoading] = useState('clinics'),
     [error, setError] = useState(''),
     [retry, setRetry] = useState(0),
     [directoryRetry, setDirectoryRetry] = useState(0);
   const previousClinic = useRef('');
   useEffect(() => {
-    appliedTarget.current = '';
-    setLinkedChecked(false);
+    setMode('APPOINTMENT');
     if (linkedTarget) {
       setClinicId(linkedTarget.clinicId);
       setDoctorId(linkedTarget.doctorId);
@@ -43,12 +41,7 @@ export function useBookingSelection(router: NextRouter) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [linkedKey, reviewRequested]);
   const clinic = clinics.find((row) => row._id === clinicId),
-    doctor = doctors.find((row) => row._id === doctorId),
-    slot = slots.find(
-      (row) =>
-        row.startsAt === selected &&
-        sameTarget(row, { clinicId, doctorId, specialty, startsAt: selected }),
-    );
+    doctor = doctors.find((row) => row._id === doctorId);
   useEffect(() => {
     if (!router.isReady) return;
     const controller = new AbortController();
@@ -90,7 +83,6 @@ export function useBookingSelection(router: NextRouter) {
       setDoctors([]);
       setDoctorId('');
       setSpecialty('');
-      setSlots([]);
       setSelected('');
       previousClinic.current = clinicId;
     }
@@ -161,10 +153,19 @@ export function useBookingSelection(router: NextRouter) {
           clinic.clinicTimezone,
         );
         // Exact-slot links retain their date so a closed target is explained.
-        setDate(
+        const initialDate =
           linkedTarget?.clinicId === clinicId
             ? targetDate
-            : workingDate(targetDate),
+            : workingDate(targetDate);
+        setDate(initialDate);
+        const currentMonth = dateInZone(
+          new Date(),
+          clinic.clinicTimezone,
+        ).slice(0, 7);
+        setMonth(
+          initialDate.slice(0, 7) < currentMonth
+            ? currentMonth
+            : initialDate.slice(0, 7),
         );
       } catch {
         setDate('');
@@ -176,6 +177,9 @@ export function useBookingSelection(router: NextRouter) {
     linkedTarget?.startsAt,
     linkedTarget?.clinicId,
   ]);
+  useEffect(() => {
+    setSelected('');
+  }, [clinicId, doctorId, specialty, date, month, mode]);
   return {
     clinics,
     doctors,
@@ -183,34 +187,32 @@ export function useBookingSelection(router: NextRouter) {
     doctorId,
     specialty,
     date,
-    slots,
+    month,
+    mode,
     selected,
     loading,
     error,
     retry,
     linkedTarget,
     linkedKey,
-    linkedChecked,
-    checkedSlotsKey,
     doctorsLoadedFor,
     reviewRequested,
-    appliedTarget,
     clinic,
     doctor,
-    slot,
     setClinicId,
     setDoctorId,
     setSpecialty,
     setDate,
-    setSlots,
+    setMonth,
+    setMode,
     setSelected,
     setLoading,
     setError,
     setRetry,
     setDirectoryRetry,
-    setLinkedChecked,
-    setCheckedSlotsKey,
   };
 }
 
-export type BookingSelection = ReturnType<typeof useBookingSelection>;
+export type BookingDraft = ReturnType<typeof useBookingSelection>;
+export type BookingSelection = BookingDraft &
+  ReturnType<typeof useBookingSlots>;

@@ -1,57 +1,67 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import {
   calendarDate,
-  isWorkingDate,
-  workingDate,
   monthDays,
-  shiftDay,
   shiftMonth,
 } from '../../libs/booking-calendar';
 
-// Adapted from MediBridge's month-header/weekday/date-grid presentation. Slot
-// fetching stays in BookPage; this component only chooses a clinic-local date.
+// Shared availability-aware date grid. Nest-backed callers supply enabled dates.
 export function BookingCalendar({
   value,
   minimum,
   disabled,
   onChange,
+  month: controlledMonth,
+  onMonthChange,
+  availableDates = [],
+  loading = false,
+  unavailableLabel = 'no available appointments',
 }: {
   value: string;
   minimum: string;
   disabled: boolean;
   onChange: (date: string) => void;
+  month?: string;
+  onMonthChange?: (month: string) => void;
+  availableDates?: readonly string[];
+  loading?: boolean;
+  unavailableLabel?: string;
 }) {
-  const [month, setMonth] = useState(value.slice(0, 7));
+  const [localMonth, setLocalMonth] = useState(
+    value.slice(0, 7) || minimum.slice(0, 7),
+  );
   const [focused, setFocused] = useState(value);
-  const focusRequested = useRef(false);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
+  const heading = useRef<HTMLHeadingElement>(null);
+  const pendingFocus = useRef<1 | -1 | null>(null);
   const headingId = useId(),
     helpId = useId();
-  useEffect(() => {
-    setMonth(value.slice(0, 7));
-    setFocused(value);
-  }, [value]);
-  useEffect(() => {
-    if (focusRequested.current) {
-      buttons.current.get(focused)?.focus();
-      focusRequested.current = false;
-    }
-  }, [month, focused]);
-  if (!month) return <p>Choose a care team to see the calendar.</p>;
-  const weeks = monthDays(month);
-  const enabledDays = weeks
-    .flat()
-    .filter((day): day is string => !!day && day >= minimum && isWorkingDate(day));
-  const tabDate = enabledDays.includes(focused)
+  const month = controlledMonth ?? localMonth;
+  const enabled =
+    !disabled && !loading
+      ? [...availableDates]
+          .filter((day) => day.startsWith(month) && day >= minimum)
+          .sort()
+      : [];
+  const tabDate = enabled.includes(focused)
     ? focused
-    : enabledDays.includes(value)
+    : enabled.includes(value)
       ? value
-      : enabledDays[0];
-  const monthLabel = new Intl.DateTimeFormat('en', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(calendarDate(`${month}-01`));
+      : enabled[0];
+  useEffect(() => {
+    if (controlledMonth === undefined && value)
+      setLocalMonth(value.slice(0, 7));
+  }, [value, controlledMonth]);
+  useEffect(() => {
+    if (loading || pendingFocus.current === null) return;
+    const date = pendingFocus.current === 1 ? enabled[0] : enabled.at(-1);
+    pendingFocus.current = null;
+    if (date) {
+      setFocused(date);
+      buttons.current.get(date)?.focus();
+    } else heading.current?.focus();
+  }, [month, loading, enabled.join(',')]);
+  if (!month) return <p>Choose a care team to see the calendar.</p>;
   const fullDate = (day: string) =>
     new Intl.DateTimeFormat('en', {
       weekday: 'long',
@@ -60,32 +70,46 @@ export function BookingCalendar({
       day: 'numeric',
       timeZone: 'UTC',
     }).format(calendarDate(day));
-  function navigate(months: number) {
-    const next = shiftMonth(`${month}-01`, months).slice(0, 7);
-    setMonth(next);
+  const monthLabel = new Intl.DateTimeFormat('en', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(calendarDate(`${month}-01`));
+  function navigate(direction: 1 | -1, keyboard = false) {
+    const next = shiftMonth(`${month}-01`, direction).slice(0, 7);
+    if (disabled || next < minimum.slice(0, 7)) return;
+    if (keyboard) pendingFocus.current = direction;
+    if (onMonthChange) onMonthChange(next);
+    else setLocalMonth(next);
   }
   function keyDown(event: KeyboardEvent<HTMLButtonElement>, day: string) {
-    const weekday = calendarDate(day).getUTCDay();
-    const moves: Record<string, () => string> = {
-      ArrowLeft: () => shiftDay(day, -1),
-      ArrowRight: () => shiftDay(day, 1),
-      ArrowUp: () => shiftDay(day, -7),
-      ArrowDown: () => shiftDay(day, 7),
-      Home: () => shiftDay(day, 1 - weekday),
-      End: () => shiftDay(day, 5 - weekday),
-      PageUp: () => shiftMonth(day, -1),
-      PageDown: () => shiftMonth(day, 1),
-    };
-    if (!moves[event.key]) return;
+    if (event.key === 'PageUp' || event.key === 'PageDown') {
+      event.preventDefault();
+      navigate(event.key === 'PageUp' ? -1 : 1, true);
+      return;
+    }
+    const index = enabled.indexOf(day);
+    let next: string | undefined;
+    if (event.key === 'ArrowLeft') next = enabled[index - 1];
+    else if (event.key === 'ArrowRight') next = enabled[index + 1];
+    else if (event.key === 'Home') next = enabled[0];
+    else if (event.key === 'End') next = enabled.at(-1);
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      const target =
+        calendarDate(day).getTime() +
+        (event.key === 'ArrowUp' ? -7 : 7) * 86400000;
+      next =
+        event.key === 'ArrowUp'
+          ? enabled
+              .filter((value) => calendarDate(value).getTime() <= target)
+              .at(-1)
+          : enabled.find((value) => calendarDate(value).getTime() >= target);
+    } else return;
     event.preventDefault();
-    const direction = ['ArrowLeft', 'ArrowUp', 'Home', 'PageUp'].includes(event.key)
-      ? -1
-      : 1;
-    const next = workingDate(moves[event.key](), direction);
-    if (next < minimum || disabled) return;
-    focusRequested.current = true;
-    setFocused(next);
-    setMonth(next.slice(0, 7));
+    if (next) {
+      setFocused(next);
+      buttons.current.get(next)?.focus();
+    }
   }
   return (
     <section className="care-calendar" aria-label="Choose clinic-local date">
@@ -98,7 +122,7 @@ export function BookingCalendar({
         >
           ‹
         </button>
-        <h3 id={headingId} aria-live="polite">
+        <h3 id={headingId} ref={heading} tabIndex={-1} aria-live="polite">
           {monthLabel}
         </h3>
         <button
@@ -110,7 +134,12 @@ export function BookingCalendar({
           ›
         </button>
       </div>
-      <table role="grid" aria-labelledby={headingId} aria-describedby={helpId}>
+      <table
+        role="grid"
+        aria-labelledby={headingId}
+        aria-describedby={helpId}
+        aria-busy={loading}
+      >
         <thead>
           <tr>
             {[
@@ -129,12 +158,14 @@ export function BookingCalendar({
           </tr>
         </thead>
         <tbody>
-          {weeks.map((week, index) => (
-            <tr key={index}>
-              {week.map((day, index) => (
+          {monthDays(month).map((week, row) => (
+            <tr key={row}>
+              {week.map((day, col) => (
                 <td
-                  key={day || `empty-${index}`}
-                  aria-selected={day ? day === value : undefined}
+                  key={day || `empty-${col}`}
+                  aria-selected={
+                    day ? enabled.includes(day) && day === value : undefined
+                  }
                 >
                   {day && (
                     <button
@@ -143,11 +174,15 @@ export function BookingCalendar({
                         if (element) buttons.current.set(day, element);
                         else buttons.current.delete(day);
                       }}
-                      disabled={disabled || day < minimum || !isWorkingDate(day)}
-                      tabIndex={!disabled && day === tabDate ? 0 : -1}
-                      aria-label={fullDate(day)}
+                      disabled={!enabled.includes(day)}
+                      tabIndex={day === tabDate ? 0 : -1}
+                      aria-label={`${fullDate(day)}${!loading && !enabled.includes(day) ? `, ${unavailableLabel}` : ''}`}
                       aria-current={day === minimum ? 'date' : undefined}
-                      className={day === value ? 'is-selected' : undefined}
+                      className={
+                        day === value && enabled.includes(day)
+                          ? 'is-selected'
+                          : undefined
+                      }
                       onFocus={() => setFocused(day)}
                       onKeyDown={(event) => keyDown(event, day)}
                       onClick={() => onChange(day)}
@@ -162,12 +197,13 @@ export function BookingCalendar({
         </tbody>
       </table>
       <p className="care-meta care-calendar__selection" role="status">
-        Selected date: {value ? fullDate(value) : 'Choose a day'}
+        Selected date:{' '}
+        {enabled.includes(value) ? fullDate(value) : 'Choose an available day'}
       </p>
       <p className="care-meta" id={helpId}>
-        Use arrow keys to move between days and Enter or Space to select.
-        Saturdays and Sundays are non-working days. Available times load after
-        you choose a weekday.
+        Dates without eligible times are disabled. Use arrow keys to move
+        between available dates and Enter or Space to select. Page Up and Page
+        Down change month.
       </p>
     </section>
   );

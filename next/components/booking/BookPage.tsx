@@ -31,8 +31,8 @@ export function BookPage() {
 }
 function BookingForm() {
   const router = useRouter();
-  const selection = useBookingSelection(router);
-  useBookingSlots(selection);
+  const draft = useBookingSelection(router);
+  const selection = { ...draft, ...useBookingSlots(draft) };
   const source = useReplacementSource(router, selection.retry);
   const {
     slot,
@@ -76,7 +76,7 @@ function BookingForm() {
       }
       outcome={bookingOutcomeLabel(
         receipt,
-        action?.kind === 'WAITLIST' || slot?.state === 'OCCUPIED',
+        action?.kind === 'WAITLIST' || selection.mode === 'WAITLIST',
       )}
     />
   );
