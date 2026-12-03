@@ -180,6 +180,9 @@ export class MemberService implements OnModuleInit {
     clinicTimezone: 1,
     doctorClinicStatus: 1,
     doctorSpecializations: 1,
+    doctorEducation: 1,
+    doctorLanguages: 1,
+    doctorExperienceYears: 1,
   };
 
   async listClinics(): Promise<MemberProfile[]> {
@@ -922,6 +925,9 @@ export class MemberService implements OnModuleInit {
       'memberImage',
       'memberAddress',
       'memberDesc',
+      'doctorEducation',
+      'doctorLanguages',
+      'doctorExperienceYears',
       'clinicName',
       'location',
     ] as const) {
@@ -1005,6 +1011,16 @@ export class MemberService implements OnModuleInit {
       (input.clinicName !== undefined || input.location !== undefined)
     )
       throw new BadRequestException('Clinic fields require a clinic account');
+
+    if (
+      member.memberType !== MemberType.DOCTOR &&
+      (input.doctorEducation !== undefined ||
+        input.doctorLanguages !== undefined ||
+        input.doctorExperienceYears !== undefined)
+    )
+      throw new BadRequestException(
+        'Doctor background requires a doctor account',
+      );
 
     const changePassword = await this.validateProfilePasswordChange(member, input);
     const update = await this.buildProfileUpdate(input, changePassword);

@@ -25,6 +25,9 @@ export class Member {
   doctorClinicStatus?: DoctorClinicStatus;
   @Field(() => [DoctorSpecialization], { nullable: true })
   doctorSpecializations?: DoctorSpecialization[];
+  @Field(() => String, { nullable: true }) doctorEducation?: string;
+  @Field(() => [String], { nullable: true }) doctorLanguages?: string[];
+  @Field(() => Int, { nullable: true }) doctorExperienceYears?: number;
 }
 
 // Private fields are available only through authenticated self-profile operations.

@@ -56,6 +56,9 @@ export type MemberProfile = Pick<
   | 'clinicTimezone'
   | 'doctorClinicStatus'
   | 'doctorSpecializations'
+  | 'doctorEducation'
+  | 'doctorLanguages'
+  | 'doctorExperienceYears'
 >;
 
 export type MemberSelfProfile = MemberProfile &

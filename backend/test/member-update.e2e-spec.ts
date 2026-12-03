@@ -69,11 +69,15 @@ describe('updateMember GraphQL', () => {
       return value === null ? actual == null : String(actual) === String(value);
     });
   const query = <T>(fn: () => T | Promise<T>) => {
+    let lean = false;
     const chain = {
       select: () => chain,
       session: () => chain,
-      lean: () => chain,
-      exec: async () => fn(),
+      lean: () => { lean = true; return chain; },
+      exec: async () => {
+        const value = await fn();
+        return lean && value instanceof Member ? value.toObject() : value;
+      },
     };
     return chain;
   };
@@ -425,6 +429,59 @@ describe('updateMember GraphQL', () => {
     expect(await verifyPassword(oldPassword, rows[0].memberPassword)).toBe(
       true,
     );
+  });
+  it('saves doctor background, returns it publicly, and clears optional details', async () => {
+    owner.memberType = MemberType.DOCTOR;
+    owner.clinicId = new Types.ObjectId();
+    owner.doctorSpecializations = ['DENTIST'] as MemberDocument['doctorSpecializations'];
+    owner.professionalLicenseNumber = 'PROFILE-TEST';
+    const fields = 'doctorEducation doctorLanguages doctorExperienceYears';
+    const result = await update({
+      doctorEducation: '  Medical degree, Example University  ',
+      doctorLanguages: [' Korean ', 'English'],
+      doctorExperienceYears: 12,
+    }, token, `member { ${fields} } requiresLogin imageCleanupPending`);
+    expect(result.body.errors).toBeUndefined();
+    expect(result.body.data.updateMember.member).toEqual({
+      doctorEducation: 'Medical degree, Example University',
+      doctorLanguages: ['Korean', 'English'],
+      doctorExperienceYears: 12,
+    });
+    const publicRead = await request(app.getHttpServer()).post('/graphql').send({
+      query: `query($id: ID!) { getMember(id: $id) { ${fields} } }`,
+      variables: { id: String(owner._id) },
+    });
+    expect(publicRead.body.errors).toBeUndefined();
+    expect(publicRead.body.data.getMember).toEqual(result.body.data.updateMember.member);
+    const cleared = await update({ doctorEducation: '', doctorLanguages: [], doctorExperienceYears: null }, token, `member { ${fields} }`);
+    expect(cleared.body.errors).toBeUndefined();
+    expect(cleared.body.data.updateMember.member).toEqual({ doctorEducation: '', doctorLanguages: [], doctorExperienceYears: null });
+  });
+
+  it.each([
+    { doctorEducation: 'Profile' },
+    { doctorLanguages: ['Korean'] },
+    { doctorExperienceYears: 0 },
+  ])('rejects doctor background writes from a patient: %j', async (input) => {
+    expect(errorCode(await update(input))).toBe('BAD_USER_INPUT');
+    expect(updateWrite).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { doctorEducation: null },
+    { doctorEducation: 'x'.repeat(2001) },
+    { doctorLanguages: null },
+    { doctorLanguages: [''] },
+    { doctorLanguages: [' English ', 'english'] },
+    { doctorLanguages: ['x'.repeat(81)] },
+    { doctorLanguages: Array.from({ length: 21 }, (_, i) => `Language${i}`) },
+    { doctorExperienceYears: -1 },
+    { doctorExperienceYears: 81 },
+    { doctorExperienceYears: 1.5 },
+  ])('rejects invalid doctor background before writing: %j', async (input) => {
+    owner.memberType = MemberType.DOCTOR;
+    expect(['BAD_USER_INPUT', 'GRAPHQL_VALIDATION_FAILED']).toContain(errorCode(await update(input)));
+    expect(updateWrite).not.toHaveBeenCalled();
   });
   it.each([' Alex_1 ', 'A'.repeat(40), ' Aa1_#$%!&? '])(
     'accepts a valid username edit while preserving display capitalization: %s',

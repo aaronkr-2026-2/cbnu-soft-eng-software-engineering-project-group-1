@@ -1513,3 +1513,15 @@ owned processes and DB/uploads cleaned. Evidence:
 Steps7–8and FI-09are now complete locally; earlier unresolved statements describe
 the initial attempt. Production/providers/Node24container/grace periods and B-033
 remain outside this acceptance. No staging/commit/push/deploy or live data changes.
+
+## Detailed doctor profile extension — December 3, 2026
+
+FI-11 adds optional `doctorEducation`, `doctorLanguages` and
+`doctorExperienceYears` to member storage and public/self GraphQL projections.
+`MemberService.updateMember` permits these writes only for the authenticated doctor;
+the DTO bounds text, distinct language entries and whole years. No credentials or
+private contact fields are added to public output. Existing accounts need no data
+migration. The Next profile/calendar consumes existing public member/team/slot APIs;
+month reads retain their 31-day limit, clinic timezone and server booking authority.
+Reviews and score aggregation remain FI-12. Coordinated schema/frontend rollout is
+required; local acceptance does not establish production deployment.

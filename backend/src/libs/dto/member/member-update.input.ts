@@ -1,4 +1,4 @@
-import { Field, InputType } from '@nestjs/graphql';
+import { Field, InputType, Int } from '@nestjs/graphql';
 import { Transform } from 'class-transformer';
 import {
   IsEnum,
@@ -8,6 +8,12 @@ import {
   Matches,
   MaxLength,
   ValidateIf,
+  IsArray,
+  ArrayMaxSize,
+  ArrayUnique,
+  IsInt,
+  Min,
+  Max,
 } from 'class-validator';
 import { MemberStatus } from '../../enum/member.enum.js';
 import { Location } from '../../enum/location.enum.js';
@@ -75,6 +81,38 @@ export class MemberUpdateInput {
   @IsString()
   @MaxLength(2000)
   memberDesc?: string;
+
+  @Field(() => String, { nullable: true })
+  @ValidateIf((_data, value) => value !== undefined)
+  @Transform(trim)
+  @IsString()
+  @MaxLength(2000)
+  doctorEducation?: string;
+
+  @Field(() => [String], { nullable: true })
+  @ValidateIf((_data, value) => value !== undefined)
+  @Transform(({ value }: { value: unknown }) =>
+    Array.isArray(value)
+      ? value.map((entry: unknown) =>
+          typeof entry === 'string' ? entry.trim() : entry,
+        )
+      : value,
+  )
+  @IsArray()
+  @ArrayMaxSize(20)
+  @ArrayUnique((value: unknown) =>
+    typeof value === 'string' ? value.toLowerCase() : value,
+  )
+  @IsString({ each: true })
+  @Length(1, 80, { each: true })
+  doctorLanguages?: string[];
+
+  @Field(() => Int, { nullable: true })
+  @ValidateIf((_data, value) => value !== undefined && value !== null)
+  @IsInt()
+  @Min(0)
+  @Max(80)
+  doctorExperienceYears?: number | null;
 
   @Field(() => String, { nullable: true })
   @ValidateIf((_data, value) => value !== undefined)

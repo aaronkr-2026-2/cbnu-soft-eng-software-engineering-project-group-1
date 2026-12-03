@@ -1504,3 +1504,40 @@ These entries summarize SESSION_LOG.md. Dates and validation results refer to th
 **Something the AI got wrong that I had to catch:** The first harness attempts used an invalid fixture username, seeded an elapsed appointment before migration and submitted before browser hydration. The final harness fixes those assumptions and checks the seven browser reads it actually performs.
 
 **One decision I can explain without AI:** Reconcile stored rows and visible counts after real mutations so the report proves actual behavior across the stack.
+
+## FI-11 doctor background and detailed profile delivery — 2026-12-03
+
+**Tool(s) used:** Codex, source review, apply_patch, TypeScript, Nest/Jest, oxlint,
+disposable MongoDB, isolated Next build and headless Chrome.
+
+**What I asked for:** Add the user-review improvements to the roadmap and deliver
+detailed doctor/clinic pages, extending backend fields with explicit permission.
+
+**Pre-planning:** I checked actual public/self projections, profile updates and
+slot APIs. Education/languages/experience were absent; reviews had no data model.
+
+**Planning:** I kept backend edits on the backend worktree and Next edits on next,
+used bounded optional background fields and existing slot APIs, and deferred real
+reviews/ratings to FI-12. FI-13–15 record the remaining review suggestions.
+
+**Implementation process:** I added schema/DTO/projection/types and doctor-only
+updates, HTTP coverage, FI-11 plan/roadmap and API documentation. Types/lint and
+102 focused HTTP tests pass. Production compilation/assets pass with asset watching
+disabled in a temporary config after local EMFILE. All 238 Next tests and its
+isolated build pass. Real API/Mongo/Chrome checks verify persistence, role denial,
+profile navigation, disabled full dates, booking links and mobile/timezone behavior.
+No sprint covers December 3; no historical sprint was altered. Production pending.
+
+**What I kept as-is:** Existing auth, affiliation, image ownership, scheduling,
+booking validation and main checkout; no Git staging/commit/merge/deployment.
+
+**What I changed or rejected, and why:** I used empty stars for unrated profiles,
+not invented scores; fields are doctor-supplied, not verified credentials.
+
+**Something the AI got wrong that I had to catch:** I corrected the temporary
+standalone-Mongo fixture to a replica set because existing login uses transactions,
+and corrected the test query's lean behavior to return plain public objects.
+I removed unrelated formatter changes before delivery.
+
+**One decision I can explain without AI:** I allow only the authenticated doctor
+to edit background, while the backend continues to decide whether a slot can book.
