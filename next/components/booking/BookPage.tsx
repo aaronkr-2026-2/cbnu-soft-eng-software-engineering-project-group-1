@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Alert, Button } from '@mui/material';
 import type { Action, Receipt } from '../../types/booking';
@@ -52,6 +52,41 @@ function BookingForm() {
   const [open, setOpen] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const [receipt, setReceipt] = useState<Receipt>();
+  const timeHeading = useRef<HTMLHeadingElement>(null);
+  const [focusTime, setFocusTime] = useState(false);
+  useEffect(() => {
+    if (!focusTime || open || selection.loading === 'times') return;
+    const frame = requestAnimationFrame(() => {
+      timeHeading.current?.focus({ preventScroll: true });
+      timeHeading.current?.scrollIntoView({ block: 'start' });
+      setFocusTime(false);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusTime, open, selection.loading]);
+  function changeTime(current: Action) {
+    handoff.dismiss();
+    if (current.original) {
+      setOriginal(current.original);
+      void router.replace(
+        {
+          pathname: '/book',
+          query: {
+            ...router.query,
+            replaceId: current.original.id,
+            replaceKind: current.original.kind,
+          },
+        },
+        undefined,
+        { shallow: true, scroll: false },
+      );
+    }
+    setOpen(false);
+    setAction(undefined);
+    setReceipt(undefined);
+    selection.setSelected('');
+    setRetry((value) => value + 1);
+    setFocusTime(true);
+  }
   const handoff = useBookingHandoff({
     selection,
     blocked:
@@ -173,6 +208,7 @@ function BookingForm() {
             onEdit={editSelection}
           />
           <AppointmentTimeSelection
+            headingRef={timeHeading}
             selection={selection}
             uncertain={uncertain}
             onEdit={editSelection}
@@ -192,6 +228,11 @@ function BookingForm() {
           action={action}
           open={open}
           progress={progress}
+          onChangeTime={changeTime}
+          onUnavailable={() => {
+            selection.setSelected('');
+            setRetry((value) => value + 1);
+          }}
           zone={clinic?.clinicTimezone || undefined}
           onUncertain={() => setUncertain(true)}
           onComplete={complete}

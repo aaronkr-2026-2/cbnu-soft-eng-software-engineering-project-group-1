@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import type { Action, Receipt } from '../../types/booking';
 import { label } from '../../libs/booking';
+import { receiptLink } from '../../libs/booking-review';
 import { CommitmentView } from './CommitmentView';
 import { useCareAction } from './useCareAction';
 
@@ -21,6 +22,8 @@ export function ActionDialog({
   onUncertain,
   onComplete,
   progress,
+  onChangeTime,
+  onUnavailable,
 }: {
   action: Action;
   open: boolean;
@@ -29,6 +32,8 @@ export function ActionDialog({
   onUncertain: () => void;
   onComplete: (receipt: Receipt) => void;
   progress?: ReactNode;
+  onChangeTime?: (action: Action) => void;
+  onUnavailable?: () => void;
 }) {
   const {
     current,
@@ -49,7 +54,12 @@ export function ActionDialog({
     setForfeit,
     submit,
     chooseReplacement,
-  } = useCareAction({ action, onUncertain, onComplete });
+    detailsReady,
+    retryProfiles,
+    unavailable,
+  } = useCareAction({ action, onUncertain, onComplete, onUnavailable });
+  const editing = ['CREATE', 'REPLACE'].includes(current.operation);
+  const canChangeTime = !!onChangeTime && editing && !receipt && !uncertain;
   return (
     <Dialog
       open={open}
@@ -58,6 +68,7 @@ export function ActionDialog({
       }}
       fullWidth
       maxWidth="md"
+      className="care-action-dialog"
       aria-labelledby="care-action-title"
     >
       <DialogTitle id="care-action-title">{title}</DialogTitle>
@@ -82,6 +93,7 @@ export function ActionDialog({
             </Alert>
             <p className="care-reference">Reference: {receipt.record._id}</p>
             <CommitmentView
+              detailed
               value={{
                 ...receipt.record,
                 kind: receipt.kind,
@@ -90,6 +102,11 @@ export function ActionDialog({
               profiles={profiles}
               zone={zone}
             />
+            {receipt.kind === 'WAITLIST' &&
+              'queuePosition' in receipt.record &&
+              receipt.record.queuePosition != null && (
+                <p>Queue position: {receipt.record.queuePosition}</p>
+              )}
             {receipt.kind === 'WAITLIST' &&
               'automaticBookingEnabled' in receipt.record && (
                 <p>
@@ -103,6 +120,7 @@ export function ActionDialog({
           <>
             {verifiedOriginal && (
               <CommitmentView
+                detailed
                 title="Current commitment"
                 value={verifiedOriginal}
                 profiles={profiles}
@@ -110,6 +128,7 @@ export function ActionDialog({
             )}
             {['CREATE', 'REPLACE'].includes(current.operation) && (
               <CommitmentView
+                detailed
                 title={
                   current.operation === 'REPLACE'
                     ? 'Requested commitment'
@@ -121,6 +140,43 @@ export function ActionDialog({
                 profiles={profiles}
                 zone={zone}
               />
+            )}
+            {editing && !uncertain && !detailsReady && (
+              <Alert
+                severity="info"
+                action={
+                  <Button disabled={busy} onClick={retryProfiles}>
+                    Retry details
+                  </Button>
+                }
+              >
+                We need the doctor, clinic and timezone details before you can
+                confirm. If they don’t load, retry.
+              </Alert>
+            )}
+            {editing && !joining && (
+              <p>
+                Your time is not reserved until your appointment is confirmed.
+              </p>
+            )}
+            {editing && !joining && (
+              <p>
+                You can cancel in My appointments before the appointment starts.
+              </p>
+            )}
+            {joining && (
+              <p>Joining the waitlist does not reserve an appointment.</p>
+            )}
+            {busy && (
+              <p role="status">
+                {uncertain
+                  ? 'Checking booking status…'
+                  : joining
+                    ? 'Joining the waitlist…'
+                    : editing
+                      ? 'Confirming appointment…'
+                      : 'Updating your care…'}
+              </p>
             )}
             {current.operation === 'REPLACE' && (
               <p>
@@ -189,7 +245,7 @@ export function ActionDialog({
                 profiles={profiles}
               />
             ))}
-            {problem && (
+            {problem && !unavailable && (
               <div className="care-actions">
                 <Button onClick={() => onClose(false)}>
                   {problem.existingCommitments.length
@@ -208,6 +264,11 @@ export function ActionDialog({
         )}
       </DialogContent>
       <DialogActions>
+        {canChangeTime && (
+          <Button disabled={busy} onClick={() => onChangeTime?.(current)}>
+            {unavailable ? 'Choose another time' : 'Change time'}
+          </Button>
+        )}
         <Button disabled={busy} onClick={() => onClose(uncertain)}>
           {receipt
             ? 'Close'
@@ -218,17 +279,27 @@ export function ActionDialog({
         {receipt || uncertain ? (
           <Button
             component={Link}
-            href={current.kind === 'WAITLIST' ? '/waitlist' : '/appointments'}
+            href={
+              receipt
+                ? receiptLink(receipt)
+                : current.kind === 'WAITLIST'
+                  ? '/waitlist'
+                  : '/appointments'
+            }
           >
-            Open My Care
+            {receipt?.kind === 'WAITLIST' ||
+            (!receipt && current.kind === 'WAITLIST')
+              ? 'View my waitlist'
+              : 'View my appointments'}
           </Button>
         ) : null}
-        {!receipt && !problem && (
+        {!receipt && !problem && !unavailable && (
           <Button
             variant="contained"
             disabled={
               busy ||
               stale ||
+              (!uncertain && !detailsReady) ||
               (!uncertain &&
                 ((joining && !consent) || (forfeiting && !forfeit)))
             }
@@ -237,7 +308,9 @@ export function ActionDialog({
             {busy
               ? 'Checking…'
               : uncertain
-                ? 'Check current state'
+                ? current.kind === 'WAITLIST'
+                  ? 'Check waitlist status'
+                  : 'Check booking status'
                 : current.operation === 'CANCEL'
                   ? 'Confirm cancellation'
                   : current.operation === 'WITHDRAW'
@@ -246,7 +319,7 @@ export function ActionDialog({
                       ? 'Confirm replacement'
                       : joining
                         ? 'Join waitlist'
-                        : 'Confirm booking'}
+                        : 'Confirm appointment'}
           </Button>
         )}
       </DialogActions>

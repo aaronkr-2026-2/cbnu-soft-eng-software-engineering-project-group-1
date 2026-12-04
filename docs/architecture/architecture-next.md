@@ -1319,3 +1319,46 @@ Temporary evidence: `/private/tmp/medconnect-fi13-step2-evidence.json`,
 `/private/tmp/medconnect-fi13-step2-mobile.png` and
 `/private/tmp/medconnect-fi13-step2-tests.log`. Production is unverified; richer
 review/receipt controls and whole-journey acceptance remain Steps3–4.
+
+## Review, recovery and receipts — FI-13 Step 3, December 4, 2026
+
+`CommitmentView` supports detailed doctor photo/fallback and clinic address in
+booking summary/review/receipts, with start/end times, duration and actual clinic
+zone. Asia/Seoul is labeled Korea time (KST, UTC+9). Missing optional data is labeled
+honestly. `booking-review` validates essential active doctor/clinic affiliation,
+specialty, identity and IANA timezone before new CREATE/REPLACE submissions.
+`usePublicProfiles` now keys its result map by IDs/retry and hides stale maps;
+Retry details performs public reads only. Cancel/withdraw and uncertain recovery
+remain available without requiring public-profile success.
+
+`ActionDialog` retains the original conflict/consent/forfeit/reconciliation logic.
+The final ordinary booking action is Confirm appointment; receipt title and deep
+link derive from actual returned/reconciled kind/status/ID. Active waitlists show
+You’re on the waitlist, queue position when returned and their own record link.
+Appointments show Appointment confirmed only for CONFIRMED records. No inferred
+reservation, fee, insurance or cancellation-charge promises were added.
+
+Change time passes the currently reviewed action back to `BookPage`, clears the
+selected instant, refreshes availability and restores focus to the date/time heading
+while retaining care team/date/mode. For replacements, the original commitment is
+retained in the existing guarded replacement URL/read flow; editing never cancels
+it. Only explicit reviewed replacement writes can change it. Known SLOT_OCCUPIED/
+SLOT_UNAVAILABLE rejections mark the old review unavailable, refresh read-only
+availability and require another explicit selection/review. Other conflicts retain
+Keep/Replace and their actual explanations. Possibly committed replies still enter
+read-only Check booking/waitlist status; no second mutation is offered or replayed.
+Existing in-flight guards and new receipt/unavailable guards prevent repeat submits.
+
+All266Next tests (10new), typecheck and isolated production build pass. Real Next/
+Nest/owned replica MongoDB Chrome verifies missing-profile blocking/retry, broken
+photo fallback, detailed390px Korea-time review, keyboard focus after editing,
+competing-slot rejection, duplicate-click guard, returned-record detail link,
+replacement editing with original retained until explicit atomic confirmation,
+truncated post-commit reply plus temporarily failed recovery followed by one
+read-only successful check, and waitlist consent/queue/record link. Settled mobile
+screenshot inspected; no overflow or runtime application exception in final run.
+The built backend/API is unchanged; fixture-only HTTP faults remain outside source.
+Owned processes/database cleaned, no external emails and no production deployment.
+Evidence: `/private/tmp/medconnect-fi13-step3-evidence.json`,
+`/private/tmp/medconnect-fi13-step3-mobile-review.png`, and
+`/private/tmp/medconnect-fi13-step3-tests.log`. Step4 whole-journey acceptance remains.

@@ -260,6 +260,7 @@
   }
 }
 .care-commitment {
+  overflow-wrap: anywhere;
   border-left: 3px solid v.$secondaryColor;
   padding: 0.4rem 0 0.4rem 1rem;
   margin: 1rem 0 1.25rem;
@@ -272,6 +273,31 @@
     margin: 0.2rem 0 0.75rem;
     color: v.$mutedTextColor;
   }
+}
+.care-doctor-photo {
+  width: 5rem;
+  height: 5rem;
+  display: block;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: v.$backgroundColor;
+}
+.care-action-dialog {
+  .MuiDialogActions-root {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+  }
+  .MuiDialogActions-root > :not(style) ~ :not(style) {
+    margin-left: 0;
+  }
+  .MuiDialogContent-root {
+    overflow-wrap: anywhere;
+  }
+}
+#care-time-title {
+  scroll-margin-top: var(--sticky-content-top, 6rem);
 }
 .care-status {
   display: inline-block;

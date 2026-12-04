@@ -1391,3 +1391,44 @@ from the correct application directory after a path-only failure.
 
 **One decision I can explain without AI:** A full day can be unavailable to book
 but still offer an eligible waitlist; separate modes make that distinction explicit.
+
+## FI-13 Step 3 — clearer review, editing and receipts — 2026-12-04
+
+**Tool(s) used:** Codex, installed Next/MUI declarations and reference/source review,
+apply_patch, TypeScript/Node tests, isolated Webpack build and Chrome with real
+Nest/owned MongoDB. Fault injection stayed in the temporary acceptance fixture.
+
+**What I asked for:** Implement Step3 of the refined booking journey, preserving
+worktree boundaries and the existing booking safety behavior.
+
+**Pre-planning:** I checked clean Next state, existing dirty backend shared records,
+review/dialog/action/profile flows, cancellation enforcement and receipt types.
+
+**Planning:** I used one detailed summary, profile-read readiness/retry, explicit
+Change time with focus and original-commitment retention, accurate receipt links
+and known-slot rejection recovery while retaining uncertain-write reconciliation.
+
+**Implementation process:** I added the detailed review/photo/address/timezone,
+essential-profile gate, Change time, Confirm appointment, receipt heading/queue/
+links and read-only status labels. All266tests/types/isolatedbuild pass. Real API/
+Chrome verifies missing-profile retry, photo fallback,390px/keyboard editing, slot
+race, double click, returned detail, explicit atomic replacement, truncated committed
+reply with recovery failure and later read-only success, and waitlist receipt.
+Screenshot inspected; owned fixture cleaned; no external email. No sprint covers
+December4; Step4/production and human usability observation remain pending.
+
+**What I kept as-is:** Backend source/API/config/dependencies, patient ownership,
+Keep/Replace and consent semantics, current-query state on ordinary edits,
+transaction policy, uncertain-write reconciliation, main checkout and Git state.
+
+**What I changed or rejected, and why:** I block new confirmations until identity/
+timezone is known, but allow uncertain requests to recover by reads even if public
+profiles fail. Change time preserves a replacement original; it never cancels it.
+
+**Something the AI got wrong that I had to catch:** I noticed during source review
+that the first detailed-summary edit covered the original comparison but omitted
+the requested visit. I corrected the requested summary before final checks. No
+runtime acceptance error was identified in the final implementation.
+
+**One decision I can explain without AI:** A missing public profile can block a new
+booking review, but must not block checking whether an earlier request committed.

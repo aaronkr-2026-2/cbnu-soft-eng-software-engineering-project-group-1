@@ -77,7 +77,10 @@ Coordinated branch integration and production deployment remain pending.
   appointments preserve their time through sign-in/signup and open verified review
   once, with booking progress; confirmation remains an explicit action. Monthly
   availability disables full/closed dates for appointments. Separate waitlist mode
-  shows only eligible occupied times and requires fresh consent at review.
+  shows only eligible occupied times and requires fresh consent at review. Review
+  includes doctor/photo, clinic/address, start/end time, timezone and cancellation
+  guidance. Change time preserves the care team/date; receipts open the returned
+  record. Uncertain requests offer read-only status checks.
 - `/appointments`: patient-scoped paginated visits/history, status filters,
   fresh details, cancellation, and replacement links.
 - `/waitlist`: patient-scoped paginated entries, status filters, queue position,

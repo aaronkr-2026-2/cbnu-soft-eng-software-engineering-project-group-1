@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import { Alert, Button } from '@mui/material';
 import { memberName } from '../../libs/api/public-members';
 import { dateInZone, label, timeLabel } from '../../libs/booking';
@@ -11,6 +12,7 @@ type SelectionProps = {
   selection: BookingSelection;
   uncertain: boolean;
   onEdit?: () => void;
+  headingRef?: Ref<HTMLHeadingElement>;
 };
 
 export function CareTeamSelection({
@@ -118,6 +120,7 @@ export function AppointmentTimeSelection({
   selection,
   uncertain,
   onEdit,
+  headingRef,
 }: SelectionProps) {
   const {
     date,
@@ -151,7 +154,9 @@ export function AppointmentTimeSelection({
   return (
     <section className="care-card" aria-labelledby="care-time-title">
       <span className="care-step">02 · YOUR TIME</span>
-      <h2 id="care-time-title">Choose a day and time.</h2>
+      <h2 id="care-time-title" ref={headingRef} tabIndex={-1}>
+        Choose a day and time.
+      </h2>
       <fieldset className="care-mode" disabled={uncertain}>
         <legend>What would you like to do?</legend>
         {(['APPOINTMENT', 'WAITLIST'] as const).map((value) => (
@@ -283,6 +288,7 @@ export function VisitSummary({
       {slot ? (
         <>
           <CommitmentView
+            detailed
             value={slot}
             profiles={{
               ...(clinic ? { [clinic._id]: clinic } : {}),

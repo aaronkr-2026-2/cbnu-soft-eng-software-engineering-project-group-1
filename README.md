@@ -160,7 +160,8 @@ this does not establish deployed integration or enable automatic waitlist bookin
 - **Next.js booking handoff:** Profile-selected appointment times survive sign-in/
   signup and open a freshly checked review, with visible booking progress. Final
   confirmation remains explicit. The booking calendar separates appointment and
-  waitlist modes, disabling dates without matching eligible times.
+  waitlist modes, disabling dates without matching eligible times. Reviews include
+  visit details and Change time; receipts link to the returned care record.
 - **Next.js patient care:** `/book`, `/appointments`, and `/waitlist` provide real
   clinic-local times with a visual month calendar, immediate confirmation, private paginated lists/details,
   cancellation, consent-based enrollment/withdrawal, structured Keep/Replace

@@ -17,16 +17,19 @@ import {
   replaceable,
   sameTarget,
 } from '../../libs/booking';
+import { receiptHeading, reviewDetailsReady } from '../../libs/booking-review';
 import { usePublicProfiles } from '../../libs/hooks/usePublicProfiles';
 
 export function useCareAction({
   action,
   onUncertain,
   onComplete,
+  onUnavailable,
 }: {
   action: Action;
   onUncertain: () => void;
   onComplete: (receipt: Receipt) => void;
+  onUnavailable?: () => void;
 }) {
   const [current, setCurrent] = useState(action),
     [busy, setBusy] = useState(false),
@@ -37,27 +40,35 @@ export function useCareAction({
     [uncertain, setUncertain] = useState(false),
     [receipt, setReceipt] = useState<Receipt>(),
     [verifiedOriginal, setVerifiedOriginal] = useState(action.original),
-    [stale, setStale] = useState(false);
+    [stale, setStale] = useState(false),
+    [unavailable, setUnavailable] = useState(false),
+    [profileRetry, setProfileRetry] = useState(0);
   const request = useRef<AbortController | null>(null),
     baseline = useRef<Set<string>>(new Set());
-  const profiles = usePublicProfiles([
-    current.target.doctorId,
-    current.target.clinicId,
-    ...(current.original
-      ? [current.original.doctorId, current.original.clinicId]
-      : []),
-    ...(problem?.existingCommitments.flatMap((row) => [
-      row.doctorId,
-      row.clinicId,
-    ]) || []),
-  ]);
+  const profiles = usePublicProfiles(
+    [
+      current.target.doctorId,
+      current.target.clinicId,
+      ...(current.original
+        ? [current.original.doctorId, current.original.clinicId]
+        : []),
+      ...(problem?.existingCommitments.flatMap((row) => [
+        row.doctorId,
+        row.clinicId,
+      ]) || []),
+    ],
+    profileRetry,
+  );
+  const detailsReady =
+    !['CREATE', 'REPLACE'].includes(current.operation) ||
+    reviewDetailsReady(current.target, profiles);
   useEffect(() => () => request.current?.abort(), []);
   const joining =
     current.kind === 'WAITLIST' &&
     ['CREATE', 'REPLACE'].includes(current.operation);
   const forfeiting = needsForfeit(current);
   const title = receipt
-    ? 'Your care, updated'
+    ? receiptHeading(receipt)
     : uncertain
       ? 'Check this request'
       : current.operation === 'CANCEL'
@@ -108,7 +119,12 @@ export function useCareAction({
       );
   }
   async function submit() {
-    if (request.current) return;
+    if (
+      request.current ||
+      receipt ||
+      (!uncertain && (stale || unavailable || !detailsReady))
+    )
+      return;
     const controller = new AbortController();
     request.current = controller;
     setBusy(true);
@@ -174,7 +190,20 @@ export function useCareAction({
             !baseline.current.has(row.id),
         );
       const possiblyCommitted = issue.uncertain || newlyVisibleTarget;
-      setError(issue.message);
+      const rejectedSlot =
+        !possiblyCommitted &&
+        ['SLOT_OCCUPIED', 'SLOT_UNAVAILABLE'].includes(
+          issue.problem?.reason || issue.code,
+        );
+      setError(
+        rejectedSlot
+          ? 'This time is no longer available. Choose another time.'
+          : issue.message,
+      );
+      if (rejectedSlot) {
+        setUnavailable(true);
+        onUnavailable?.();
+      }
       setProblem(possiblyCommitted ? undefined : issue.problem);
       if (current.original && !possiblyCommitted) {
         try {
@@ -215,6 +244,7 @@ export function useCareAction({
     });
     setVerifiedOriginal(problem.existingCommitments[0]);
     setStale(false);
+    setUnavailable(false);
     setProblem(undefined);
     setError('');
     setConsent(false);
@@ -232,6 +262,9 @@ export function useCareAction({
     verifiedOriginal,
     stale,
     profiles,
+    detailsReady,
+    retryProfiles: () => setProfileRetry((value) => value + 1),
+    unavailable,
     joining,
     forfeiting,
     title,

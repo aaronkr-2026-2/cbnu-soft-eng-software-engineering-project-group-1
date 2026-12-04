@@ -40,7 +40,26 @@ function setup(overrides = {}, current = action, component = 'useCareAction') {
   const h = createHookHarness(
     {
       '../../libs/api/booking': api,
-      '../../libs/hooks/usePublicProfiles': { usePublicProfiles: () => ({}) },
+      '../../libs/hooks/usePublicProfiles': {
+        usePublicProfiles: () => ({
+          [current.target.doctorId]: {
+            _id: current.target.doctorId,
+            memberType: 'DOCTOR',
+            memberStatus: 'ACTIVE',
+            memberNick: 'doctor',
+            clinicId: current.target.clinicId,
+            doctorClinicStatus: 'APPROVED',
+            doctorSpecializations: [current.target.specialty],
+          },
+          [current.target.clinicId]: {
+            _id: current.target.clinicId,
+            memberType: 'CLINIC',
+            memberStatus: 'ACTIVE',
+            memberNick: 'clinic',
+            clinicTimezone: 'Asia/Seoul',
+          },
+        }),
+      },
     },
     'components/booking',
   );
@@ -356,7 +375,7 @@ test('dialog presentation requires both consent and forfeit, prevents busy close
     checkboxes().every((e) => e.props.disabled),
     true,
   );
-  assert.equal(button(tree, 'Check current state').props.disabled, false);
+  assert.equal(button(tree, 'Check waitlist status').props.disabled, false);
   tree.props.onClose();
   assert.deepEqual(events.at(-1), ['close', true]);
   props.open = false;
@@ -365,7 +384,7 @@ test('dialog presentation requires both consent and forfeit, prevents busy close
   props.open = true;
   h.rerender();
   tree = await h.flush();
-  assert.ok(button(tree, 'Check current state'));
+  assert.ok(button(tree, 'Check waitlist status'));
   h.unmount();
 });
 
@@ -376,7 +395,9 @@ function truncatedReply() {
     new ReadableStream({
       start(controller) {
         controller.enqueue(new TextEncoder().encode('{"data":'));
-        controller.error(new TypeError('Connection closed during response body'));
+        controller.error(
+          new TypeError('Connection closed during response body'),
+        );
       },
     }),
     { status: 200 },
@@ -395,7 +416,8 @@ function transport(t, fetch) {
   t.after(() => {
     global.fetch = saved.fetch;
     session.getAccessToken = saved.token;
-    if (saved.endpoint === undefined) delete process.env.NEXT_PUBLIC_GRAPHQL_URL;
+    if (saved.endpoint === undefined)
+      delete process.env.NEXT_PUBLIC_GRAPHQL_URL;
     else process.env.NEXT_PUBLIC_GRAPHQL_URL = saved.endpoint;
   });
   return require('../libs/api/booking.ts');
@@ -570,7 +592,8 @@ for (const scenario of ['unavailable', 'ambiguous']) {
         reads++;
         if (reads === 1) return [];
         if (reads === 2 && scenario === 'unavailable') throw Error('Offline');
-        if (reads === 2) return [row(), row('APPOINTMENT', { _id: 'e'.repeat(24) })];
+        if (reads === 2)
+          return [row(), row('APPOINTMENT', { _id: 'e'.repeat(24) })];
         return [row()];
       },
       execute: async () => {
