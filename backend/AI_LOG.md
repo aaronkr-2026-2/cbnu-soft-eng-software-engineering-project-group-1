@@ -1541,3 +1541,119 @@ I removed unrelated formatter changes before delivery.
 
 **One decision I can explain without AI:** I allow only the authenticated doctor
 to edit background, while the backend continues to decide whether a slot can book.
+
+## FI-13 Step 1 delivery records — 2026-12-03
+
+**Tool(s) used:** Codex, source/diff/link checks; Next TypeScript/Node tests,
+isolated build and real Nest/owned MongoDB/Chrome acceptance.
+
+**What I asked for:** Start the refined booking journey, keeping application and
+shared records in their respective worktrees.
+
+**Pre-planning:** I read the agreed four-step plan and clean owning worktree states.
+Step1 can use existing auth/profile/availability/booking contracts.
+
+**Planning:** I kept app changes on next and shared plan/roadmap here. I retained
+explicit confirmation and server authority, stopping at the first review boundary.
+
+**Implementation process:** I marked FI-13 In progress and recorded Step1's actual
+delivery/acceptance. All249Next tests/types/isolated build pass; real signup/sign-in,
+close/refresh/Back/reload, stale/invalid/legacy and390px keyboard tests pass. Only
+explicit confirmation sends1write/creates1appointment. Test email stays in memory.
+Baseline backend build used a temporary non-watching config; no backend app edits
+or new backend test claim. Steps2–4 and rollout remain pending; no active sprint.
+
+**What I kept as-is:** Backend source/schema/API/dependencies/environment, main
+checkout and closed sprint history. No staging/commit/push/merge/deployment.
+
+**What I changed or rejected, and why:** I recorded partial delivery without marking
+FI-13 completed. Next application state and backend shared records stay separate.
+
+**Something the AI got wrong that I had to catch:** The temporary logout probe
+omitted required session headers; I corrected the probe after the valid403 response,
+not the production session protection. Syntax checking caught a fixture bracket.
+
+**One decision I can explain without AI:** Opening review is safe to automate after
+fresh checks; writing an appointment still requires the patient's confirmation.
+
+## FI-13 Step 2 delivery records — 2026-12-03
+
+**Tool(s) used:** Codex, source/diff/link checks, Next TypeScript/Node tests,
+isolated production build and real Nest/owned replica MongoDB/Chrome acceptance.
+
+**What I asked for:** Implement Step2 while retaining the application/records split
+between next and backend worktrees.
+
+**Pre-planning:** I preserved the existing uncommitted Step1 plan/roadmap/log changes
+and checked public slot state, waitlist eligibility and release-flag contracts.
+
+**Planning:** I kept application changes on next, reused existing APIs, and recorded
+shared Step2 delivery here without marking the whole FI-13 feature complete.
+
+**Implementation process:** I marked Step2 completed locally, retaining Steps3–4 as
+pending.256Nexttests/types/isolatedbuild pass. Real API/browser checks verify full/
+closed/held/near dates, explicit modes, fresh consent, one ACTIVE enrollment without
+booking and a separate CONFIRMED appointment, gating/outage recovery, keyboard/
+390px/profile handoff. Screenshot inspected; owned fixture cleaned. No backend code
+or production flags changed, no new backend test run claimed, and no active sprint.
+
+**What I kept as-is:** Backend application/API/schema/dependencies/environment,
+prior Step1 documentation changes and main checkout. No staging/commit/push/merge/deploy.
+
+**What I changed or rejected, and why:** I recorded actual partial delivery and
+verification limits; richer review and whole-journey acceptance remain unfinished.
+
+**Something the AI got wrong that I had to catch:** Existing handoff tests caught
+an omitted exact-link/review intent in the first monthly snapshot key; I corrected
+that before acceptance. A temporary Chrome selector needed quotation correction.
+
+**One decision I can explain without AI:** Waitlist eligibility must come from the
+server and remain distinct from availability to book an appointment.
+
+## FI-13 Step 3 delivery records — 2026-12-04
+
+**Tool(s) used:** Codex, source/diff/status checks, Next TypeScript/Node tests,
+isolated production build and Chrome with real Nest/owned replica MongoDB.
+
+**What I asked for:** Deliver Step3 on next and maintain shared records on backend.
+
+**Pre-planning:** I retained the existing uncommitted Step1–2 shared records and
+traced review/profile/error/receipt contracts and backend cancellation rules.
+
+**Planning:** I kept application work on next and backend code/API unchanged,
+recording detailed review, explicit editing/confirmation and safe recovery as
+partial FI-13 delivery rather than completing the whole roadmap item.
+
+**Implementation process:** Shared plan marks Step3 completed locally and Step4
+pending.266Nexttests/types/isolatedbuild and real API/Chrome verify profile-read
+blocking/retry, photo/timezone/mobile summary, edit/focus, slot race, duplicate click,
+returned own detail, retained original plus explicit atomic replacement, truncated
+committed response with read-only recovery, and waitlist receipt/queue/link. Screenshot
+inspected and fixture cleaned; zero external email. No backend code/test claim,
+active sprint, production deployment or Git action.
+
+**What I kept as-is:** Backend application/API/schema/dependencies/environment,
+prior shared changes, closed sprint history and main checkout.
+
+**What I changed or rejected, and why:** I documented actual status and evidence,
+retaining whole-journey acceptance as the next step and production as unverified.
+
+**Something the AI got wrong that I had to catch:** Source review found that the
+first detailed-summary edit missed the requested visit while covering the original
+comparison; I corrected it before final checks. No final runtime error identified.
+
+**One decision I can explain without AI:** An uncertain response requires checking
+the existing result, not sending another booking request.
+
+## FI-13 Step 4 combined acceptance — 2026-12-04
+
+Codex reran the three booking journey browser suites against the final worktrees
+using built Next and Nest apps and disposable MongoDB replicas. Added fixture
+checks for failed sign-in, failed session restoration and retry, Keep, delayed
+duplicate confirmation and second-patient denial of an appointment receipt link.
+All 266 Next tests, Next typecheck, production builds and 112 focused backend
+HTTP tests passed. The calendar fixture initially assumed the next weekday was
+always within 48 hours. It now uses the actual interval and the automated Next
+cutoff regression passed. No application changes were needed. The shared plan
+and roadmap mark FI-13 complete locally. Production rollout, live Google sign-in
+and human usability observation remain unverified.

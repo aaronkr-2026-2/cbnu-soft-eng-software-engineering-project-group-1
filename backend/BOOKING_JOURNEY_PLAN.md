@@ -1,7 +1,7 @@
 # FI-13 — Clearer booking journey
 
 Refined: December 3, 2026 (Asia/Seoul).
-Status: **Planned.** Source review and scope are complete; implementation has not started.
+Status: **Completed locally.** All four steps passed on December 4, 2026.
 
 ## Goal
 
@@ -9,7 +9,7 @@ A patient can choose a visit, check the details, confirm once and understand whe
 an appointment was booked or a waitlist entry was created. A time chosen on a
 profile should not require repeating the same selections after sign-in.
 
-## Current behavior checked in source
+## Baseline source review before implementation
 
 The Next worktree already has numbered care-team/time sections, selected-visit
 summary, review/confirmation dialog, duplicate-submit prevention and read-only
@@ -130,16 +130,14 @@ commits, pushes or merges are part of this plan.
 
 Each step has a review boundary; the owner makes commits manually.
 
-| Step | Worktree / owner | Deliverable and acceptance | Depends on | Proposed manual commit |
-| --- | --- | --- | --- | --- |
-| 1 | next / Me | Progress and profile-to-review handoff. Signed-in and signed-out profile selections survive authentication; verified free targets open review once; invalid/occupied targets do not; close/edit/back/refresh never submit. | FI-11 and current session flow | `feat(next): streamline profile booking handoff` |
-| 2 | next / Me | Monthly calendar on `/book`, shared availability logic and separate waitlist mode. Full/closed/past/held-only dates cannot book; eligible full dates remain reachable for waitlists; changing target/mode clears stale state. | Step 1 | `feat(next): clarify booking and waitlist availability` |
-| 3 | next / Me | Complete review, Change time, specific final buttons, receipt links and clear recovery. Confirmed versus waitlist outcomes are accurate; duplicate clicks issue one write; uncertain results retain reconciliation. | Steps 1–2 | `feat(next): clarify appointment review and confirmation` |
-| 4 | next + backend documentation / Me | Combined acceptance, targeted regressions, types/build and owning documentation/roadmap status. Confirm real API/database outcomes and no production/deployment claim. | Steps 1–3 | `test(next): verify the refined booking journey` plus scoped documentation commit if needed |
+| Step | Status | Worktree / owner | Deliverable and acceptance | Depends on | Proposed manual commit |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Completed locally** | next / Me | Progress and profile-to-review handoff. Signed-in and signed-out profile selections survive authentication; verified free targets open review once; invalid/occupied targets do not; close/edit/back/refresh never submit. | FI-11 and current session flow | `feat(next): streamline profile booking handoff` |
+| 2 | **Completed locally** | next / Me | Monthly calendar on `/book`, shared availability logic and separate waitlist mode. Full/closed/past/held-only dates cannot book; eligible full dates remain reachable for waitlists; changing target/mode clears stale state. | Step 1 | `feat(next): clarify booking and waitlist availability` |
+| 3 | **Completed locally** | next / Me | Complete review, Change time, specific final buttons, receipt links and clear recovery. Confirmed versus waitlist outcomes are accurate; duplicate clicks issue one write; uncertain results retain reconciliation. | Steps 1–2 | `feat(next): clarify appointment review and confirmation` |
+| 4 | **Completed locally** | next + backend documentation / Me | Combined browser, API and database acceptance, targeted regressions, production builds and roadmap sign-off. | Steps 1–3 | `docs(backend): record booking journey acceptance` |
 
-Steps are cohesive slices, not delivery dates or estimates. No current sprint covers
-December 3; do not insert this planned work into a closed sprint or create a sprint
-without a request. Mark FI-13 In progress only when implementation actually starts.
+No current sprint covers the December 3–4 delivery window.
 
 ## Acceptance matrix
 
@@ -167,6 +165,189 @@ no user study, interview or completion-time target has been measured for this pl
 
 ## Completion evidence
 
-Not implemented or runtime-verified in FI-13. Planning checks are source tracing,
-roadmap/plan links, status consistency and whitespace only. Existing FI-11 verification
-is prior evidence and does not establish that this proposed journey is delivered.
+### Step 1 — Completed locally, December 3, 2026
+
+Delivered on the next worktree: profile `review=1` opt-in, fresh exact-slot read
+binding, one-time `useBookingHandoff`, edit/close suppression, safe sign-in/signup
+return and accessible form/dialog progress. Profile handoffs never auto-select an
+occupied waitlist slot or auto-open a replacement. Legacy links retain manual
+review. Progress uses “Waitlist joined” for enrollment and “Confirmed” only as the
+appointment outcome; server receipts determine completed status. Existing action/
+consent/Keep/Replace and uncertain-write reconciliation remain in place.
+
+All249Next tests (11new), Next typecheck and isolated production build pass. Backend
+application source is unchanged; a baseline backend build with a temporary
+non-watching config supports real-stack verification without changing repository
+build configuration. No backend unit-test rerun is claimed for this frontend step.
+
+Real Next → Nest AppModule → owned replica MongoDB in headless Chrome verifies:
+
+- A guest chooses a profile time, signs in and reaches named review with zero
+  booking writes; signup also returns to review with the original target/marker.
+  Verification email is captured in memory only; zero external emails sent.
+- Closing review and refreshing times do not reopen it. Browser Back/reload send
+  no booking mutation. Fresh visits may show newly verified review without booking.
+- Occupied/malformed targets do not auto-open review or convert to waitlists;
+  legacy links require manual review.
+- At390px with browser timezone Los Angeles, an explicit keyboard confirmation
+  sends one booking write and produces one CONFIRMED appointment for that patient.
+  Progress reflects the confirmed result. The settled mobile screenshot was
+  visually inspected; no overflow or runtime exceptions were observed.
+
+Temporary fixture corrections: required session headers were added to the logout
+probe; a syntax error was caught before running; screenshots now wait for the modal
+transition. Production session checks/handlers were not weakened. All owned
+servers/Chrome/database files were cleaned. Local evidence:
+`/private/tmp/medconnect-fi13-step1-evidence.json`,
+`/private/tmp/medconnect-fi13-step1-mobile.png`, and
+`/private/tmp/medconnect-fi13-step1-tests.log`.
+
+Step1 was delivered at its review/manual-commit boundary. Step2's implementation
+and acceptance are recorded below. At the Step1 checkpoint, Steps2–4 remained pending.
+Production rollout, real Google-provider handoff and a human usability study remain
+unverified. No active sprint covers this date; no staging/commit/push/merge/deploy.
+
+### Step 2 — Completed locally, December 3, 2026
+
+Delivered on next: explicit Book appointment / Join waitlist modes, one bounded
+month read per selection/mode, compatible date/time filtering and the shared
+availability-aware BookingCalendar used by both profiles and `/book`. Draft state
+is composed with keyed month results. Dates reuse a settled month, while changes
+to team/specialty/month/mode/retry/timezone/local day or entry intent invalidate old
+data immediately and abort obsolete reads. Month queries stay within31inclusive
+dates and omit past dates. Failures disable unknown availability and offer retry.
+A30-second clock removes passed slots and waitlist times crossing the48-hour cutoff.
+
+Booking mode only exposes future AVAILABLE times. Waitlist mode only exposes
+OCCUPIED times with server canJoinWaitlist:true still at least48hours ahead. Full,
+closed and held-only dates stay disabled for appointments; full eligible dates
+remain selectable for waitlists. Paused enrollment is accurately unavailable.
+Mode/date/team/specialty/month changes clear incompatible selection; a fresh review
+requires fresh consent. Existing action/Keep/Replace/reconciliation logic remains.
+Profiles continue to show appointments only and retain Step1's verified review link.
+
+All256Next tests (7new), Next typecheck and isolated production build pass. No
+backend application/API/config/dependency change or new backend test claim. The
+real acceptance runner uses the existing built backend and its real GraphQL rules.
+Real Next/Nest/owned replica MongoDB in Chrome verifies:
+
+- Full/closed/held/past dates disabled for booking, eligible full dates enabled only
+  in waitlist mode, near occupied dates disabled by48hours, cached date selection.
+- Mode selection and consent reset; explicit confirmation creates one ACTIVE
+  waitlist and no appointment. A separate explicit confirmation creates one patient
+  appointment with CONFIRMED status; no automatic booking/enrollment occurs.
+- Specialty changes clear selected time; an intercepted read failure disables all
+  unknown dates/times, and retry restores the month without a mutation replay.
+- Runtime-disabled enrollment is shown honestly; month navigation stays within31
+  days, keyboard PageDown focuses the heading in an empty waitlist month, and
+  the390px layout has no overflow with Los Angeles browser timezone.
+- The profile's shared calendar still disables full dates and opens fresh review
+  through Step1's handoff without a new booking write.
+
+The mobile screenshot was visually inspected. A temporary quoted-selector probe
+was corrected outside production source. Existing handoff tests caught an omitted
+entry-link/review intent in the first monthly snapshot key; it was corrected before
+acceptance. All owned processes/database files were cleaned; no external email.
+Local evidence: `/private/tmp/medconnect-fi13-step2-evidence.json`,
+`/private/tmp/medconnect-fi13-step2-mobile.png`, and
+`/private/tmp/medconnect-fi13-step2-tests.log`.
+
+Step2 was delivered at its review/manual-commit boundary. Step3's implementation
+and acceptance are recorded below; whole-journey Step4 acceptance remains pending.
+FI-13 remains In progress. No current sprint covers this date. No production flag,
+application DB, staging/commit/push/merge/deployment or main-checkout changes.
+
+### Step 3 — Completed locally, December 4, 2026
+
+Delivered on next: detailed doctor photo/fallback, clinic/address, specialty,
+start/end time, duration and actual clinic timezone (Korea time for Asia/Seoul)
+in requested review/summary/receipt. Optional missing address/photo uses honest
+fallback. New CREATE/REPLACE confirmation requires matching active public doctor/
+clinic affiliation, specialty, identity and valid timezone; Retry details performs
+keyed public reads and cannot submit. Cancel/withdraw and uncertain recovery do
+not depend on public-profile success.
+
+Change time retains clinic/doctor/specialty/date/mode, clears the selected instant,
+refreshes availability and returns focus to the time heading. If the dialog is
+reviewing a replacement, the current original is retained through the existing
+replacement URL/private-read guard. Editing never cancels it; new selection/review
+and explicit replacement confirmation are still required. Ordinary booking now
+uses Confirm appointment, reservation/cancellation copy and a busy status.
+
+Known SLOT_OCCUPIED/SLOT_UNAVAILABLE rejections lock the old review, refresh
+availability and offer Choose another time. Overlap/spacing/feature and Keep/Replace
+conflicts retain their own explanations. Unknown possibly committed replies keep
+read-only Check booking/waitlist status and never expose another mutation. Receipt
+headings reflect the returned/reconciled status, and links use its actual kind/ID.
+An ACTIVE waitlist shows separate wording, queue position when supplied and its own
+record link; it is not an appointment confirmation.
+
+All266Next tests (10new), Next typecheck and isolated production build pass. The
+backend application/API is unchanged and the acceptance uses its existing build;
+no fresh backend unit-test run is claimed. Real Next/Nest/owned replica MongoDB in
+headless Chrome verifies:
+
+- Change time preserves care team/date and restores keyboard focus without writes.
+  Public detail failure blocks confirmation; Retry details recovers the same target.
+- Broken photo falls back correctly. The390px review shows address, start/end,
+  duration, Korea time and cancellation guidance with Los Angeles browser timezone.
+- A real competitor takes a reviewed slot: no stale re-confirmation or false success;
+  read refresh/Choose another time require a new explicit selection and review.
+- Two rapid confirmation clicks produce one additional booking request. The receipt
+  deep link uses its returned appointment ID and opens that patient's own detail.
+- A conflict enters explicit replacement review. Change time retains the original,
+  which remains CONFIRMED until one explicit atomic replacement; afterward the old
+  record is CANCELED and exactly one replacement appointment remains CONFIRMED.
+- A deliberately truncated post-commit reply followed by failed recovery shows only
+  Check booking status. A later read finds the stored booking without replaying the
+  mutation. Existing uncertain/consent/replacement regression tests also pass.
+- Waitlist consent starts unchecked, and the resulting ACTIVE entry has separate
+  wording/queue position and a deep link to the returned waitlist record.
+
+The settled mobile screenshot was visually inspected; no horizontal overflow or
+runtime application exception observed in the final run. Faults and fixture data
+stay outside production source. Owned processes/database files cleaned, no external
+email. Local evidence: `/private/tmp/medconnect-fi13-step3-evidence.json`,
+`/private/tmp/medconnect-fi13-step3-mobile-review.png`, and
+`/private/tmp/medconnect-fi13-step3-tests.log`.
+
+Stop at the Step3 review/manual-commit boundary. Step4 whole-journey acceptance,
+production rollout, real Google-provider handoff and human usability observation
+remain pending/unverified. No current sprint covers December4; no production flag,
+application DB, staging/commit/push/merge/deployment or main-checkout changes.
+
+### Step 4 — Completed locally, December 4, 2026
+
+Verified Next `bde3858` and backend `d758164` with a fresh Next production Webpack
+build, Next typecheck and all 266 Next tests. Nest production build passed using a
+temporary configuration with asset watching off, and all 112 focused booking and
+authentication HTTP tests passed. Three headless Chrome runs used the built Next
+app, the Nest application and separate disposable MongoDB replicas. They verified:
+
+- A doctor profile slot survives sign-in or new patient signup with fixture email
+  and opens a freshly checked review. Failed sign-in and failed session restoration
+  preserve the exact target for retry. Close, refresh, Back and reload make no
+  booking write. A second patient cannot open the first patient's receipt link.
+- Direct booking disables full, closed and held dates. Waitlist mode opens only
+  eligible occupied times and requires explicit consent. Its ACTIVE receipt shows
+  the queue position and links to the returned waitlist record. Disabled enrollment
+  and a failed monthly read are surfaced. The Next regression suite verifies the
+  48-hour cutoff crossing. The nearest occupied clinic weekday in this browser
+  fixture was beyond 48 hours and correctly stayed eligible.
+- Review shows the care team, photo fallback, address, duration and Korea time in a
+  Los Angeles browser. At 390px, the calendar and review fit and keyboard interaction
+  selects dates and confirms an appointment. Change time keeps the care team and
+  date and returns focus to the time choices.
+- A competing patient taking the selected slot forces a fresh choice. Keep
+  preserves the existing commitment, and explicit replacement atomically cancels
+  the original and confirms its replacement. While a delayed confirmation shows
+  progress and disables its controls, duplicate clicks send one write.
+- One CONFIRMED appointment is stored for the explicit booking and its receipt
+  opens its own record. A truncated post-commit reply and failed status read leave
+  read-only recovery available. A later read finds the single committed record
+  without repeating the mutation.
+
+The isolated fixtures were cleaned and sent zero external messages. Browser evidence
+is in `/private/tmp/medconnect-fi13-step4-part{1,2,3}-evidence.json`. Step 4 changed
+project records only. Production rollout, live Google sign-in and human usability
+observation remain unverified.

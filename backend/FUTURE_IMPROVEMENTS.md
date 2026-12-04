@@ -41,7 +41,7 @@ initial recommendation; choose the next item explicitly before creating its plan
 | FI-10 | Browser demo workspace | Try booking, calendars and clinic statistics with three fictional roles, local storage and a 60-minute session | Larger | **Planned** | [Browser demo plan](BROWSER_DEMO_PLAN.md) | — |
 | FI-11 | Detailed doctor and clinic profiles | Open cards as profile pages with photos, doctor background, clinic links and a calendar that disables dates without free slots | Medium | **Completed** | [Profile plan](DOCTOR_PROFILES_PLAN.md) | December 3, 2026 |
 | FI-12 | Patient reviews and ratings | Show 1–5-star ratings, review counts and feedback from completed appointments | Larger | **Backlog** | Not created | — |
-| FI-13 | Clearer booking journey | Preserve profile selections through sign-in, clarify progress/review/confirmation, disable full booking dates and separate waitlists | Medium | **Planned** | [Booking journey plan](BOOKING_JOURNEY_PLAN.md) | — |
+| FI-13 | Clearer booking journey | Preserve profile selections through sign-in, clarify progress/review/confirmation, disable full booking dates and separate waitlists | Medium | **Completed locally** | [Booking journey plan](BOOKING_JOURNEY_PLAN.md) | December 4, 2026 |
 | FI-14 | Language-aware discovery | Filter doctors by spoken language and distinguish doctor, reception and interpreter support | Medium | **Backlog** | Not created | — |
 | FI-15 | Visit preparation information | Show clinic directions, documents to bring, accepted insurance and clinic-supplied fees | Medium | **Backlog** | Not created | — |
 
@@ -337,19 +337,20 @@ rating attribution, aggregate averages/counts, editing, reporting/moderation and
 privacy before implementation. Empty ratings must never appear as zero-star
 scores. Profile placeholders are not a delivered review system.
 
-### FI-13 — Clearer booking journey — Planned
+### FI-13 — Clearer booking journey — Completed locally
 
-Refined December 3, 2026. The [dedicated plan](BOOKING_JOURNEY_PLAN.md) defines
-Doctor → Date & time → Review → Confirmed, preserving profile selections through
-sign-in and opening review only after a fresh availability check. Scope includes
-clear visit/cancellation details, Change time, specific confirmation/receipt links,
-full-date disabling on `/book`, and a separate waitlist mode so eligible full dates
-remain reachable for enrollment. Preserve conflict/Keep/Replace handling and
-read-only reconciliation after uncertain writes; never automatically submit or
-convert an unavailable booking to a waitlist. Four delivery steps and acceptance
-checks are defined. Implementation has not started; no backend API changes are
-currently expected. Application work stays on next; any necessary API fix stays
-on backend. This is a plan, not completed behavior or production verification.
+Doctor → Date & time → Review → Confirmed preserves the profile selection through
+sign-in and signup. The monthly calendar disables full booking days and offers
+eligible occupied times in a separate waitlist mode. Review shows the visit details
+and lets patients change time, keep an existing commitment or explicitly confirm
+a replacement. Receipts open the resulting record, and uncertain submissions have
+a read-only status check.
+
+All four steps passed locally on December 4, 2026. Combined acceptance covered
+desktop and 390px Chrome with the built Next app, Nest and disposable MongoDB.
+Both builds, Next typecheck, 266 Next tests and 112 focused backend tests passed.
+Production rollout, live Google sign-in and human usability observation remain
+unverified. See the [booking journey plan](BOOKING_JOURNEY_PLAN.md) for evidence.
 
 ### FI-14 — Language-aware discovery
 
