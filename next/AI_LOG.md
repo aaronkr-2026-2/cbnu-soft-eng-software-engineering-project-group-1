@@ -1466,3 +1466,38 @@ the launcher and checked native Space activation before recording the pass.
 
 **One decision I can explain without AI:** Loading a new document on entry and
 exit keeps the live session lifecycle on the live page.
+
+## FI-10 Step 2 — Persist browser demo sessions — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Yarn, TypeScript, Node tests, Next Webpack,
+and headless Chrome DevTools with real IndexedDB.
+
+**What I asked for:** Implement Step 2 of the browser demo plan, including
+fixtures, persistence, expiration and reset.
+
+**Pre-planning:** I checked the committed Step 1 shell and the existing
+clinic-local date helpers, appointment types and confirmation dialog patterns.
+
+**Planning:** I chose one versioned workspace record and a transaction that
+checks the deadline, session ID and generation before each write.
+
+**Implementation process:** I added Seoul-relative fixtures, role persistence,
+the countdown, confirmed reset, restart and cross-tab refresh. Typecheck,
+266 existing tests and an isolated production build passed. Chrome verified
+390px layout, exact expiry, storage denial and rollback, reload, stale
+confirmation rejection, visibility recovery and separate browser contexts.
+It observed zero demo API calls. A real authenticated round trip and appointment
+workflow acceptance are pending.
+
+**What I kept as-is:** I kept the dedicated demo shell and document navigation
+added in Step 1. The demo never wrote to the live session or browser storage keys.
+
+**What I changed or rejected, and why:** I retained a minimal marker after
+discarding the expired workspace so revisiting the route can offer an explicit
+restart and preserve the meaning of the 60-minute limit.
+
+**Something the AI got wrong that I had to catch:** No AI error identified during this task.
+
+**One decision I can explain without AI:** Reset increments the generation in
+the same transaction as restoring the fixtures. A confirmation from another
+tab that was opened before reset cannot write to the restored workspace.

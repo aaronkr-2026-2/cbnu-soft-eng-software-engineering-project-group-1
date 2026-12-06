@@ -16,8 +16,17 @@ not patient records. Patient data is fetched only after session restoration.
 The browser demo at `/demo` uses its own shell under `components/demo/`. The
 custom App skips live session initialization for this route. The sign-in entry
 and demo exit use document navigation, so the demo runs in a separate page
-lifecycle from live session timers and subscriptions. The initial shell keeps
-the selected demo role in component state.
+lifecycle from live session timers and subscriptions. After hydration,
+`libs/demo/` opens a dedicated, versioned IndexedDB store for the synthetic
+appointments, slots and selected role. The fixtures use the fictional clinic's
+Seoul dates relative to the original session seed.
+
+Each command reads and writes in one transaction. The session ID and generation
+fence edits from older sessions or from before a reset. Reset swaps in the
+original fixtures and preserves the deadline. At expiry, the workspace payload
+is replaced by a marker that prompts the student to start a new session.
+Committed changes notify other tabs on a demo-only channel. Returning a tab to
+visibility reloads its snapshot.
 
 ```mermaid
 flowchart TD

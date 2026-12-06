@@ -48,30 +48,65 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+  }
 
-    button {
-      min-height: 2.75rem;
-      padding: 0.5rem 1rem;
-      border: 1px solid v.$borderColor;
-      border-radius: v.$radius;
-      background: v.$whiteColor;
-      color: v.$textColor;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
+  .demo-button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid v.$borderColor;
+    border-radius: v.$radius;
+    background: v.$whiteColor;
+    color: v.$textColor;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 
-    button[aria-pressed='true'] {
+    &[aria-pressed='true'] {
       border-color: v.$primary;
       background: v.$primary;
       color: v.$whiteColor;
     }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
   }
 
-  .demo-role-picker button:focus-visible,
+  .demo-button:focus-visible,
   .demo-header a:focus-visible {
     outline: 2px solid v.$primary;
     outline-offset: 3px;
+  }
+
+  .demo-session-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+
+    p {
+      margin: 0;
+    }
+
+    strong {
+      padding-left: 0.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .demo-storage-error {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid v.$borderColor;
+    border-radius: v.$radius;
+    background: v.$whiteColor;
+
+    p {
+      margin: 0 0 0.75rem;
+    }
   }
 
   .demo-role-view {
@@ -88,6 +123,10 @@
     p {
       margin: 0.5rem 0 0;
       color: v.$mutedTextColor;
+    }
+
+    .demo-button {
+      margin-top: 1rem;
     }
   }
 }
