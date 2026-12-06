@@ -1538,3 +1538,39 @@ walkthrough and corrected the singular counts before the final checks.
 
 **One decision I can explain without AI:** Checking slot availability inside
 the same transaction as booking prevents two tabs from committing the same slot.
+
+## FI-10 Step 4 — Classroom acceptance — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Yarn, TypeScript, Node tests, Chrome DevTools,
+production Next, Nest and a disposable MongoDB replica set.
+
+**What I asked for:** Finish FI-10 classroom acceptance and record the result.
+
+**Pre-planning:** I checked the Step 3 commit, existing session and workflow
+evidence, and the shared plan's desktop, mobile and live-session checks.
+
+**Planning:** I used a repeatable headless Chrome check for both viewport sizes
+and a separate disposable backend for the actual signed-in round trip.
+
+**Implementation process:** I added `yarn test:demo-browser` and ran it against
+an isolated production build at 1280px and 390px. Typecheck and 271 tests passed.
+Chrome verified role switching, booking, both outcomes, report counts, stale
+confirmations, storage denial and rollback, cross-tab refresh and exact expiry.
+The signed-in check preserved the refresh cookie, browser storage and real
+appointment. Chrome and Nest recorded zero demo requests, and the MongoDB data
+matched across all 16 collections.
+
+**What I kept as-is:** The demo and live application source and dependencies
+needed no changes for acceptance.
+
+**What I changed or rejected, and why:** I kept the repeatable viewport check
+independent of the backend. The signed-in check used a separate synthetic stack.
+
+**Something the AI got wrong that I had to catch:** A selector string initially
+failed syntax validation. The first browser probes also advanced after matching
+the booking row on the wrong role or the reset dialog’s mention of Patient view.
+I corrected the selector and waited for the committed role heading before
+asserting its contents. The corrected probes passed.
+
+**One decision I can explain without AI:** Checking requests and comparing the
+database during the demo verifies isolation while a real live session exists.
