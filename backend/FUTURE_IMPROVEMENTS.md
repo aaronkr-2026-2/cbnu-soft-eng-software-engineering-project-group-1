@@ -38,7 +38,7 @@ initial recommendation; choose the next item explicitly before creating its plan
 | FI-07 | Square directory photos and upload cropper | Display doctor and clinic card photos at 1:1 and let members crop replacement photos before uploading           | Medium         | **Completed** | `next/IMAGE_CROPPER_PLAN.md` on branch `next`               | November 5, 2026  |
 | FI-08 | Email verification                         | Verify email ownership with an expiring code before creating a new email/password account                       | Medium         | **Completed** | [Email verification plan](EMAIL_VERIFICATION_PLAN.md)       | November 13, 2026 |
 | FI-09 | Package adoption and modular refactoring | Reduce custom infrastructure and split large backend/frontend functions while preserving existing behavior | Larger | **Completed locally** | [Refactoring plan](PACKAGE_REFACTORING_PLAN.md) | November 23, 2026 |
-| FI-10 | Browser demo workspace | Try booking, calendars and clinic statistics with three fictional roles, local storage and a 60-minute session | Larger | **Planned** | [Browser demo plan](BROWSER_DEMO_PLAN.md) | — |
+| FI-10 | Browser demo workspace | Try booking, calendars and clinic statistics with three fictional roles, IndexedDB and a 60-minute session | Larger | **Completed locally** | [Browser demo plan](BROWSER_DEMO_PLAN.md) | December 6, 2026 |
 | FI-11 | Detailed doctor and clinic profiles | Open cards as profile pages with photos, doctor background, clinic links and a calendar that disables dates without free slots | Medium | **Completed** | [Profile plan](DOCTOR_PROFILES_PLAN.md) | December 3, 2026 |
 | FI-12 | Patient reviews and ratings | Show 1–5-star ratings, review counts and feedback from completed appointments | Larger | **Backlog** | Not created | — |
 | FI-13 | Clearer booking journey | Preserve profile selections through sign-in, clarify progress/review/confirmation, disable full booking dates and separate waitlists | Medium | **Completed locally** | [Booking journey plan](BOOKING_JOURNEY_PLAN.md) | December 4, 2026 |
@@ -299,7 +299,7 @@ remain intact.220Next tests/types and both corrected builds pass; unchanged back
 959-test evidence retained (1,179total). NEXT-022 is resolved. BullMQ stays deferred;
 production limits and B-033 remain. See the plan's resumed acceptance for full proof.
 
-### FI-10 — Browser demo workspace — Planned
+### FI-10 — Browser demo workspace — Completed locally
 
 Give students a shareable demo link with fictional clinic, doctor and patient
 roles. The roles share appointments in one browser so students can book,
@@ -308,6 +308,14 @@ Changes stay on the device for a 60-minute session. **Reset demo** restores
 the original fixtures and keeps the session's expiry. Demo actions make zero
 live API calls. The [dedicated plan](BROWSER_DEMO_PLAN.md) defines the local
 adapter, storage lifecycle, four delivery steps and classroom acceptance.
+
+Completed locally December 6, 2026. Next typecheck, all 271 tests and an
+isolated production build passed. Chrome verified the workflow at 1280px
+and 390px, browser persistence, reset and expiry. A signed-in round trip
+through real Nest preserved the account and its appointment. Chrome and Nest
+recorded zero API requests during the demo, and the data in all 16 disposable
+MongoDB collections matched before and after. Production rollout and a
+classroom run with students remain pending.
 
 ### FI-11 — Detailed doctor and clinic profiles — Completed locally
 

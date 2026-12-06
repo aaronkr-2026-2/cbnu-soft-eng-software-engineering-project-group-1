@@ -2,7 +2,8 @@
 
 Date: December 3, 2026 (Asia/Seoul)
 
-Status: **Planned**. Implementation has not started.
+Status: **Completed locally** on December 6, 2026 (Asia/Seoul). Production
+rollout and a classroom run with students remain pending.
 
 ## Goal and scope
 
@@ -85,9 +86,10 @@ including when a demo starts near a month boundary.
   opening a saved workspace, applying changes or resetting. Recheck when the
   tab returns to visibility. Use a timer only to update the countdown and
   transition an open workspace to the expired screen.
-- Expired records stop being usable at the boundary. Remove them when the app
-  observes expiry. A closed page cannot delete a record on a schedule, so the
-  next visit checks and clears it before displaying any saved data.
+- Expired records stop being usable at the boundary. When the app observes
+  expiry, it discards the workspace payload and keeps an expiry marker for the
+  restart screen. A closed page cannot clear the payload on a schedule, so the
+  next visit does it before displaying saved data.
 - Read, validate and save each action in one IndexedDB write transaction.
   Check the generation so an action left open before reset cannot recreate an
   old edit. Publish a change to other open demo tabs after it commits and reload
@@ -123,6 +125,34 @@ instructions before each step. Verify and review each agreed step separately.
 | Live network isolation | Capture requests during entry, every supported action, role switches, reload, reset and expiry. Fail the check on calls to live GraphQL, REST or session endpoints. Verify the demo still works with those endpoints blocked. |
 | Browser behavior | Keyboard access to role controls and reset, readable countdown and chart labels at 390px, and useful error feedback when IndexedDB is unavailable. |
 
-Run Next.js typecheck, tests and an isolated production build. Use real browser
-storage for the persistence and expiry acceptance. Report actual verification
-results before setting FI-10 to **Completed**.
+## Local acceptance — December 6, 2026
+
+Next typecheck, all 271 Node tests and the isolated production build passed.
+The production browser check passed at 1280px and 390px with real IndexedDB
+and the live endpoints blocked.
+
+| Area | Verified result |
+| --- | --- |
+| Walkthrough | One patient booking appeared in both staff calendars. Clinic and patient cancellation updated the shared visits. Completed and No-show were each verified. The clinic report's cards, bars and donut matched the same records, with scheduled Seoul dates spanning a month boundary. |
+| Booking and roles | Unit and browser checks rejected unavailable, duplicate, wrong-role and premature actions. Simultaneous confirmations produced one booking. A failed storage write left the previous record visible and persisted. |
+| Reload and reset | Reload preserved the selected role and appointments. Reset restored the original fixtures with the same deadline. A confirmation opened before reset could not change the restored records. |
+| 60-minute boundary | A controlled clock kept the session active one millisecond before expiry and required an explicit restart at the deadline. A closed tab's expired data cleared on reopening. A hidden tab refreshed on return even without BroadcastChannel. |
+| Device and sign-in isolation | An independent browser context received its own fixtures. A synthetic patient signed in through production Next and real Nest. Entry, booking, role switches, reset and reload preserved the Secure HttpOnly refresh cookie and unrelated browser storage. Exit restored the same identity and original live appointment through the normal refresh flow. |
+| Live network and database | Chrome recorded zero API requests with the live URLs blocked, and Nest received none during the demo phase. Document navigation handled entry and exit. A before-and-after comparison of the records in all 16 collections of the disposable MongoDB replica matched. |
+| Browser behavior | Chrome verified keyboard role switching and reset, readable countdown and chart labels at 390px, and storage denial and retry. |
+
+To repeat the desktop and mobile browser check, run these commands from
+`next/` on the `next` branch with Node.js 22 or later and Chrome or Chromium.
+Set `CHROME_BINARY` when the executable differs from the macOS Chrome path
+or the `chromium` command used on other platforms.
+
+```bash
+yarn typecheck
+yarn test
+yarn build
+yarn test:demo-browser
+```
+
+The repeatable browser check starts its own loopback server and disposable
+Chrome profiles. The signed-in acceptance used a separate disposable Nest and
+MongoDB stack with synthetic accounts and appointments.

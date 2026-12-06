@@ -1657,3 +1657,17 @@ always within 48 hours. It now uses the actual interval and the automated Next
 cutoff regression passed. No application changes were needed. The shared plan
 and roadmap mark FI-13 complete locally. Production rollout, live Google sign-in
 and human usability observation remain unverified.
+
+## FI-10 Step 4 — Browser demo acceptance — 2026-12-06
+
+I asked Codex to finish classroom acceptance and record the result in the
+browser demo plan and roadmap. The production Next build passed typecheck and
+271 tests. Chrome verified the workflow at 1280px and 390px. A separate
+production Next and real Nest run used synthetic appointments in a disposable
+MongoDB replica. The existing login's Secure HttpOnly refresh cookie survived
+the demo, and the account and appointment were visible again after normal
+refresh. Chrome and Nest observed zero API requests during the demo, and a
+digest of records from all 16 MongoDB collections matched before and after.
+The first browser runner waited on dialog copy instead of the committed role
+heading after reset. I had it wait for the Patient heading and rerun acceptance.
+The app needed no changes. The plan and roadmap record completion locally.
