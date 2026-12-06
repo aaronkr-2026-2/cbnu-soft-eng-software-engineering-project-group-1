@@ -134,6 +134,31 @@ const MemberSchema = new Schema({
     type: String,
   },
 
+  // Optional, doctor-supplied background. Absent on existing accounts.
+  doctorEducation: { type: String, trim: true, maxlength: 2000 },
+  doctorLanguages: {
+    type: [{ type: String, trim: true, minlength: 1, maxlength: 80 }],
+    default: undefined,
+    validate: {
+      validator: (value: string[] | undefined) =>
+        !value ||
+        (value.length <= 20 &&
+          new Set(value.map((entry) => entry.toLowerCase())).size ===
+            value.length),
+      message: 'Provide at most 20 distinct languages',
+    },
+  },
+  doctorExperienceYears: {
+    type: Number,
+    min: 0,
+    max: 80,
+    validate: {
+      validator: (value: number | null | undefined) =>
+        value == null || Number.isInteger(value),
+      message: 'Experience must be a whole number of years',
+    },
+  },
+
   // Clinic data is used only when memberType is CLINIC.
   clinicName: {
     type: String,

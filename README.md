@@ -78,6 +78,10 @@ this does not establish deployed integration or enable automatic waitlist bookin
   button/callback flow; successful live provider login remains unverified.
 - **Authentication protection:** Authentication rate limiting and current-account
   checks for protected appointment operations.
+- **Doctor background:** Public member profiles include optional doctor-supplied
+  education, spoken languages and years of experience. Authenticated doctors can
+  edit their own background through `updateMember`; patient/clinic accounts cannot
+  write these fields. Ratings/reviews remain planned under FI-12.
 - **Public member profiles:** GraphQL lookup for active USER, DOCTOR, and CLINIC
   members, with private contact and credential fields excluded.
 - **Private current-member profile:** Authenticated `myProfile` returns your profile,

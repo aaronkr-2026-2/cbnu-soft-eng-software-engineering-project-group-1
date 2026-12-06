@@ -38,6 +38,12 @@ initial recommendation; choose the next item explicitly before creating its plan
 | FI-07 | Square directory photos and upload cropper | Display doctor and clinic card photos at 1:1 and let members crop replacement photos before uploading           | Medium         | **Completed** | `next/IMAGE_CROPPER_PLAN.md` on branch `next`               | November 5, 2026  |
 | FI-08 | Email verification                         | Verify email ownership with an expiring code before creating a new email/password account                       | Medium         | **Completed** | [Email verification plan](EMAIL_VERIFICATION_PLAN.md)       | November 13, 2026 |
 | FI-09 | Package adoption and modular refactoring | Reduce custom infrastructure and split large backend/frontend functions while preserving existing behavior | Larger | **Completed locally** | [Refactoring plan](PACKAGE_REFACTORING_PLAN.md) | November 23, 2026 |
+| FI-10 | Browser demo workspace | Try booking, calendars and clinic statistics with three fictional roles, IndexedDB and a 60-minute session | Larger | **Completed locally** | [Browser demo plan](BROWSER_DEMO_PLAN.md) | December 6, 2026 |
+| FI-11 | Detailed doctor and clinic profiles | Open cards as profile pages with photos, doctor background, clinic links and a calendar that disables dates without free slots | Medium | **Completed** | [Profile plan](DOCTOR_PROFILES_PLAN.md) | December 3, 2026 |
+| FI-12 | Patient reviews and ratings | Show 1–5-star ratings, review counts and feedback from completed appointments | Larger | **Backlog** | Not created | — |
+| FI-13 | Clearer booking journey | Preserve profile selections through sign-in, clarify progress/review/confirmation, disable full booking dates and separate waitlists | Medium | **Completed locally** | [Booking journey plan](BOOKING_JOURNEY_PLAN.md) | December 4, 2026 |
+| FI-14 | Language-aware discovery | Filter doctors by spoken language and distinguish doctor, reception and interpreter support | Medium | **Backlog** | Not created | — |
+| FI-15 | Visit preparation information | Show clinic directions, documents to bring, accepted insurance and clinic-supplied fees | Medium | **Backlog** | Not created | — |
 
 ## Scope notes for future plans
 
@@ -293,6 +299,81 @@ remain intact.220Next tests/types and both corrected builds pass; unchanged back
 959-test evidence retained (1,179total). NEXT-022 is resolved. BullMQ stays deferred;
 production limits and B-033 remain. See the plan's resumed acceptance for full proof.
 
+### FI-10 — Browser demo workspace — Completed locally
+
+Give students a shareable demo link with fictional clinic, doctor and patient
+roles. The roles share appointments in one browser so students can book,
+switch roles, cancel or record outcomes, and see clinic statistics change.
+Changes stay on the device for a 60-minute session. **Reset demo** restores
+the original fixtures and keeps the session's expiry. Demo actions make zero
+live API calls. The [dedicated plan](BROWSER_DEMO_PLAN.md) defines the local
+adapter, storage lifecycle, four delivery steps and classroom acceptance.
+
+Completed locally December 6, 2026. Next typecheck, all 271 tests and an
+isolated production build passed. Chrome verified the workflow at 1280px
+and 390px, browser persistence, reset and expiry. A signed-in round trip
+through real Nest preserved the account and its appointment. Chrome and Nest
+recorded zero API requests during the demo, and the data in all 16 disposable
+MongoDB collections matched before and after. Production rollout and a
+classroom run with students remain pending.
+
+### FI-11 — Detailed doctor and clinic profiles — Completed locally
+
+Selected December 3, 2026 from the supplied MedConnect user review. Doctor and
+clinic cards open dedicated pages. Doctor profiles show a photo, specialties,
+current clinic, education, experience and spoken languages. Doctors maintain
+background fields through their own My Page. Public month availability disables
+full, closed and past dates; selecting a free day shows times linked to booking.
+Clinic profiles show their photo, address, timezone, doctor team and a doctor-selector calendar. Five empty
+stars mean unrated; actual patient scores and reviews belong to FI-12. See the
+[implementation plan](DOCTOR_PROFILES_PLAN.md) for checks and release limits.
+
+Completed locally December 3, 2026: 102 focused backend HTTP tests and all 238
+Next tests pass; both typechecks, backend lint and both production builds pass.
+Real Nest/Next/disposable MongoDB checks verify persisted doctor background,
+public reads, wrong-role denial, doctor/clinic navigation, full-date disabling,
+keyboard selection, exact-slot booking links, timezone independence and 390px
+layout. Backend build used a temporary config disabling asset watching after the
+normal build hit the local EMFILE watcher limit. Production deployment remains
+unperformed; ratings/reviews remain FI-12.
+
+### FI-12 — Patient reviews and ratings
+
+Allow patients to leave a 1–5-star rating and optional written feedback after a
+completed visit, with at most one review per visit. Define clinic-versus-doctor
+rating attribution, aggregate averages/counts, editing, reporting/moderation and
+privacy before implementation. Empty ratings must never appear as zero-star
+scores. Profile placeholders are not a delivered review system.
+
+### FI-13 — Clearer booking journey — Completed locally
+
+Doctor → Date & time → Review → Confirmed preserves the profile selection through
+sign-in and signup. The monthly calendar disables full booking days and offers
+eligible occupied times in a separate waitlist mode. Review shows the visit details
+and lets patients change time, keep an existing commitment or explicitly confirm
+a replacement. Receipts open the resulting record, and uncertain submissions have
+a read-only status check.
+
+All four steps passed locally on December 4, 2026. Combined acceptance covered
+desktop and 390px Chrome with the built Next app, Nest and disposable MongoDB.
+Both builds, Next typecheck, 266 Next tests and 112 focused backend tests passed.
+Production rollout, live Google sign-in and human usability observation remain
+unverified. See the [booking journey plan](BOOKING_JOURNEY_PLAN.md) for evidence.
+
+### FI-14 — Language-aware discovery
+
+Use doctor-supplied spoken languages as a starting point for directory filters.
+Distinguish languages spoken by the doctor from reception/interpreter assistance.
+Define language normalization and missing-information behavior before filtering;
+do not infer language ability from names, nationality or clinic location.
+
+### FI-15 — Visit preparation information
+
+Provide clinic-maintained directions, required documents, insurance acceptance and
+fees when supplied. Clearly identify missing information and its source; do not
+invent prices or imply universal insurance coverage. Prioritize international
+students and foreigners preparing for a first visit.
+
 ## Modular delivery workflow
 
 1. Select a roadmap item and refine its scope before implementation.
@@ -323,3 +404,6 @@ production limits and B-033 remain. See the plan's resumed acceptance for full p
   browser/API acceptance and real Gmail verification/signup/login/refresh evidence
   are recorded above and in the [email verification plan](EMAIL_VERIFICATION_PLAN.md).
   Application database setup and coordinated production deployment remain unperformed.
+
+- FI-11 — Completed locally December 3, 2026; profile/background/calendar evidence
+  and coordinated rollout limits are recorded in [the plan](DOCTOR_PROFILES_PLAN.md).
