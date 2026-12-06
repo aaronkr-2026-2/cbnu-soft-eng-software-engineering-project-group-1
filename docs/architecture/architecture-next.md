@@ -28,6 +28,13 @@ is replaced by a marker that prompts the student to start a new session.
 Committed changes notify other tabs on a demo-only channel. Returning a tab to
 visibility reloads its snapshot.
 
+The demo appointment adapter checks the selected role, ownership, availability,
+status and visit timing inside that same transaction. Patient bookings, staff
+calendars and clinic statistics all read the committed demo appointments. The
+staff views reuse the shared calendar grid, and the demo and live clinic both
+render the same report component. The demo supplies local counts grouped by the
+scheduled Seoul date, including for cancellations.
+
 ```mermaid
 flowchart TD
   Routes[Pages and shared layout] --> Features[Discovery, Auth, Profile, Patient Care, Workspace, Notifications]

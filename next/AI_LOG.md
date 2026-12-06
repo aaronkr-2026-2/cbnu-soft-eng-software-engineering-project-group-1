@@ -1501,3 +1501,40 @@ restart and preserve the meaning of the 60-minute limit.
 **One decision I can explain without AI:** Reset increments the generation in
 the same transaction as restoring the fixtures. A confirmation from another
 tab that was opened before reset cannot write to the restored workspace.
+
+## FI-10 Step 3 — Local appointment workflows — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Prettier, Yarn, TypeScript, Node tests,
+Next Webpack and headless Chrome DevTools with real IndexedDB.
+
+**What I asked for:** Implement the demo booking, calendar, appointment action
+and statistics workflows from Step 3.
+
+**Pre-planning:** I checked the committed demo session, reusable calendar grid
+and report presentation, and the FI-05 count boundaries.
+
+**Planning:** I used one local action adapter in the existing transaction so
+the Patient, Doctor and Clinic views would read the same committed records.
+
+**Implementation process:** I added booking, Patient and Clinic cancellation,
+Doctor and Clinic calendars, and completed and no-show outcomes. I reused the
+clinic report presentation and counted scheduled visits by Seoul date. Typecheck,
+271 tests and the isolated production build passed. Chrome verified the
+390px walkthrough, both outcomes, matching report charts, duplicate and stale
+confirmation rejection, storage rollback, reload and zero demo API calls.
+The session regression suite passed. Classroom acceptance and an authenticated
+round trip remain in Step 4.
+
+**What I kept as-is:** I preserved the live statistics loader and existing
+calendar behavior for live callers.
+
+**What I changed or rejected, and why:** I defaulted the demo report to the
+full fixture period so an exercise that straddles a month boundary shows both
+the past and future seeded visits.
+
+**Something the AI got wrong that I had to catch:** The report showed
+`1 visits` when a single visit remained unresolved. I spotted it during the
+walkthrough and corrected the singular counts before the final checks.
+
+**One decision I can explain without AI:** Checking slot availability inside
+the same transaction as booking prevents two tabs from committing the same slot.

@@ -9,6 +9,8 @@ import {
 export function BookingCalendar({
   value,
   minimum,
+  maximum,
+  today = minimum,
   disabled,
   onChange,
   month: controlledMonth,
@@ -16,9 +18,12 @@ export function BookingCalendar({
   availableDates = [],
   loading = false,
   unavailableLabel = 'no available appointments',
+  helpText = 'Dates without eligible times are disabled.',
 }: {
   value: string;
   minimum: string;
+  maximum?: string;
+  today?: string;
   disabled: boolean;
   onChange: (date: string) => void;
   month?: string;
@@ -26,6 +31,7 @@ export function BookingCalendar({
   availableDates?: readonly string[];
   loading?: boolean;
   unavailableLabel?: string;
+  helpText?: string;
 }) {
   const [localMonth, setLocalMonth] = useState(
     value.slice(0, 7) || minimum.slice(0, 7),
@@ -40,7 +46,9 @@ export function BookingCalendar({
   const enabled =
     !disabled && !loading
       ? [...availableDates]
-          .filter((day) => day.startsWith(month) && day >= minimum)
+          .filter((day) =>
+            day.startsWith(month) && day >= minimum && (!maximum || day <= maximum),
+          )
           .sort()
       : [];
   const tabDate = enabled.includes(focused)
@@ -77,7 +85,9 @@ export function BookingCalendar({
   }).format(calendarDate(`${month}-01`));
   function navigate(direction: 1 | -1, keyboard = false) {
     const next = shiftMonth(`${month}-01`, direction).slice(0, 7);
-    if (disabled || next < minimum.slice(0, 7)) return;
+    if (
+      disabled || next < minimum.slice(0, 7) || (maximum && next > maximum.slice(0, 7))
+    ) return;
     if (keyboard) pendingFocus.current = direction;
     if (onMonthChange) onMonthChange(next);
     else setLocalMonth(next);
@@ -128,7 +138,7 @@ export function BookingCalendar({
         <button
           type="button"
           aria-label="Next month"
-          disabled={disabled}
+          disabled={disabled || (!!maximum && month >= maximum.slice(0, 7))}
           onClick={() => navigate(1)}
         >
           ›
@@ -177,7 +187,7 @@ export function BookingCalendar({
                       disabled={!enabled.includes(day)}
                       tabIndex={day === tabDate ? 0 : -1}
                       aria-label={`${fullDate(day)}${!loading && !enabled.includes(day) ? `, ${unavailableLabel}` : ''}`}
-                      aria-current={day === minimum ? 'date' : undefined}
+                      aria-current={day === today ? 'date' : undefined}
                       className={
                         day === value && enabled.includes(day)
                           ? 'is-selected'
@@ -201,7 +211,7 @@ export function BookingCalendar({
         {enabled.includes(value) ? fullDate(value) : 'Choose an available day'}
       </p>
       <p className="care-meta" id={helpId}>
-        Dates without eligible times are disabled. Use arrow keys to move
+        {helpText} Use arrow keys to move
         between available dates and Enter or Space to select. Page Up and Page
         Down change month.
       </p>

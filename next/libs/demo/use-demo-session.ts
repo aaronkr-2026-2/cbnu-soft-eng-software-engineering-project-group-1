@@ -5,6 +5,7 @@ import {
   type DemoCommand,
   type DemoSnapshot,
 } from './session';
+import type { DemoFeedback } from './appointments';
 
 type WorkspaceState = {
   snapshot?: DemoSnapshot;
@@ -17,9 +18,9 @@ export function useDemoSession() {
     now: 0,
     storageError: false,
   });
-  const queue = useRef<((command: DemoCommand) => Promise<boolean>) | null>(null);
+  const queue = useRef<((command: DemoCommand) => Promise<DemoFeedback | undefined>) | null>(null);
   const run = useCallback(
-    (command: DemoCommand) => queue.current?.(command) ?? Promise.resolve(false),
+    (command: DemoCommand) => queue.current?.(command) ?? Promise.resolve(undefined),
     [],
   );
 
@@ -33,14 +34,14 @@ export function useDemoSession() {
 
     queue.current = (command) => {
       const operation = pending.then(async () => {
-        if (!mounted) return false;
+        if (!mounted) return;
         try {
-          const { snapshot, changed } = await commitDemo(command);
+          const { snapshot, changed, feedback } = await commitDemo(command);
           if (mounted) {
             setState({ snapshot, now: Date.now(), storageError: false });
             if (changed) channel?.postMessage('changed');
           }
-          return true;
+          return feedback;
         } catch {
           if (mounted) {
             setState((previous) => ({
@@ -49,7 +50,6 @@ export function useDemoSession() {
               storageError: true,
             }));
           }
-          return false;
         }
       });
       pending = operation.then(() => {});
@@ -108,6 +108,7 @@ export function useDemoSession() {
     remainingSeconds:
       expiresAt === null ? 0 : Math.max(0, Math.ceil((expiresAt - state.now) / 1000)),
     storageError: state.storageError,
+    now: state.now,
     run,
   };
 }

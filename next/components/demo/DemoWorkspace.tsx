@@ -16,35 +16,27 @@ import {
 } from '../../libs/demo/fixtures';
 import type { DemoCommand, DemoIdentity } from '../../libs/demo/session';
 import { useDemoSession } from '../../libs/demo/use-demo-session';
+import { DemoAppointments } from './DemoAppointments';
 
-const profiles: Record<DemoRole, { name: string; description: string }> = {
-  Patient: {
-    name: demoPatient.name,
-    description: 'Book a visit and view your appointments.',
-  },
-  Doctor: {
-    name: demoDoctor.name,
-    description: 'See scheduled visits in your calendar.',
-  },
-  Clinic: {
-    name: demoClinic.name,
-    description: 'Manage clinic visits and view appointment statistics.',
-  },
+const profiles: Record<DemoRole, string> = {
+  Patient: demoPatient.name,
+  Doctor: demoDoctor.name,
+  Clinic: demoClinic.name,
 };
 
 export function DemoWorkspace() {
-  const { session, expired, remainingSeconds, storageError, run } = useDemoSession();
+  const { session, expired, remainingSeconds, storageError, now, run } = useDemoSession();
   const [busy, setBusy] = useState(false);
   const [reset, setReset] = useState<DemoIdentity | null>(null);
-  const profile = session && profiles[session.role];
   const minutes = Math.floor(remainingSeconds / 60);
   const seconds = String(remainingSeconds % 60).padStart(2, '0');
 
   async function submit(command: DemoCommand) {
     if (busy) return;
     setBusy(true);
-    await run(command);
+    const feedback = await run(command);
     setBusy(false);
+    return feedback;
   }
 
   return (
@@ -72,7 +64,7 @@ export function DemoWorkspace() {
             </button>
           </div>
         )}
-        {session && profile ? (
+        {session ? (
           <>
             <div className="demo-session-controls">
               <p>
@@ -101,14 +93,20 @@ export function DemoWorkspace() {
                 </button>
               ))}
             </div>
-            <section className="demo-role-view" aria-label="Selected role" aria-live="polite">
-              <h2>{session.role} view</h2>
+            <section className="demo-role-view" aria-labelledby="demo-role-title">
+              <h2 id="demo-role-title" aria-live="polite">{session.role} view</h2>
               <p>
-                <strong>{profile.name}</strong>
+                <strong>{profiles[session.role]}</strong>
                 {session.role !== 'Clinic' && ` · ${demoClinic.name}`}
+                {' · Korea time'}
               </p>
-              <p>{profile.description}</p>
-              <p>Appointment tools are coming in a later step.</p>
+              <DemoAppointments
+                key={`${session.id}:${session.generation}:${session.role}`}
+                session={session}
+                now={now}
+                busy={busy}
+                submit={submit}
+              />
             </section>
             <Dialog
               open={reset?.id === session.id}

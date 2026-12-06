@@ -1,4 +1,5 @@
 import { demoFixtures, type DemoRole } from './fixtures';
+import { applyDemoAction, type DemoAction, type DemoFeedback } from './appointments';
 
 const databaseName = 'medconnect-browser-demo';
 const storeName = 'workspace';
@@ -20,7 +21,8 @@ export type DemoSnapshot = DemoSession | ExpiredDemo;
 export type DemoCommand =
   | { type: 'load' | 'start' }
   | { type: 'reset'; expected: DemoIdentity }
-  | { type: 'switch-role'; expected: DemoIdentity; role: DemoRole };
+  | { type: 'switch-role'; expected: DemoIdentity; role: DemoRole }
+  | { type: 'appointment'; expected: DemoIdentity; role: DemoRole; action: DemoAction };
 
 function createSession(now: number): DemoSession {
   return {
@@ -34,7 +36,7 @@ function createSession(now: number): DemoSession {
   };
 }
 
-function applyCommand(
+function resolveSession(
   stored: DemoSnapshot | undefined,
   command: DemoCommand,
   now: number,
@@ -64,7 +66,35 @@ function applyCommand(
       role: 'Patient',
     };
   }
-  return command.role === stored.role ? stored : { ...stored, role: command.role };
+  return command.type === 'switch-role' && command.role !== stored.role
+    ? { ...stored, role: command.role }
+    : stored;
+}
+
+export function applyDemoCommand(
+  stored: DemoSnapshot | undefined,
+  command: DemoCommand,
+  now: number,
+) {
+  const snapshot = resolveSession(stored, command, now);
+  if (command.type !== 'appointment') return { snapshot };
+  if (
+    snapshot.kind !== 'active' ||
+    snapshot.id !== command.expected.id ||
+    snapshot.generation !== command.expected.generation ||
+    snapshot.role !== command.role
+  ) {
+    const feedback: DemoFeedback = {
+      kind: 'error',
+      message: 'The demo changed before this action was saved. Review the current workspace.',
+    };
+    return { snapshot, feedback };
+  }
+  const result = applyDemoAction(snapshot, snapshot.role, command.action, now);
+  return {
+    snapshot: result.appointments ? { ...snapshot, appointments: result.appointments } : snapshot,
+    feedback: result.feedback,
+  };
 }
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -85,7 +115,7 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-type DemoCommit = { snapshot: DemoSnapshot; changed: boolean };
+type DemoCommit = { snapshot: DemoSnapshot; changed: boolean; feedback?: DemoFeedback };
 
 export async function commitDemo(command: DemoCommand): Promise<DemoCommit> {
   const database = await openDatabase();
@@ -102,10 +132,10 @@ export async function commitDemo(command: DemoCommand): Promise<DemoCommit> {
       request.onsuccess = () => {
         try {
           const stored: DemoSnapshot | undefined = request.result;
-          const snapshot = applyCommand(stored, command, Date.now());
+          const { snapshot, feedback } = applyDemoCommand(stored, command, Date.now());
           const changed = snapshot !== stored;
           if (changed) store.put(snapshot, workspaceKey);
-          result = { snapshot, changed };
+          result = { snapshot, changed, feedback };
         } catch (error) {
           failure = error;
           transaction.abort();
