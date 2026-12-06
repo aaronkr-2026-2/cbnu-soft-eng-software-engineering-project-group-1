@@ -9,7 +9,7 @@ import '../styles/style.scss';
 export default function App(props: AppProps) {
   const { Component, pageProps } = props;
   useEffect(() => {
-    if (!['/forgot-password', '/reset-password'].includes(props.router.pathname)) initializeSession();
+    if (!['/demo', '/forgot-password', '/reset-password'].includes(props.router.pathname)) initializeSession();
   }, [props.router.pathname]);
   return (
     <AppCacheProvider {...props}>

@@ -13,6 +13,12 @@ and shared layout. `_app.tsx` initializes the in-memory session store and theme;
 `_document.tsx` supplies Emotion SSR styles. Static pages contain public shells,
 not patient records. Patient data is fetched only after session restoration.
 
+The browser demo at `/demo` uses its own shell under `components/demo/`. The
+custom App skips live session initialization for this route. The sign-in entry
+and demo exit use document navigation, so the demo runs in a separate page
+lifecycle from live session timers and subscriptions. The initial shell keeps
+the selected demo role in component state.
+
 ```mermaid
 flowchart TD
   Routes[Pages and shared layout] --> Features[Discovery, Auth, Profile, Patient Care, Workspace, Notifications]

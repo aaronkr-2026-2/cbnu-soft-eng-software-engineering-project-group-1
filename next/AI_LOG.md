@@ -1432,3 +1432,37 @@ runtime acceptance error was identified in the final implementation.
 
 **One decision I can explain without AI:** A missing public profile can block a new
 booking review, but must not block checking whether an earlier request committed.
+
+## FI-10 Step 1 — Browser demo entry — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Yarn, TypeScript, Node tests, Next Webpack,
+and headless Chrome DevTools.
+
+**What I asked for:** Start implementing the agreed browser demo plan.
+
+**Pre-planning:** I found FI-10 on the backend worktree, checked the Next
+worktree and traced session initialization, sign-in and the shared layout.
+
+**Planning:** I chose plain anchors across the demo boundary and native buttons
+to switch fictional roles within the demo shell.
+
+**Implementation process:** I added `/demo`, the sign-in entry, role switcher,
+scoped styles and the session bootstrap exception. Typecheck, all 266 existing
+tests and the isolated production build passed. Chrome confirmed signed-out
+entry, keyboard activation, 390px layout, reload, zero demo API requests or live
+session channels, and preservation of synthetic cookie and storage values.
+Fixtures, persistence, expiry, reset and appointment actions remain pending.
+
+**What I kept as-is:** I preserved the live sign-in flow and session bootstrap
+on existing pages.
+
+**What I changed or rejected, and why:** The role is component state until the
+planned browser storage layer is added in Step 2.
+
+**Something the AI got wrong that I had to catch:** I gave the temporary browser
+runner a name that collided with its request counter and sent an incomplete
+Enter event in the keyboard probe. The runner exposed both problems. I renamed
+the launcher and checked native Space activation before recording the pass.
+
+**One decision I can explain without AI:** Loading a new document on entry and
+exit keeps the live session lifecycle on the live page.

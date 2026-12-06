@@ -1,0 +1,93 @@
+@use '../../variables' as v;
+
+.demo-workspace {
+  min-height: 100vh;
+  background: v.$backgroundColor;
+  color: v.$textColor;
+
+  .demo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem max(1rem, calc((100% - v.$containerWidth) / 2));
+    background: v.$whiteColor;
+    border-bottom: 1px solid v.$borderColor;
+  }
+
+  .demo-header a {
+    padding: 0.5rem 0;
+    color: v.$primary;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .demo-main {
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4rem) 1rem;
+  }
+
+  .demo-label {
+    margin-bottom: 0.5rem;
+    color: v.$primary;
+    font-weight: 700;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .demo-description {
+    margin: 0.75rem 0 1.5rem;
+    color: v.$mutedTextColor;
+  }
+
+  .demo-role-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button {
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid v.$borderColor;
+      border-radius: v.$radius;
+      background: v.$whiteColor;
+      color: v.$textColor;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button[aria-pressed='true'] {
+      border-color: v.$primary;
+      background: v.$primary;
+      color: v.$whiteColor;
+    }
+  }
+
+  .demo-role-picker button:focus-visible,
+  .demo-header a:focus-visible {
+    outline: 2px solid v.$primary;
+    outline-offset: 3px;
+  }
+
+  .demo-role-view {
+    margin-top: 1rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid v.$borderColor;
+    border-radius: v.$radius;
+    background: v.$whiteColor;
+
+    h2 {
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      margin: 0.5rem 0 0;
+      color: v.$mutedTextColor;
+    }
+  }
+}
