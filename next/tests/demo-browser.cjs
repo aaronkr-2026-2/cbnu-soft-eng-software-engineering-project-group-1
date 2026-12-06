@@ -105,7 +105,15 @@ async function openBrowser(profile) {
     let sequence = 0;
     socket.onmessage = ({ data }) => {
       const message = JSON.parse(data);
-      if (message.id) pending.get(message.id)?.(message);
+      if (
+        message &&
+        typeof message === 'object' &&
+        Number.isSafeInteger(message.id) &&
+        pending.has(message.id)
+      ) {
+        const handler = pending.get(message.id);
+        if (typeof handler === 'function') handler(message);
+      }
       if (message.method === 'Network.requestWillBeSent')
         requests.push(message.params);
       if (message.method === 'Runtime.exceptionThrown')
