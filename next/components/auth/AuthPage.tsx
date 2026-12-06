@@ -435,6 +435,12 @@ export function AuthPage() {
               </div>
             </>
           )}
+          {!signup && (
+            <p className="auth-demo-entry">
+              <a href="/demo">Try demo</a>
+              <span>Explore MedConnect with fictional accounts.</span>
+            </p>
+          )}
           <p className="auth-bottom-note">
             A connection today. A healthier tomorrow.
           </p>

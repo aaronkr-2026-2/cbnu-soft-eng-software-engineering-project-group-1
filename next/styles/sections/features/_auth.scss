@@ -238,6 +238,24 @@
       padding: 6px 0 6px 12px;
     }
   }
+  .auth-demo-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid v.$borderColor;
+    color: v.$mutedTextColor;
+    font-size: 0.875rem;
+
+    a {
+      color: v.$primary;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
   .auth-bottom-note {
     margin: 36px 0 0;
     font-size: 0.7rem;

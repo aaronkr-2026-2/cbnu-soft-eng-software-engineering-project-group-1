@@ -1432,3 +1432,145 @@ runtime acceptance error was identified in the final implementation.
 
 **One decision I can explain without AI:** A missing public profile can block a new
 booking review, but must not block checking whether an earlier request committed.
+
+## FI-10 Step 1 — Browser demo entry — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Yarn, TypeScript, Node tests, Next Webpack,
+and headless Chrome DevTools.
+
+**What I asked for:** Start implementing the agreed browser demo plan.
+
+**Pre-planning:** I found FI-10 on the backend worktree, checked the Next
+worktree and traced session initialization, sign-in and the shared layout.
+
+**Planning:** I chose plain anchors across the demo boundary and native buttons
+to switch fictional roles within the demo shell.
+
+**Implementation process:** I added `/demo`, the sign-in entry, role switcher,
+scoped styles and the session bootstrap exception. Typecheck, all 266 existing
+tests and the isolated production build passed. Chrome confirmed signed-out
+entry, keyboard activation, 390px layout, reload, zero demo API requests or live
+session channels, and preservation of synthetic cookie and storage values.
+Fixtures, persistence, expiry, reset and appointment actions remain pending.
+
+**What I kept as-is:** I preserved the live sign-in flow and session bootstrap
+on existing pages.
+
+**What I changed or rejected, and why:** The role is component state until the
+planned browser storage layer is added in Step 2.
+
+**Something the AI got wrong that I had to catch:** I gave the temporary browser
+runner a name that collided with its request counter and sent an incomplete
+Enter event in the keyboard probe. The runner exposed both problems. I renamed
+the launcher and checked native Space activation before recording the pass.
+
+**One decision I can explain without AI:** Loading a new document on entry and
+exit keeps the live session lifecycle on the live page.
+
+## FI-10 Step 2 — Persist browser demo sessions — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Yarn, TypeScript, Node tests, Next Webpack,
+and headless Chrome DevTools with real IndexedDB.
+
+**What I asked for:** Implement Step 2 of the browser demo plan, including
+fixtures, persistence, expiration and reset.
+
+**Pre-planning:** I checked the committed Step 1 shell and the existing
+clinic-local date helpers, appointment types and confirmation dialog patterns.
+
+**Planning:** I chose one versioned workspace record and a transaction that
+checks the deadline, session ID and generation before each write.
+
+**Implementation process:** I added Seoul-relative fixtures, role persistence,
+the countdown, confirmed reset, restart and cross-tab refresh. Typecheck,
+266 existing tests and an isolated production build passed. Chrome verified
+390px layout, exact expiry, storage denial and rollback, reload, stale
+confirmation rejection, visibility recovery and separate browser contexts.
+It observed zero demo API calls. A real authenticated round trip and appointment
+workflow acceptance are pending.
+
+**What I kept as-is:** I kept the dedicated demo shell and document navigation
+added in Step 1. The demo never wrote to the live session or browser storage keys.
+
+**What I changed or rejected, and why:** I retained a minimal marker after
+discarding the expired workspace so revisiting the route can offer an explicit
+restart and preserve the meaning of the 60-minute limit.
+
+**Something the AI got wrong that I had to catch:** No AI error identified during this task.
+
+**One decision I can explain without AI:** Reset increments the generation in
+the same transaction as restoring the fixtures. A confirmation from another
+tab that was opened before reset cannot write to the restored workspace.
+
+## FI-10 Step 3 — Local appointment workflows — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Prettier, Yarn, TypeScript, Node tests,
+Next Webpack and headless Chrome DevTools with real IndexedDB.
+
+**What I asked for:** Implement the demo booking, calendar, appointment action
+and statistics workflows from Step 3.
+
+**Pre-planning:** I checked the committed demo session, reusable calendar grid
+and report presentation, and the FI-05 count boundaries.
+
+**Planning:** I used one local action adapter in the existing transaction so
+the Patient, Doctor and Clinic views would read the same committed records.
+
+**Implementation process:** I added booking, Patient and Clinic cancellation,
+Doctor and Clinic calendars, and completed and no-show outcomes. I reused the
+clinic report presentation and counted scheduled visits by Seoul date. Typecheck,
+271 tests and the isolated production build passed. Chrome verified the
+390px walkthrough, both outcomes, matching report charts, duplicate and stale
+confirmation rejection, storage rollback, reload and zero demo API calls.
+The session regression suite passed. Classroom acceptance and an authenticated
+round trip remain in Step 4.
+
+**What I kept as-is:** I preserved the live statistics loader and existing
+calendar behavior for live callers.
+
+**What I changed or rejected, and why:** I defaulted the demo report to the
+full fixture period so an exercise that straddles a month boundary shows both
+the past and future seeded visits.
+
+**Something the AI got wrong that I had to catch:** The report showed
+`1 visits` when a single visit remained unresolved. I spotted it during the
+walkthrough and corrected the singular counts before the final checks.
+
+**One decision I can explain without AI:** Checking slot availability inside
+the same transaction as booking prevents two tabs from committing the same slot.
+
+## FI-10 Step 4 — Classroom acceptance — 2026-12-06
+
+**Tool(s) used:** Codex, apply_patch, Yarn, TypeScript, Node tests, Chrome DevTools,
+production Next, Nest and a disposable MongoDB replica set.
+
+**What I asked for:** Finish FI-10 classroom acceptance and record the result.
+
+**Pre-planning:** I checked the Step 3 commit, existing session and workflow
+evidence, and the shared plan's desktop, mobile and live-session checks.
+
+**Planning:** I used a repeatable headless Chrome check for both viewport sizes
+and a separate disposable backend for the actual signed-in round trip.
+
+**Implementation process:** I added `yarn test:demo-browser` and ran it against
+an isolated production build at 1280px and 390px. Typecheck and 271 tests passed.
+Chrome verified role switching, booking, both outcomes, report counts, stale
+confirmations, storage denial and rollback, cross-tab refresh and exact expiry.
+The signed-in check preserved the refresh cookie, browser storage and real
+appointment. Chrome and Nest recorded zero demo requests, and the MongoDB data
+matched across all 16 collections.
+
+**What I kept as-is:** The demo and live application source and dependencies
+needed no changes for acceptance.
+
+**What I changed or rejected, and why:** I kept the repeatable viewport check
+independent of the backend. The signed-in check used a separate synthetic stack.
+
+**Something the AI got wrong that I had to catch:** A selector string initially
+failed syntax validation. The first browser probes also advanced after matching
+the booking row on the wrong role or the reset dialog’s mention of Patient view.
+I corrected the selector and waited for the committed role heading before
+asserting its contents. The corrected probes passed.
+
+**One decision I can explain without AI:** Checking requests and comparing the
+database during the demo verifies isolation while a real live session exists.

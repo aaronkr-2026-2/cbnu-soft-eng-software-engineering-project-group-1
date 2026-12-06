@@ -375,7 +375,8 @@
   }
 }
 
-.care-page .care-calendar {
+.care-page .care-calendar,
+.demo-workspace .care-calendar {
   max-width: 36rem;
   margin: 1rem 0;
   &__heading {

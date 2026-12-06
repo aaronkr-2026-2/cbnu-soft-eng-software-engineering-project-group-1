@@ -1,0 +1,211 @@
+@use '../../variables' as v;
+
+.demo-workspace {
+  min-height: 100vh;
+  background: v.$backgroundColor;
+  color: v.$textColor;
+
+  .demo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem max(1rem, calc((100% - v.$containerWidth) / 2));
+    background: v.$whiteColor;
+    border-bottom: 1px solid v.$borderColor;
+  }
+
+  .demo-header a {
+    padding: 0.5rem 0;
+    color: v.$primary;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .demo-main {
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4rem) 1rem;
+  }
+
+  .demo-label {
+    margin-bottom: 0.5rem;
+    color: v.$primary;
+    font-weight: 700;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .demo-description {
+    margin: 0.75rem 0 1.5rem;
+    color: v.$mutedTextColor;
+  }
+
+  .demo-role-picker,
+  .demo-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .demo-button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid v.$borderColor;
+    border-radius: v.$radius;
+    background: v.$whiteColor;
+    color: v.$textColor;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: v.$primary;
+      background: v.$primary;
+      color: v.$whiteColor;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
+  .demo-button:focus-visible,
+  .demo-header a:focus-visible {
+    outline: 2px solid v.$primary;
+    outline-offset: 3px;
+  }
+
+  .demo-session-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+
+    p {
+      margin: 0;
+    }
+
+    strong {
+      padding-left: 0.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .demo-storage-error {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid v.$borderColor;
+    border-radius: v.$radius;
+    background: v.$whiteColor;
+
+    p {
+      margin: 0 0 0.75rem;
+    }
+  }
+
+  .demo-role-view {
+    margin-top: 1rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid v.$borderColor;
+    border-radius: v.$radius;
+    background: v.$whiteColor;
+
+    h2 {
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      margin: 0.5rem 0 0;
+      color: v.$mutedTextColor;
+    }
+
+    > .demo-button {
+      margin-top: 1rem;
+    }
+  }
+
+  .demo-tool {
+    margin-top: 1.5rem;
+  }
+
+  .demo-role-view h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .demo-role-view > .demo-button-group {
+    margin-top: 1rem;
+  }
+
+  .demo-records {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0.75rem 0 1.25rem;
+    padding: 0;
+
+    > li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid v.$borderColor;
+      border-radius: v.$radius;
+    }
+
+    time {
+      display: block;
+      margin-block: 0.2rem;
+    }
+  }
+
+  .demo-status {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: v.$mutedTextColor;
+  }
+
+  p.demo-feedback {
+    margin-top: 1rem;
+    padding: 0.65rem 0.75rem;
+    border-inline-start: 3px solid v.$primary;
+    background: v.$backgroundColor;
+    color: v.$textColor;
+  }
+
+  p.demo-feedback--error {
+    border-color: #a45718;
+  }
+
+  .demo-report-period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+
+    select {
+      min-height: 2.75rem;
+      padding-inline: 0.6rem;
+      border: 1px solid v.$borderColor;
+      border-radius: v.$radius;
+      background: v.$whiteColor;
+      color: inherit;
+      font: inherit;
+    }
+  }
+
+  .demo-report-period select:focus-visible,
+  .care-calendar button:focus-visible {
+    outline: 2px solid v.$primary;
+    outline-offset: 2px;
+  }
+}
