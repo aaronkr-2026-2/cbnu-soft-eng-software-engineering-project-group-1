@@ -1,17 +1,14 @@
 import { useState } from 'react';
-import { DoctorsDialog } from '../clinics/DoctorsDialog';
+import { ClinicCard } from '../clinics/ClinicCard';
 import { Button, InputAdornment, Skeleton, TextField } from '@mui/material';
-import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import LocalHospitalOutlined from '@mui/icons-material/LocalHospitalOutlined';
-import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import SearchRounded from '@mui/icons-material/SearchRounded';
-import { memberName, type PublicMember } from '../../libs/api/public-members';
+import { memberName } from '../../libs/api/public-members';
 import { useMembers } from '../../libs/hooks/useMembers';
 
 export function ClinicDirectory() {
   const { members, loading, error, retry } = useMembers();
   const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState<PublicMember | null>(null);
   const matching = members.filter((member) =>
     [memberName(member), member.memberAddress, member.memberDesc]
       .filter(Boolean)
@@ -112,47 +109,12 @@ export function ClinicDirectory() {
         )}
         {!loading && !error && (
           <div className="clinic-grid">
-            {matching.map((clinic, index) => (
-              <article className="clinic-card" key={clinic._id}>
-                <div className={`clinic-mark clinic-mark-${index % 3}`}>
-                  <LocalHospitalOutlined />
-                </div>
-                <span className="clinic-category">CLINIC</span>
-                <h3>{memberName(clinic)}</h3>
-                {clinic.memberAddress && (
-                  <p className="clinic-location">
-                    <LocationOnOutlined />
-                    {clinic.memberAddress}
-                  </p>
-                )}
-                <p className="clinic-description">
-                  {clinic.memberDesc ||
-                    'Discover this clinic and meet its doctors.'}
-                </p>
-                {clinic.clinicTimezone && (
-                  <p className="clinic-timezone">
-                    Clinic timezone: {clinic.clinicTimezone}
-                  </p>
-                )}
-                <Button
-                  endIcon={<ArrowForwardRounded />}
-                  onClick={() => setSelected(clinic)}
-                  aria-label={`View doctors at ${memberName(clinic)}`}
-                >
-                  View doctors
-                </Button>
-              </article>
+            {matching.map((clinic) => (
+              <ClinicCard key={clinic._id} clinic={clinic} />
             ))}
           </div>
         )}
       </div>
-      {selected && (
-        <DoctorsDialog
-          key={selected._id}
-          clinic={selected}
-          onClose={() => setSelected(null)}
-        />
-      )}
     </section>
   );
 }

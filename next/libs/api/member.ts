@@ -21,6 +21,9 @@ export interface SelfProfile extends AuthMember {
   clinicTimezone?: string | null;
   doctorSpecializations?: string[] | null;
   doctorClinicStatus?: string | null;
+  doctorEducation?: string | null;
+  doctorLanguages?: string[] | null;
+  doctorExperienceYears?: number | null;
 }
 export type MemberUpdate = Partial<
   Record<
@@ -29,6 +32,7 @@ export type MemberUpdate = Partial<
     | 'memberPhone'
     | 'memberAddress'
     | 'memberDesc'
+    | 'doctorEducation'
     | 'memberImage'
     | 'clinicName'
     | 'location'
@@ -37,7 +41,7 @@ export type MemberUpdate = Partial<
     | 'confirmPassword',
     string
   >
->;
+> & { doctorLanguages?: string[]; doctorExperienceYears?: number | null };
 export class ProfileError extends Error {
   constructor(
     message: string,

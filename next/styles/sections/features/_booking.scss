@@ -1,5 +1,57 @@
 @use '../../variables' as v;
 @use 'sass:color';
+
+.booking-progress {
+  margin: 1rem 0 1.5rem;
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: v.$mutedTextColor;
+    overflow-wrap: anywhere;
+  }
+  &__number {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid v.$borderColor;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  li[aria-current='step'] {
+    color: v.$primary;
+    font-weight: 700;
+    .booking-progress__number {
+      border: 2px solid v.$primary;
+    }
+  }
+  .is-complete .booking-progress__number {
+    color: v.$whiteColor;
+    background: v.$primary;
+    border-color: v.$primary;
+  }
+  &__accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .care-page {
   .care-main {
     padding-top: 3rem;
@@ -73,6 +125,32 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     label:first-child {
       grid-column: 1/-1;
+    }
+  }
+  .care-mode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    legend {
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    label:not(.care-slot) {
+      flex-direction: row;
+      align-items: center;
+      padding: 0.75rem;
+      border: 1px solid v.$borderColor;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      &:has(input:checked) {
+        border-color: v.$primary;
+        background: rgba(v.$primary, 0.05);
+      }
+      &:focus-within {
+        outline: 2px solid v.$primary;
+        outline-offset: 2px;
+      }
     }
   }
   label:not(.care-slot),
@@ -182,6 +260,7 @@
   }
 }
 .care-commitment {
+  overflow-wrap: anywhere;
   border-left: 3px solid v.$secondaryColor;
   padding: 0.4rem 0 0.4rem 1rem;
   margin: 1rem 0 1.25rem;
@@ -194,6 +273,31 @@
     margin: 0.2rem 0 0.75rem;
     color: v.$mutedTextColor;
   }
+}
+.care-doctor-photo {
+  width: 5rem;
+  height: 5rem;
+  display: block;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: v.$backgroundColor;
+}
+.care-action-dialog {
+  .MuiDialogActions-root {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+  }
+  .MuiDialogActions-root > :not(style) ~ :not(style) {
+    margin-left: 0;
+  }
+  .MuiDialogContent-root {
+    overflow-wrap: anywhere;
+  }
+}
+#care-time-title {
+  scroll-margin-top: var(--sticky-content-top, 6rem);
 }
 .care-status {
   display: inline-block;

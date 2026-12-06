@@ -148,15 +148,52 @@ export function ProfileDetails({
         </>
       )}
       {profile.memberType === 'DOCTOR' && (
-        <TextField
-          label="Specializations"
-          value={
-            profile.doctorSpecializations
-              ?.map((value) => value.replaceAll('_', ' '))
-              .join(', ') || ''
-          }
-          slotProps={{ input: { readOnly: true } }}
-        />
+        <>
+          {(
+            [
+              ['doctorEducation', 'Education and qualifications', 2000],
+              ['doctorLanguages', 'Languages spoken', 1638],
+              ['doctorExperienceYears', 'Years of experience', 2],
+            ] as const
+          ).map(([key, label, max]) => (
+            <TextField
+              key={key}
+              id={key}
+              name={key}
+              label={label}
+              value={draft[key]}
+              disabled={busy}
+              multiline={key === 'doctorEducation'}
+              minRows={key === 'doctorEducation' ? 3 : undefined}
+              error={!!errors[key]}
+              helperText={
+                errors[key] ||
+                (key === 'doctorLanguages'
+                  ? 'Separate languages with commas, for example Korean, English.'
+                  : 'Shown on your public doctor profile.')
+              }
+              onChange={(event) => change(key, event.target.value)}
+              slotProps={{
+                input: { readOnly: !editing },
+                htmlInput: {
+                  maxLength: max,
+                  ...(key === 'doctorExperienceYears'
+                    ? { inputMode: 'numeric' as const }
+                    : {}),
+                },
+              }}
+            />
+          ))}
+          <TextField
+            label="Specializations"
+            value={
+              profile.doctorSpecializations
+                ?.map((value) => value.replaceAll('_', ' '))
+                .join(', ') || ''
+            }
+            slotProps={{ input: { readOnly: true } }}
+          />
+        </>
       )}
     </div>
   );

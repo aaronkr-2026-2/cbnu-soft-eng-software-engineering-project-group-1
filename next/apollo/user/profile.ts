@@ -17,6 +17,9 @@ const SELF_FIELDS = gql`
     location
     clinicTimezone
     doctorSpecializations
+    doctorEducation
+    doctorLanguages
+    doctorExperienceYears
     doctorClinicStatus
   }
 `;

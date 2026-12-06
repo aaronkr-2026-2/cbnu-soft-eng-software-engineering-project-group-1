@@ -73,7 +73,14 @@ Coordinated branch integration and production deployment remain pending.
   bookings/waitlists, agree to closure and delete their account with sign-out recovery.
 - `/account-deleted`: public confirmation after confirmed closure and browser sign-out.
 - `/book`: clinic, doctor, specialty, visual month calendar and real 30-minute slot
-  selection; review and immediate appointment confirmation or waitlist enrollment.
+  selection; review and immediate appointment confirmation or waitlist enrollment. Profile-selected
+  appointments preserve their time through sign-in/signup and open verified review
+  once, with booking progress; confirmation remains an explicit action. Monthly
+  availability disables full/closed dates for appointments. Separate waitlist mode
+  shows only eligible occupied times and requires fresh consent at review. Review
+  includes doctor/photo, clinic/address, start/end time, timezone and cancellation
+  guidance. Change time preserves the care team/date; receipts open the returned
+  record. Uncertain requests offer read-only status checks.
 - `/appointments`: patient-scoped paginated visits/history, status filters,
   fresh details, cancellation, and replacement links.
 - `/waitlist`: patient-scoped paginated entries, status filters, queue position,
@@ -400,3 +407,33 @@ Next proxy → Nest → disposable MongoDB lifecycle tests now pass with stubbed
 Live Gmail/browser acceptance passed: the owner confirmed reset/sign-in and receipt
 of both emails. Owned disposable fixtures were cleaned;
 see the [Next architecture record](../docs/architecture/architecture-next.md#password-recovery--fi-03-step-4-november-19-2026).
+
+## Doctor and clinic profile pages
+
+Doctor and clinic cards open `/doctors/[id]` and `/clinics/[id]`. Profiles show
+photos/fallbacks, doctor specialties, current clinic, education, experience and
+spoken languages. Missing background is labeled rather than fabricated. Doctors
+edit their own education, languages and experience in My Page. Clinic profiles
+show address/timezone, their doctor team and availability for a selected doctor.
+Five empty stars mean no patient ratings yet; review submission and aggregation
+are separate future improvements.
+
+The profile calendar fetches one clinic-local month through public
+`getAvailableSlots` (up to 31 inclusive dates). Only future AVAILABLE slots enable
+a date. Full, closed, held-only and past dates are disabled. Selecting a date shows
+free times; each time carries doctor, clinic, specialty and instant into `/book`.
+The existing booking flow rechecks availability and requires patient authentication
+for confirmation. Failed reads disable unknown dates and provide retry.
+
+Deploy the extended backend schema before this frontend: public/self member
+selections now include nullable `doctorEducation`, `doctorLanguages` and
+`doctorExperienceYears`. Existing accounts need no backfill. Backend fields and
+shared roadmap FI-11–15 live on the `backend` worktree/branch; frontend changes live
+on `next`. No integration into `main` or production deployment is implied.
+
+Local acceptance (December 3, 2026): typecheck, all 238 tests and isolated production
+build passed. Real Next/Nest/disposable MongoDB with Chrome verified background
+persistence/public reads, profile navigation, full-day disabling, keyboard date
+selection, exact-slot booking links, clinic inline calendar and 390px layout with
+a different browser timezone. The mobile screenshot was visually inspected.
+Production deployment and review/rating collection remain pending.

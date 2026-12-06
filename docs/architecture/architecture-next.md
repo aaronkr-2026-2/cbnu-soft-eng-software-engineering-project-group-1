@@ -1224,3 +1224,141 @@ README setup change, backend source/env/dependency/live provider/staging/commit/
 merge/deployment changes.
 
 Manual Next commit: `fix(next): reconcile booking conflicts after lost responses`.
+
+## Detailed public profiles — December 3, 2026
+
+`pages/doctors/[id].tsx` and `pages/clinics/[id].tsx` compose the shared
+`MemberProfilePage`. Public member/team reads remain in the API helpers; the
+profile shows approved active doctors and active clinics, with keyed results and
+aborts to suppress obsolete route reads. Profile and dependent team/clinic read
+failures have distinct retry states. New optional background fields flow from
+Nest through `PublicMember`/`SelfProfile` and own-doctor My Page editing.
+
+`AvailabilityCalendar` and `useProfileAvailability` read a bounded month for the
+selected doctor/specialty. Clinic-local grouping enables only dates with a future
+AVAILABLE slot; loading/error/full dates cannot be selected. Slot links preserve
+the existing booking target, and Nest owns final conflict/booking enforcement.
+The browser receives no patient details. Five empty stars are explicitly unrated;
+reviews/aggregates are deferred. Backend schema must deploy before the new GraphQL
+selections. Production rollout remains unverified.
+
+## Booking handoff and progress — FI-13 Step 1, December 3, 2026
+
+Profile calendar links opt into `review=1` through `slotBookingLink`; ordinary
+notification/legacy links remain manual. `PatientGate`/`authReturn` retain the
+exact internal target and marker through the existing session bridge and patient
+signup. The marker is presentation intent, never booking authorization.
+
+`useBookingSlots` records a completed read key bound to clinic, doctor, specialty,
+clinic-local date, retry and timezone. Selection also matches the full slot target,
+so a previous response cannot authorize a changed selection's review. Profile
+handoffs select only AVAILABLE slots, even when an occupied slot permits waitlisting.
+`useBookingHandoff` opens review at most once per target after a fresh matching
+future-slot response. Edits and review closure consume the intent; existing dialogs,
+replacement links and uncertain requests block automatic handoff. Errors/past/
+malformed/unavailable targets stay on selection with an explanation and retry where
+applicable. There is no automatic booking mutation or automatic waitlist conversion.
+
+`BookingProgress` appears on the booking form and inside its review dialog, with
+one current step. Receipt status determines the final label; waitlists use
+“Waitlist joined,” never appointment confirmation. Existing `useCareAction`,
+Keep/Replace/consent and read-only uncertain-write reconciliation are preserved.
+Main-calendar availability modes and fuller review/receipt controls are still
+FI-13 Steps 2–3. No backend application/API change was needed for Step 1.
+
+Next typecheck, all249tests and isolated production build pass. Real Next/Nest/
+owned replica-MongoDB Chrome checks cover guest sign-in and new patient signup
+(in-memory email delivery only), one-time review, close/refresh, Back/reload without
+writes, occupied/malformed links, legacy manual review and390px keyboard final
+confirmation producing one CONFIRMED record. Browser timezone was Los Angeles;
+times remain clinic-local. The settled mobile screenshot was visually inspected.
+Owned processes/database were cleaned; production deployment and real Google
+provider handoff remain unverified. Temporary evidence:
+`/private/tmp/medconnect-fi13-step1-evidence.json` and
+`/private/tmp/medconnect-fi13-step1-mobile.png`.
+
+## Monthly booking and waitlist availability — FI-13 Step 2, December 3, 2026
+
+`useBookingSelection` now owns a booking draft (care team, specialty, month, date,
+mode and selected instant). `useBookingSlots` composes it with one read-only month
+snapshot and derived eligibility/selection. `BookPage` combines these values for
+the existing presentation/actions. Data transport remains the existing public
+`availableSlots` GraphQL adapter; Nest still owns final scheduling, conflicts and
+waitlist enrollment enforcement. No backend application/schema/API change.
+
+Monthly snapshots are keyed by care team, specialty, month, mode, retry, timezone,
+clinic-local current day and exact-link/review intent. Key mismatches hide old
+results immediately; cleanup aborts obsolete reads. Dates within the current month
+reuse its completed response. `monthRange` clips past dates and respects31inclusive
+days. A30-second clock removes expired times and waitlist times crossing48hours;
+midnight invalidates the read. Read failures expose retry and disable unknown dates.
+
+`eligibleSlotDays` is shared by profiles and booking. Appointment mode enables only
+future AVAILABLE times. Explicit waitlist mode enables only OCCUPIED times with
+server `canJoinWaitlist:true` still at least48hours ahead. Holds never enable either
+mode; closed dates are absent. Paused enrollment stays unavailable. Switching mode,
+month, doctor, specialty or date clears incompatible selection; a new review resets
+consent. No switch automatically submits, replaces or reuses an old acknowledgement.
+
+`BookingCalendar` is now the shared availability-aware grid for profiles and `/book`.
+It supports roving focus among enabled dates and Page Up/Down month navigation,
+including heading focus when a newly loaded month has no eligible date. Loading,
+full/closed/past and ineligible dates are disabled. Profile calendars continue to
+show appointments only. Step1's profile review opt-in and uncertain-request guard
+remain; actual mutations and reconciliation still live in `useCareAction`.
+
+All256Next tests (7new), typecheck and isolated production build pass. Real Next/
+Nest/owned replica MongoDB in Chrome verifies full/closed/held/near-date rules,
+explicit waitlist mode, selected-time/consent reset, one ACTIVE enrollment with no
+appointment, one separately confirmed appointment, specialty changes, intercepted
+availability-read failures/retry, runtime-disabled enrollment, cached date changes,
+31-day navigation, PageDown focus, profile review regression and390px layout.
+Browser timezone was Los Angeles. Screenshot visually inspected; no overflow or
+runtime application exceptions in the final run. Owned processes/database cleaned.
+Temporary evidence: `/private/tmp/medconnect-fi13-step2-evidence.json`,
+`/private/tmp/medconnect-fi13-step2-mobile.png` and
+`/private/tmp/medconnect-fi13-step2-tests.log`. Production is unverified; richer
+review/receipt controls and whole-journey acceptance remain Steps3–4.
+
+## Review, recovery and receipts — FI-13 Step 3, December 4, 2026
+
+`CommitmentView` supports detailed doctor photo/fallback and clinic address in
+booking summary/review/receipts, with start/end times, duration and actual clinic
+zone. Asia/Seoul is labeled Korea time (KST, UTC+9). Missing optional data is labeled
+honestly. `booking-review` validates essential active doctor/clinic affiliation,
+specialty, identity and IANA timezone before new CREATE/REPLACE submissions.
+`usePublicProfiles` now keys its result map by IDs/retry and hides stale maps;
+Retry details performs public reads only. Cancel/withdraw and uncertain recovery
+remain available without requiring public-profile success.
+
+`ActionDialog` retains the original conflict/consent/forfeit/reconciliation logic.
+The final ordinary booking action is Confirm appointment; receipt title and deep
+link derive from actual returned/reconciled kind/status/ID. Active waitlists show
+You’re on the waitlist, queue position when returned and their own record link.
+Appointments show Appointment confirmed only for CONFIRMED records. No inferred
+reservation, fee, insurance or cancellation-charge promises were added.
+
+Change time passes the currently reviewed action back to `BookPage`, clears the
+selected instant, refreshes availability and restores focus to the date/time heading
+while retaining care team/date/mode. For replacements, the original commitment is
+retained in the existing guarded replacement URL/read flow; editing never cancels
+it. Only explicit reviewed replacement writes can change it. Known SLOT_OCCUPIED/
+SLOT_UNAVAILABLE rejections mark the old review unavailable, refresh read-only
+availability and require another explicit selection/review. Other conflicts retain
+Keep/Replace and their actual explanations. Possibly committed replies still enter
+read-only Check booking/waitlist status; no second mutation is offered or replayed.
+Existing in-flight guards and new receipt/unavailable guards prevent repeat submits.
+
+All266Next tests (10new), typecheck and isolated production build pass. Real Next/
+Nest/owned replica MongoDB Chrome verifies missing-profile blocking/retry, broken
+photo fallback, detailed390px Korea-time review, keyboard focus after editing,
+competing-slot rejection, duplicate-click guard, returned-record detail link,
+replacement editing with original retained until explicit atomic confirmation,
+truncated post-commit reply plus temporarily failed recovery followed by one
+read-only successful check, and waitlist consent/queue/record link. Settled mobile
+screenshot inspected; no overflow or runtime application exception in final run.
+The built backend/API is unchanged; fixture-only HTTP faults remain outside source.
+Owned processes/database cleaned, no external emails and no production deployment.
+Evidence: `/private/tmp/medconnect-fi13-step3-evidence.json`,
+`/private/tmp/medconnect-fi13-step3-mobile-review.png`, and
+`/private/tmp/medconnect-fi13-step3-tests.log`. Step4 whole-journey acceptance remains.

@@ -9,11 +9,15 @@ export const profileFields = [
   ['memberDesc', 'About me', 2000],
 ] as const;
 export type ProfileField =
-  | typeof profileFields[number][0]
-  | 'clinicName'
-  | 'location';
+  (typeof profileFields)[number][0] | 'clinicName' | 'location';
 export type ProfileDraft = Record<
-  ProfileField | 'currentPassword' | 'newPassword' | 'confirmPassword',
+  | ProfileField
+  | 'doctorEducation'
+  | 'doctorLanguages'
+  | 'doctorExperienceYears'
+  | 'currentPassword'
+  | 'newPassword'
+  | 'confirmPassword',
   string
 >;
 export function profileDraft(profile: SelfProfile): ProfileDraft {
@@ -23,6 +27,9 @@ export function profileDraft(profile: SelfProfile): ProfileDraft {
     memberPhone: profile.memberPhone || '',
     memberAddress: profile.memberAddress || '',
     memberDesc: profile.memberDesc || '',
+    doctorEducation: profile.doctorEducation || '',
+    doctorLanguages: profile.doctorLanguages?.join(', ') || '',
+    doctorExperienceYears: profile.doctorExperienceYears?.toString() || '',
     clinicName: profile.clinicName || '',
     location: profile.location || '',
     currentPassword: '',
@@ -64,6 +71,37 @@ export function prepareProfileUpdate(
   )
     errors.clinicName = 'Use 1–150 characters.';
   if (input.location === '') errors.location = 'Choose a location.';
+  if (profile.memberType === 'DOCTOR') {
+    const education = draft.doctorEducation.trim();
+    if (education !== (profile.doctorEducation || ''))
+      input.doctorEducation = education;
+    if (length(education) > 2000)
+      errors.doctorEducation = 'Use up to 2000 characters.';
+    const languages = draft.doctorLanguages
+      .split(',')
+      .map((value) => value.trim())
+      .filter(Boolean);
+    if (
+      JSON.stringify(languages) !==
+      JSON.stringify(profile.doctorLanguages || [])
+    )
+      input.doctorLanguages = languages;
+    if (languages.length > 20 || languages.some((value) => length(value) > 80))
+      errors.doctorLanguages =
+        'Use up to 20 languages, with up to 80 characters each.';
+    if (
+      new Set(languages.map((value) => value.toLowerCase())).size !==
+      languages.length
+    )
+      errors.doctorLanguages = 'List each language only once.';
+    const experience = draft.doctorExperienceYears.trim();
+    if (experience !== (profile.doctorExperienceYears?.toString() || '')) {
+      if (experience && (!/^\d+$/.test(experience) || Number(experience) > 80))
+        errors.doctorExperienceYears =
+          'Enter a whole number from 0 to 80, or leave blank.';
+      else input.doctorExperienceYears = experience ? Number(experience) : null;
+    }
+  }
   if (
     profile.canChangePassword &&
     (draft.currentPassword || draft.newPassword || draft.confirmPassword)

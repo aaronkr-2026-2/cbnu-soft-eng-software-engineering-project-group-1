@@ -29,8 +29,11 @@ export function notificationStatus(context: NotificationContext) {
     return `Waitlist status: ${context.waitlist.status.toLowerCase().replaceAll('_', ' ')}`;
   return 'This target is no longer available';
 }
-export function slotBookingLink(target: Target) {
-  return `/book?${new URLSearchParams({ clinicId: target.clinicId, doctorId: target.doctorId, specialty: target.specialty, startsAt: target.startsAt })}`;
+export function slotBookingLink(
+  target: Target,
+  options?: { review?: boolean },
+) {
+  return `/book?${new URLSearchParams({ clinicId: target.clinicId, doctorId: target.doctorId, specialty: target.specialty, startsAt: target.startsAt, ...(options?.review ? { review: '1' } : {}) })}`;
 }
 export function ownedCareLink(
   notice: Pick<PatientNotification, 'appointmentId' | 'waitlistId'>,

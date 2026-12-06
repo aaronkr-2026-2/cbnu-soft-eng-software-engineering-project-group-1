@@ -1265,3 +1265,170 @@ browser verification; existing Step4 acceptance limits remain. No staging/commit
 **Something the AI got wrong that I had to catch:** The first harness attempts used an invalid fixture username, seeded an elapsed appointment before migration and submitted before browser hydration. The final harness fixes those assumptions and checks the seven browser reads it actually performs.
 
 **One decision I can explain without AI:** Reconcile stored rows and visible counts after real mutations so the report proves actual behavior across the stack.
+
+## FI-11 detailed doctor and clinic profiles — 2026-12-03
+
+**Tool(s) used:** Codex; Sol 6.1 architecture review and available Terra 6.1
+component delegation (the instructed Terra 5.6 was unavailable); TypeScript,
+Node tests, isolated Next production build, real Nest/disposable MongoDB and Chrome.
+
+**What I asked for:** Save review suggestions to future improvements and implement
+card-linked detailed doctor/clinic pages with photos/background and slot calendars.
+
+**Pre-planning:** I traced the current cards, public member/profile DTOs and public
+slot API, inspected installed Next routing docs and the MediBridge reference, and
+confirmed that optional background fields required backend support.
+
+**Planning:** I kept Next changes in this worktree and, after explicit permission,
+backend fields/roadmap in the backend worktree. I reused clinic-timezone slot reads
+and existing booking links, preserving the backend as final booking authority.
+
+**Implementation process:** I added dedicated profile routes, card navigation,
+partial-error retries, public backgrounds, My Page doctor edits, clinic doctor
+selection, monthly availability and disabled dates. All238tests/types and isolated
+production build pass. Real API/Mongo/Chrome acceptance verifies saved background,
+wrong-role denial, public pages, photo, full-day disabling, keyboard date selection,
+booking link/click-through, clinic calendar, missing-ID state and390px layout with
+Los Angeles browser timezone. I visually inspected the mobile screenshot. No sprint
+covers December3; closed records are preserved. Production remains unverified.
+
+**What I kept as-is:** Patient booking review/auth/conflict handling, scheduling
+rules, image ownership and backend data authority. Main checkout is unchanged.
+
+**What I changed or rejected, and why:** I show five empty stars labeled No patient
+ratings yet; actual review submission and score aggregation remain roadmap FI-12.
+Backend FI-11–15 contains the shared plan and future suggestions.
+
+**Something the AI got wrong that I had to catch:** Review caught uppercase clinic
+IDs passing validation but producing an empty team; I now use the API's canonical
+clinic ID. I corrected test-harness method/cwd assumptions and a temporary native
+Enter probe (missing Enter text); final checks pass.
+
+**One decision I can explain without AI:** I fetch month availability before
+allowing date selection so full dates are disabled rather than discovered afterward.
+
+## FI-13 Step 1 — booking progress and profile handoff — 2026-12-03
+
+**Tool(s) used:** Codex, apply_patch, installed Next documentation/reference source,
+TypeScript, Node tests, isolated Webpack build, real Nest/owned Mongo replica and
+headless Chrome with in-memory email delivery.
+
+**What I asked for:** Start the refined clearer-booking plan, stopping after its
+first implementation step for manual review/commit.
+
+**Pre-planning:** I checked clean next/backend worktrees, owning instructions/logs,
+FI-13 scope, current selection/slot/session/dialog flows and real API contracts.
+The existing auth return already preserves exact booking parameters.
+
+**Planning:** I opted profile links into one-time verified review, kept legacy
+links manual and used completed-read keys so old slot data cannot open a new
+selection. I retained the mutation/reconciliation state machine and worktree split.
+
+**Implementation process:** I added profile review intent, useBookingHandoff,
+completed slot-read keys, edit/close suppression and accessible progress in form/
+dialog. All249tests/types and isolated production build pass. Real API/Chrome
+verifies guest sign-in and patient signup return to review with no write, close/
+refresh/Back/reload without automatic writes, stale/invalid and legacy links, plus
+390px keyboard explicit confirmation yielding one appointment. Email was captured
+in memory only; settled mobile screenshot inspected. Steps2–4 and production remain
+pending. No sprint covers December3; closed history is unchanged.
+
+**What I kept as-is:** API schema, backend application, patient/session ownership,
+booking policies, consent/Keep/Replace, lost-response reconciliation, packages and
+main checkout. No staging/commit/push/merge/deployment.
+
+**What I changed or rejected, and why:** I blocked automatic review for waitlists
+and replacement links, and kept waitlist progress distinct from confirmation.
+I avoided resetting the existing action lifecycle during target/receipt changes.
+
+**Something the AI got wrong that I had to catch:** I corrected the temporary
+logout probe to include required JSON/session headers after it was rejected; the
+application session boundary was correct. Syntax checking caught an extra bracket
+in the temporary browser harness, and I waited for modal animation before its
+final screenshot instead of judging a transitional frame.
+
+**One decision I can explain without AI:** A profile link may open a freshly
+checked review, but only an explicit confirmation may send the booking request.
+
+## FI-13 Step 2 — monthly booking and waitlist modes — 2026-12-03
+
+**Tool(s) used:** Codex, source/reference/installed-doc review, apply_patch, Yarn,
+TypeScript, Node tests, isolated production build and Chrome against real Nest and
+owned replica MongoDB. Test faults/flags stayed inside the disposable fixture.
+
+**What I asked for:** Implement Step2 of the refined booking journey in the next
+worktree, preserving backend/shared records in their own worktree.
+
+**Pre-planning:** I checked Step1 source and clean Next state, existing dirty shared
+backend records, profile availability helpers and public slot/flag contracts.
+
+**Planning:** I kept draft selection separate from keyed monthly results, shared
+eligibility/date-grid logic with profiles, and kept explicit appointment/waitlist
+choices. Nest remains the authority for availability and final writes.
+
+**Implementation process:** I added monthly read/selection composition, mode-aware
+eligible dates/times, stale/read-error suppression, cutoff clock and shared keyboard
+calendar; adapted meaningful handoff tests to the composed state and added7tests.
+All256tests/types/isolatedbuild pass. Real API/Chrome covers full/closed/held and48h
+rules, mode/consent reset, paused enrollment, specialty edits, read outage/retry,
+keyboard/390px month navigation and one explicit ACTIVE waitlist plus one explicit
+CONFIRMED visit. Profile handoff regression passes. Screenshot inspected; fixture
+cleaned. No sprint covers this date; Steps3–4 and rollout remain pending.
+
+**What I kept as-is:** Backend source/API/configuration, booking conflicts,
+Keep/Replace, action consent and uncertain-write reconciliation, dependencies,
+main checkout and prior backend documentation changes. No Git mutations/deploy.
+
+**What I changed or rejected, and why:** I removed duplicate profile date-grid code,
+kept full dates disabled in booking mode while exposing eligible dates in waitlist
+mode, and used server eligibility rather than inferred office hours or enrollment.
+
+**Something the AI got wrong that I had to catch:** An existing handoff test caught
+that the first monthly snapshot key omitted exact-link/review intent; I added those
+inputs so changed entry links abort old reads. I corrected a quoted selector in the
+temporary Chrome probe; production UI was unaffected. I also reran a test command
+from the correct application directory after a path-only failure.
+
+**One decision I can explain without AI:** A full day can be unavailable to book
+but still offer an eligible waitlist; separate modes make that distinction explicit.
+
+## FI-13 Step 3 — clearer review, editing and receipts — 2026-12-04
+
+**Tool(s) used:** Codex, installed Next/MUI declarations and reference/source review,
+apply_patch, TypeScript/Node tests, isolated Webpack build and Chrome with real
+Nest/owned MongoDB. Fault injection stayed in the temporary acceptance fixture.
+
+**What I asked for:** Implement Step3 of the refined booking journey, preserving
+worktree boundaries and the existing booking safety behavior.
+
+**Pre-planning:** I checked clean Next state, existing dirty backend shared records,
+review/dialog/action/profile flows, cancellation enforcement and receipt types.
+
+**Planning:** I used one detailed summary, profile-read readiness/retry, explicit
+Change time with focus and original-commitment retention, accurate receipt links
+and known-slot rejection recovery while retaining uncertain-write reconciliation.
+
+**Implementation process:** I added the detailed review/photo/address/timezone,
+essential-profile gate, Change time, Confirm appointment, receipt heading/queue/
+links and read-only status labels. All266tests/types/isolatedbuild pass. Real API/
+Chrome verifies missing-profile retry, photo fallback,390px/keyboard editing, slot
+race, double click, returned detail, explicit atomic replacement, truncated committed
+reply with recovery failure and later read-only success, and waitlist receipt.
+Screenshot inspected; owned fixture cleaned; no external email. No sprint covers
+December4; Step4/production and human usability observation remain pending.
+
+**What I kept as-is:** Backend source/API/config/dependencies, patient ownership,
+Keep/Replace and consent semantics, current-query state on ordinary edits,
+transaction policy, uncertain-write reconciliation, main checkout and Git state.
+
+**What I changed or rejected, and why:** I block new confirmations until identity/
+timezone is known, but allow uncertain requests to recover by reads even if public
+profiles fail. Change time preserves a replacement original; it never cancels it.
+
+**Something the AI got wrong that I had to catch:** I noticed during source review
+that the first detailed-summary edit covered the original comparison but omitted
+the requested visit. I corrected the requested summary before final checks. No
+runtime acceptance error was identified in the final implementation.
+
+**One decision I can explain without AI:** A missing public profile can block a new
+booking review, but must not block checking whether an earlier request committed.

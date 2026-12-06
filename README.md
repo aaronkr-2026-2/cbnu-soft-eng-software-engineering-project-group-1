@@ -137,6 +137,12 @@ this does not establish deployed integration or enable automatic waitlist bookin
   are excluded. See [logging configuration](docs/architecture/architecture-backend.md#application-logging).
 - **Service monitoring:** API information, liveness and database readiness checks,
   and a public status page with manual refresh and automatic polling.
+- **Next.js doctor and clinic profiles:** Cards open `/doctors/[id]` and
+  `/clinics/[id]`, with photos, doctor education/experience/languages, clinic links
+  and clinic teams. Doctor availability uses clinic-local monthly slots; dates
+  without free times are disabled and free times link to booking review. Doctors
+  edit background through My Page. Five empty stars mean unrated; patient reviews
+  remain planned. Requires the extended backend member schema.
 - **Next.js discovery:** `/doctors` and `/clinics` share server name/city/specialty
   search, alphabetical sorting, removable filter chips, centered pagination, name suggestions and shareable
   URLs. Clinic cards open public clinic-specific doctor previews with View times
@@ -151,6 +157,11 @@ this does not establish deployed integration or enable automatic waitlist bookin
   valid sessions. Sign-out clears browser state/cookies without claiming backend
   revocation. Email/password/refresh browser integration passed locally; real
   Google login and production proxy/TLS behavior remain unverified.
+- **Next.js booking handoff:** Profile-selected appointment times survive sign-in/
+  signup and open a freshly checked review, with visible booking progress. Final
+  confirmation remains explicit. The booking calendar separates appointment and
+  waitlist modes, disabling dates without matching eligible times. Reviews include
+  visit details and Change time; receipts link to the returned care record.
 - **Next.js patient care:** `/book`, `/appointments`, and `/waitlist` provide real
   clinic-local times with a visual month calendar, immediate confirmation, private paginated lists/details,
   cancellation, consent-based enrollment/withdrawal, structured Keep/Replace
