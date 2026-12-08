@@ -11,9 +11,9 @@ MedConnect is a healthcare appointment platform for patients, doctors, and clini
 It brings booking information and appointment statuses into one place, reducing
 reliance on phone calls and scattered messages.
 
-**Live site:** [MedConnect](https://cbnu-soft-group1.vercel.app/)
+**Live site:** [MedConnect](https://medconnect-cbnu.vercel.app/)
 
-**Classroom demo:** [Try the MedConnect demo](https://cbnu-soft-group1.vercel.app/demo)
+**Classroom demo:** [Try the MedConnect demo](https://medconnect-cbnu.vercel.app/demo)
 
 **Research Methodology case study:** [Streamlit app](https://cbnu-research-final.streamlit.app/)
 
