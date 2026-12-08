@@ -13,6 +13,8 @@ reliance on phone calls and scattered messages.
 
 **Live site:** [MedConnect](https://cbnu-soft-group1.vercel.app/)
 
+**Classroom demo:** [Try the MedConnect demo](https://cbnu-soft-group1.vercel.app/demo)
+
 **Research Methodology case study:** [Streamlit app](https://cbnu-research-final.streamlit.app/)
 
 The backend lives in `backend/` and uses NestJS, TypeScript, MongoDB/Mongoose, and
