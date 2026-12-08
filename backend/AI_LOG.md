@@ -1671,3 +1671,15 @@ digest of records from all 16 MongoDB collections matched before and after.
 The first browser runner waited on dialog copy instead of the committed role
 heading after reset. I had it wait for the Patient heading and rerun acceptance.
 The app needed no changes. The plan and roadmap record completion locally.
+
+## Split the root README into topic guides — 2026-12-08
+
+I asked Codex to shorten the root README and put Quick start before Core
+features. We moved setup, feature details, API examples, testing, deployment
+runbooks, and project records into linked guides under `docs/`. The root README
+keeps the links people need to try the app and start working with it.
+
+I kept the detailed examples in their topic guides so readers can still find
+the exact commands and API contracts. The documentation check verified 90 local
+links, including anchors, and preserved all 43 fenced examples from the original
+README. No application behavior changed.

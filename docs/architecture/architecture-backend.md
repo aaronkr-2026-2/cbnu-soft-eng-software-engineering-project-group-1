@@ -17,6 +17,43 @@ The backend is a single NestJS application serving member authentication, public
 | Data access | Injected Mongoose models queried directly by feature services; no separate repository layer | `backend/src/schemas/`; feature services |
 | Infrastructure | MongoDB connection/status, GraphQL configuration, logging | `backend/src/database/`, `backend/src/libs/graphql/`, `backend/src/libs/logger/`, `backend/src/libs/interceptor/` |
 
+## Backend source layout
+
+The MedConnect backend is organized as a single NestJS application:
+
+```text
+backend/src/
+  components/
+    components.module.ts
+    appointment/          # controller, service, module
+    auth/
+      guards/             # access guard
+      member-password.ts
+      member-rate-limit.ts
+    health/               # controller, module
+    member/               # controller, service, module, resolver
+    upload/               # image resolver, service, HTTP setup, module
+  database/
+  libs/
+    dto/
+      appointment/
+      member/
+    enum/
+    interceptor/
+    logger/
+    types/
+  schemas/                # Mongoose models
+  app.module.ts
+  main.ts
+```
+
+Feature filenames use the singular feature name (for example,
+`appointment.service.ts`). `AppModule` imports `ComponentsModule`, which registers
+feature modules. DTOs stay under `libs/dto/<feature>`. Auth helpers and guards are
+located under `components/auth`; their current provider wiring stays in
+`MemberModule`.
+Appointment GraphQL operations share the existing service with REST routes.
+
 ## Stack and technologies
 
 Versions below are declared dependency ranges in [backend/package.json](../../backend/package.json), not claims about installed or production versions.

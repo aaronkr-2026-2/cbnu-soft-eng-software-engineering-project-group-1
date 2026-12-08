@@ -88,7 +88,7 @@ Browser acceptance is manual because provider consent, configured origins, brows
 
 - Backend entry points: `src/components/member/member.controller.ts`, `member.service.ts`, `member.module.ts`; verification adapter: `src/components/auth/google-auth.service.ts`.
 - Contracts/data/tests: `src/libs/dto/member/member-auth.dto.ts`, `src/schemas/member.model.ts`, `test/member-auth.e2e-spec.ts`.
-- [README Google flow](../README.md#google-sign-in-rest), [backend architecture](../docs/architecture/architecture-backend.md), and [feature-to-story gap map](../docs/product/gap-map.md).
+- [Google sign-in flow](../docs/api/accounts.md#google-sign-in-rest), [backend architecture](../docs/architecture/architecture-backend.md), and [feature-to-story gap map](../docs/product/gap-map.md).
 - Preserve Sprint 01's October 1–8 record. After implementing and verifying future features/fixes, update the matching active sprint; report a missing period instead of appending to an expired sprint. No new backlog implementation was performed while creating this record.
 
 **Decision to explain without AI:** Mark backend Google authentication as delivered while keeping the browser story incomplete, because passing server tests does not establish a working end-to-end website flow.
