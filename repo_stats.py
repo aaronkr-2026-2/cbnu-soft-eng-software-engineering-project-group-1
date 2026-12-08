@@ -92,9 +92,8 @@ def empty_metrics():
 
 def read_commits(repo, since):
     # Filter author dates ourselves: Git --since uses committer dates and may prune history.
-    extra = []
     # pass 1: metadata (fields separated by 0x1f, commits by 0x1e)
-    meta_raw = git(repo, "log", "--no-merges", *extra,
+    meta_raw = git(repo, "log", "--no-merges",
                    "--pretty=format:%H%x1f%ad%x1f%aN%x1f%s%x1f%b%x1e", "--date=short")
     commits, order = {}, []
     for rec in meta_raw.split("\x1e"):
@@ -110,18 +109,22 @@ def read_commits(repo, since):
     # pass 2: line counts
     # NUL paths support spaces, tabs and non-ASCII filenames. Renames are deliberately
     # counted as deletion + addition, including moves across application boundaries.
-    num_raw = git(repo, "log", "--no-merges", *extra, "--no-renames", "--numstat", "-z",
+    num_raw = git(repo, "log", "--no-merges", "--no-renames", "--numstat", "-z",
                   "--pretty=format:@@%H%x00")
     cur = None
+    analysis_changes, other_changes = set(), set()
     for line in num_raw.split("\0"):
         line = line.lstrip("\n")
         if line.startswith("@@"):
-            cur = commits.get(line[2:].strip())
+            commit_hash = line[2:].strip()
+            cur = commits.get(commit_hash)
             continue
         parts = line.split("\t", 2)
-        if cur is None or len(parts) != 3 or parts[0] == "-":  # "-" = binary file
+        if cur is None or len(parts) != 3:
             continue
-        if excluded(parts[2]):
+        changes = analysis_changes if parts[2].startswith("analysis/") else other_changes
+        changes.add(commit_hash)
+        if parts[0] == "-" or excluded(parts[2]):  # "-" = binary file
             continue
         kind = line_kind(parts[2])
         scoped = cur["scopes"].setdefault(scope_for(parts[2]), empty_metrics())
@@ -132,7 +135,10 @@ def read_commits(repo, since):
                 target[kind + "_" + metric] += value
             target["churn"] = target["added"] + target["deleted"]
             target[kind + "_churn"] = target[kind + "_added"] + target[kind + "_deleted"]
-    rows = sorted((commits[h] for h in reversed(order)), key=lambda c: c["date"])  # oldest first
+    # A data-only refresh should never enter the dataset it refreshes.
+    analysis_only = analysis_changes - other_changes
+    rows = sorted((commits[h] for h in reversed(order) if h not in analysis_only),
+                  key=lambda c: c["date"])
     devs = {}
     for c in rows:
         devs.setdefault(c["author"], f"Dev{len(devs) + 1}")
@@ -513,7 +519,8 @@ Backend: backend/ (NestJS). Frontend: next/ (Next.js). Historical frontend/ is
 reported separately as legacy_frontend; all other paths are shared. Shared docs
 remain assigned by path, even when their content discusses both applications.
 
-Git scope: non-merge commits reachable from HEAD, not every branch or worktree.
+Git scope: non-merge commits reachable from HEAD, excluding commits confined to
+`analysis/`. Other branches and worktrees are outside the scope.
 Dates are Git author calendar dates; --since includes that date and filters both
 commits and dated log records. Author IDs are assigned across the whole history
 before filtering, and remain consistent across reports. They identify author

@@ -54,7 +54,16 @@ app files **and** `analysis/` data and validation script when deploying.
 
 ## Refresh this repository's data
 
-The copied CSVs are the existing export snapshot. To analyze the current checkout:
+The **Refresh Streamlit research data** GitHub Actions workflow runs after pushes
+to `main` and can also be started manually on `main`. It reads the full Git
+history, validates the refreshed data with the dashboard loader, and commits
+changed exports back to `main`. The repository must permit the workflow's
+GitHub token to push to `main`. The Streamlit deployment follows those updates.
+
+The automated export includes committed Markdown, including the tracked AI logs.
+To include local-only session notes or reproduce a fixed paper snapshot, run the
+exporter locally and use `--out` to keep that snapshot in a dedicated directory.
+To refresh your local dashboard directly from the current checkout:
 
 ```bash
 python3 repo_stats.py . --no-figures
@@ -74,9 +83,8 @@ generated reports and Python caches remain ignored. The required data is:
 - `analysis/{commits,weekly,ai_log,documents,document_weekly,dated_notes,plan_items}.csv`
 - `analysis/{backend,next,shared,legacy_frontend}/commits.csv`
 
-Commit and push the app files, dependencies, configuration, and these export
-files together. The dashboard displays the committed snapshot; rerunning the
-export locally does not update the hosted app until the CSV changes are pushed.
+The hosted app displays the latest published export. A local run updates your
+local files, and the automatic refresh publishes data from the GitHub checkout.
 
 ## Explore
 
@@ -97,8 +105,8 @@ regardless of the combined-view toggle.
 
 Dates filter commit activity and dated notes. Current documents/plans remain a
 current inventory, explicitly labeled without historical date filtering. Static
-publication assets likewise describe the original full export, not the dashboard
-selection. Current Git-tracked export updates are not automatically fetched.
+publication assets describe the frozen export used to generate them. The
+automated refresh updates the dashboard data and leaves the paper assets fixed.
 
 ## Verify
 

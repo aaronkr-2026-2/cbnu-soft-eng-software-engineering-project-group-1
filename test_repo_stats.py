@@ -82,6 +82,21 @@ class RepoStatsTest(unittest.TestCase):
         rows, _ = stats.read_commits(str(self.repo), "2026-10-01")
         self.assertEqual(rows, [])  # committer dates are later, deliberately
 
+    def test_snapshot_commits_do_not_change_the_export(self):
+        self.seed()
+        before = stats.read_commits(str(self.repo), None)
+        self.write("analysis/commits.csv", "generated\n")
+        self.commit("2026-09-23", "Refresh exports", "Automation")
+        self.assertEqual(stats.read_commits(str(self.repo), None), before)
+
+        self.write("analysis/commits.csv", "refreshed\n")
+        self.write("backend/new.ts", "code\n")
+        self.commit("2026-09-24", "Update code and exports")
+        rows, _ = stats.read_commits(str(self.repo), None)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[-1]["code_churn"], 1)
+        self.assertEqual(rows[-1]["non_code_churn"], 0)
+
     def test_cross_scope_rename_is_delete_plus_add(self):
         self.write("backend/a.ts", "one\ntwo\n")
         self.commit("2026-09-01")

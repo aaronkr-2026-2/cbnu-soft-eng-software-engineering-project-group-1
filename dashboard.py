@@ -271,7 +271,7 @@ def main():
             if method_file.exists():
                 st.markdown(method_file.read_text(encoding="utf-8"))
         st.subheader("Paper figures and tables")
-        st.markdown("Interactive charts can be exported with their chart toolbar. The publication bundle is the full exported selection; it does not change with dashboard filters.")
+        st.markdown("Use the chart toolbar to export current views. The publication downloads come from a fixed research snapshot.")
         publication = DATA_ROOT / "publication"
         if publication.exists():
             assets = sorted(path for path in publication.rglob("*") if path.suffix in {".pdf", ".svg", ".png", ".md", ".tex"})
