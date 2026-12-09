@@ -1,0 +1,50 @@
+source,scope,category,tracked,lines,characters,estimated_tokens
+CHANGELOG.md,shared,Project documentation,1,35,1528,382
+CODE_OF_CONDUCT.md,shared,Project documentation,1,128,5222,1306
+DASHBOARD_README.md,shared,Project documentation,1,147,6326,1582
+PROJECT_ANALYSIS.md,shared,Project documentation,1,198,16221,4056
+README.md,shared,Project documentation,1,57,2701,676
+SECURITY.md,shared,Project documentation,1,38,1139,285
+backend/ACCOUNT_DELETION_PLAN.md,backend,Plan,1,481,30186,7547
+backend/AI_LOG.md,backend,AI log,1,1685,214668,53667
+backend/APPOINTMENT_REMINDERS_PLAN.md,backend,Plan,1,281,17182,4296
+backend/BOOKING_JOURNEY_PLAN.md,backend,Plan,1,353,24225,6057
+backend/BOOKING_ROLLOUT.md,backend,Project documentation,1,58,8284,2071
+backend/BOOKING_WAITLIST_CONTRACT.md,backend,Project documentation,1,286,20162,5041
+backend/BROWSER_DEMO_PLAN.md,backend,Plan,1,158,11790,2948
+backend/CLINIC_STATISTICS_PLAN.md,backend,Plan,1,391,25749,6438
+backend/DIRECTORY_SEARCH_PLAN.md,backend,Plan,1,270,15758,3940
+backend/DOCTOR_PROFILES_PLAN.md,backend,Plan,1,84,5169,1293
+backend/EMAIL_VERIFICATION_PLAN.md,backend,Plan,1,662,44769,11193
+backend/FUTURE_IMPROVEMENTS.md,backend,Future improvements,1,409,29045,7262
+backend/PACKAGE_REFACTORING_PLAN.md,backend,Plan,1,1316,84302,21076
+backend/PASSWORD_RECOVERY_PLAN.md,backend,Plan,1,549,37164,9291
+backend/SPRINT_01.md,backend,Sprint record,1,98,7182,1796
+backend/SPRINT_02.md,backend,Sprint record,1,94,10912,2728
+backend/SPRINT_03.md,backend,Sprint record,1,77,5295,1324
+backend/SPRINT_04.md,backend,Sprint record,1,81,5467,1367
+backend/SPRINT_05.md,backend,Sprint record,1,225,16084,4021
+docs/README.md,shared,Project documentation,1,31,1089,273
+docs/getting-started.md,shared,Project documentation,1,106,5452,1363
+docs/project-records.md,shared,Project documentation,1,91,5432,1358
+docs/api/README.md,shared,Project documentation,1,37,2096,524
+docs/api/accounts.md,shared,Project documentation,1,381,19415,4854
+docs/api/appointments.md,shared,Project documentation,1,432,19885,4972
+docs/api/waitlists-and-notifications.md,shared,Project documentation,1,220,12758,3190
+docs/architecture/architecture-backend.md,shared,Project documentation,1,1564,118986,29747
+docs/architecture/architecture-next.md,shared,Project documentation,1,1391,92898,23225
+docs/development/testing.md,shared,Project documentation,1,49,2483,621
+docs/operations/booking-policy-v2.md,shared,Project documentation,1,66,3395,849
+docs/operations/deployment.md,shared,Project documentation,1,96,5172,1293
+docs/operations/username-migration.md,shared,Project documentation,1,66,3656,914
+docs/product/features.md,shared,Project documentation,1,175,13589,3398
+docs/product/gap-map.md,shared,Project documentation,1,26,3560,890
+docs/product/personas.md,shared,Project documentation,1,69,4302,1076
+next/AI_LOG.md,next,AI log,1,1591,163487,40872
+next/IMAGE_CROPPER_PLAN.md,next,Plan,1,45,2654,664
+next/README.md,next,Project documentation,1,439,28273,7069
+next/SPRINT_03.md,next,Sprint record,1,77,5257,1315
+next/SPRINT_04.md,next,Sprint record,1,72,4561,1141
+next/SPRINT_05.md,next,Sprint record,1,235,17012,4253
+resources/software-engineering-project-guide.md,shared,Project documentation,1,156,9022,2256
+slides/README.md,shared,Project documentation,1,9,1230,308
