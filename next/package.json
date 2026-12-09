@@ -1,4 +1,7 @@
 {
+  "resolutions": {
+    "node-gyp/tar": "8.0.2"
+  },
   "name": "medconnect-next",
   "version": "0.1.0",
   "private": true,
