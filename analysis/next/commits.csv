@@ -61,3 +61,4 @@ e18efb23,2026-12-06,2026-11-30,Dev2,0,12,1145,189,1334,1108,189,1297,37,0,37,fea
 21fd3731,2026-12-06,2026-11-30,Dev2,0,3,375,1,376,337,0,337,38,1,39,test(next): verify browser demo classroom workflows
 f60d659e,2026-12-06,2026-11-30,Dev2,1,1,9,1,10,9,1,10,0,0,0,Potential fix for pull request finding 'CodeQL / Unvalidated dynamic method call'
 35e9909e,2026-12-09,2026-12-07,Dev2,0,2,23,0,23,0,0,0,23,0,23,chore(release): automate MedConnect deployments and add the v1.0.0 changelog
+483d1cee,2026-12-09,2026-12-07,Dev2,0,1,3,0,3,0,0,0,3,0,3,fix(next): patch vulnerable tar dependency
