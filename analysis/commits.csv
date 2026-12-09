@@ -182,3 +182,5 @@ fc5c1a17,2026-12-08,2026-12-07,Dev2,0,14,1525,0,1525,1489,0,1489,36,0,36,feat: a
 b1b504aa,2026-12-08,2026-12-07,Dev2,0,16,1796,1718,3514,0,0,0,1796,1718,3514,docs: split README into topic guides
 6d4f14b1,2026-12-08,2026-12-07,Dev2,0,5,98,15,113,31,9,40,67,6,73,feat(analysis): refresh Streamlit research data on pushes to main
 35e9909e,2026-12-09,2026-12-07,Dev2,0,8,233,1,234,42,0,42,191,1,192,chore(release): automate MedConnect deployments and add the v1.0.0 changelog
+8f67d678,2026-12-09,2026-12-07,Dev2,1,1,11,1,12,11,1,12,0,0,0,fix(backend): validate doctor and clinic IDs before querying appointment schedules
+4deb2daa,2026-12-09,2026-12-07,Dev2,1,1,15,8,23,15,8,23,0,0,0,fix(backend): validate doctor and clinic IDs before member lookups
