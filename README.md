@@ -8,7 +8,7 @@ MedConnect helps patients in South Korea find doctors and clinics, book appointm
 and manage their visits online. Clinic staff manage schedules, and doctors can see
 their upcoming appointments.
 
-[Live app](https://medconnect-cbnu.vercel.app/) · [Classroom demo](https://medconnect-cbnu.vercel.app/demo) · **[medconnect-slides.vercel.app](https://medconnect-slides.vercel.app/)** · [Research case study](https://cbnu-research-final.streamlit.app/)
+[Live app](https://medconnect-cbnu.vercel.app/) · [Classroom demo](https://medconnect-cbnu.vercel.app/demo) · [Project Slides](https://medconnect-slides.vercel.app/) · [Research case study](https://cbnu-research-final.streamlit.app/)
 
 ## Quick start
 
