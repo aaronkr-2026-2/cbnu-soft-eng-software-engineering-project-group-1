@@ -1574,3 +1574,18 @@ asserting its contents. The corrected probes passed.
 
 **One decision I can explain without AI:** Checking requests and comparing the
 database during the demo verifies isolation while a real live session exists.
+
+## Automate MedConnect production deployments — 2026-12-08
+
+**Tool(s) used:** Codex, Git fixtures, existing deployment tests, and Vercel documentation.
+
+**What I asked for:** Deploy application fixes, chores, features, and security
+updates from GitHub Actions while skipping documentation changes.
+
+**Pre-planning and planning:** I identified the separately hosted API and
+frontend and checked how to route Vercel production deployments through Actions.
+
+**Implementation process:** The workflow selects affected apps, uses the
+existing VPS deploy script, and runs the Vercel CLI for the frontend. I verified
+13 push scenarios, eight mocked VPS checks, and workflow syntax. VPS and Vercel
+production access still need verification.

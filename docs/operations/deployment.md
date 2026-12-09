@@ -25,6 +25,41 @@ overrides are respected and must satisfy the existing dependencies. These Compos
 defaults do not change the opt-in defaults for a bare Node process. Other features,
 such as password recovery, retain their separate configuration.
 
+## GitHub Actions
+
+[Deploy MedConnect](../../.github/workflows/deploy-medconnect.yml) checks each
+push to `main`. Commits titled `feat:`, `fix:`, `chore:`, or `security:`
+can trigger a deployment, including scoped titles such as `fix(backend):`.
+CodeQL autofix commit titles are recognized as well. Only the affected app is
+deployed. Markdown, app documentation folders, the research dashboard, and
+the presentation are outside the deployment check. When both apps qualify,
+the frontend job waits for the backend to pass its readiness checks.
+
+Create the `medconnect-production` GitHub Actions environment and configure it
+for `main`. Set these values before enabling the workflow in production.
+
+| App | Environment variables | Environment secrets |
+| --- | --- | --- |
+| VPS API | `MEDCONNECT_SSH_HOST`, `MEDCONNECT_SSH_USER`, optional `MEDCONNECT_SSH_PORT` (defaults to 22) | `MEDCONNECT_SSH_KEY`, `MEDCONNECT_SSH_KNOWN_HOSTS` |
+| Vercel frontend | `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | `VERCEL_TOKEN` |
+
+Add the matching public SSH key to the VPS deployment user's
+`authorized_keys`. Use a forced command such as
+`restrict,command="cd /srv/medconnect && exec ./deploy.sh" ssh-ed25519 …`,
+with the actual checkout path. The deployment user needs access to the
+existing checkout, Git remote, and Docker. Set `MEDCONNECT_SSH_KNOWN_HOSTS`
+to the verified VPS host-key entry, including `[host]:port` for a custom port.
+
+Point the Vercel project at the `next` root directory. Its
+[`vercel.json`](../../next/vercel.json) disables Vercel's Git-triggered
+deployments on `main`. The workflow deploys that project with the Vercel CLI.
+Preview branches continue to use the project's existing Vercel Git settings.
+
+**Run workflow** on `main` explicitly deploys both apps using the same jobs
+and checks.
+
+## Manual VPS deployment
+
 From a clean, committed `main` checkout on the VPS, run:
 
 ```bash

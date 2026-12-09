@@ -51,7 +51,7 @@ See the [feature inventory and limitations](docs/product/features.md) for the fu
 | [API reference](docs/api/README.md) | [Accounts and profiles](docs/api/accounts.md), [appointments and schedules](docs/api/appointments.md), and [waitlists and notifications](docs/api/waitlists-and-notifications.md) |
 | Architecture | [Next.js frontend](docs/architecture/architecture-next.md) and [NestJS backend](docs/architecture/architecture-backend.md) |
 | [Development and testing](docs/development/testing.md) | Builds, lint, unit tests, and disposable database integration tests |
-| [Deployment](docs/operations/deployment.md) | VPS and Docker setup, deployment checks, and database runbooks |
+| [Deployment](docs/operations/deployment.md) | GitHub Actions, VPS and Vercel setup, and database runbooks |
 | [Project records](docs/project-records.md) | Sprints, AI usage, acceptance results, and repository analysis |
 
 [Browse all documentation](docs/README.md) · [Explore the codebase on DeepWiki](https://deepwiki.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-1)

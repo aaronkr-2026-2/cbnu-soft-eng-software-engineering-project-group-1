@@ -356,6 +356,11 @@ reverse proxy must preserve the trusted public Host/Origin. API CORS must permit
 the frontend origin for bearer GraphQL. No patient data is serialized into page
 props or persisted in browser storage/shared Apollo caches.
 
+GitHub Actions selects production deployments from qualifying application
+changes pushed to `main`. The Next.js Vercel project uses `next/` as its
+root and accepts production deployments from the workflow. See the
+[deployment guide](../operations/deployment.md#github-actions) for setup.
+
 ## Verified behavior and remaining concerns
 
 Local Chrome exercised real Nest services with a disposable replica set and
