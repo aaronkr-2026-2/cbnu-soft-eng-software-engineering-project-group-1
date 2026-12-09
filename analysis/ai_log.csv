@@ -91,6 +91,27 @@ date,week,task_type,tool,preview,source,scope,line
 2026-11-17,2026-11-16,Generate feature,codex,Password recovery Step 3 — 2026-11-17,backend/AI_LOG.md,backend,1193
 2026-11-19,2026-11-16,Generate feature,codex,Password recovery combined acceptance and operations — 2026-11-19,backend/AI_LOG.md,backend,1205
 2026-11-19,2026-11-16,Other,codex,Standard booking hours — 2026-11-19,backend/AI_LOG.md,backend,1221
+2026-11-19,2026-11-16,Other,codex,Enable production booking configuration — 2026-11-19,backend/AI_LOG.md,backend,1234
+2026-11-19,2026-11-16,Other,codex,Remove confirmed unused code — 2026-11-19,backend/AI_LOG.md,backend,1247
+2026-11-21,2026-11-16,Generate feature,codex,FI-09 Step 2 — Pino application logging — 2026-11-21,backend/AI_LOG.md,backend,1267
+2026-11-21,2026-11-16,Generate feature,codex,FI-09 Step 3 — Background worker scheduling — 2026-11-21,backend/AI_LOG.md,backend,1288
+2026-11-21,2026-11-16,Generate feature,codex,FI-09 Step 4 — Typed application configuration — 2026-11-21,backend/AI_LOG.md,backend,1309
+2026-11-21,2026-11-16,Other,codex,FI-09 Step 5 — Timezone library evaluation — 2026-11-21,backend/AI_LOG.md,backend,1330
+2026-11-21,2026-11-16,Other,codex,FI-09 Step 6a — Member profile update responsibilities — 2026-11-21,backend/AI_LOG.md,backend,1351
+2026-11-21,2026-11-16,Other,codex,FI-09 Step 6b — Appointment transition responsibilities — 2026-11-21,backend/AI_LOG.md,backend,1372
+2026-11-22,2026-11-16,Generate feature,codex,FI-09 Step 6c — Booking coordination responsibilities — 2026-11-22,backend/AI_LOG.md,backend,1393
+2026-11-22,2026-11-16,Other,codex,FI-09 Step 6d — Promotion processing responsibilities — 2026-11-22,backend/AI_LOG.md,backend,1414
+2026-11-23,2026-11-23,Other,codex,FI-09 Step 8 — Final acceptance and queue decision — 2026-11-23,backend/AI_LOG.md,backend,1435
+2026-11-23,2026-11-23,Other,codex,FI-09 Step8 — Resolve acceptance before closure — 2026-11-23,backend/AI_LOG.md,backend,1456
+2026-12-03,2026-11-30,Other,codex,FI-05 Step 2 clinic appointment statistics — 2026-12-03,backend/AI_LOG.md,backend,1476
+2026-12-03,2026-11-30,Other,codex,FI-05 Step 5 combined clinic statistics acceptance — 2026-12-03,backend/AI_LOG.md,backend,1488
+2026-12-03,2026-11-30,Generate feature,codex,FI-11 doctor background and detailed profile delivery — 2026-12-03,backend/AI_LOG.md,backend,1508
+2026-12-03,2026-11-30,Other,codex,FI-13 Step 1 delivery records — 2026-12-03,backend/AI_LOG.md,backend,1545
+2026-12-03,2026-11-30,Generate feature,codex,FI-13 Step 2 delivery records — 2026-12-03,backend/AI_LOG.md,backend,1579
+2026-12-04,2026-11-30,Other,codex,FI-13 Step 3 delivery records — 2026-12-04,backend/AI_LOG.md,backend,1613
+2026-12-04,2026-11-30,Other,codex,FI-13 Step 4 combined acceptance — 2026-12-04,backend/AI_LOG.md,backend,1648
+2026-12-06,2026-11-30,Other,codex,FI-10 Step 4 — Browser demo acceptance — 2026-12-06,backend/AI_LOG.md,backend,1661
+2026-12-08,2026-12-07,Docs,codex,Split the root README into topic guides — 2026-12-08,backend/AI_LOG.md,backend,1675
 2026-10-15,2026-10-12,Generate feature,codex,Next.js agent instructions — 2026-10-15,next/AI_LOG.md,next,3
 2026-10-15,2026-10-12,Generate feature,codex,Yarn package setup — 2026-10-15,next/AI_LOG.md,next,23
 2026-10-15,2026-10-12,Docs,codex,README logo — 2026-10-15,next/AI_LOG.md,next,43
@@ -144,3 +165,22 @@ date,week,task_type,tool,preview,source,scope,line
 2026-11-19,2026-11-16,Other,codex,Standard booking hours — 2026-11-19,next/AI_LOG.md,next,1000
 2026-11-19,2026-11-16,Other,codex,Keep sticky content below the navbar — 2026-11-19,next/AI_LOG.md,next,1021
 2026-11-19,2026-11-16,Other,codex,Next.js security upgrade — 2026-11-19,next/AI_LOG.md,next,1042
+2026-11-19,2026-11-16,Other,codex,Remove confirmed unused code — 2026-11-19,next/AI_LOG.md,next,1063
+2026-11-22,2026-11-16,Other,codex,FI-09 Step 7a — Booking form state and presentation — 2026-11-22,next/AI_LOG.md,next,1084
+2026-11-23,2026-11-23,Generate feature,codex,FI-09 Step 7b — Personal information state and presentation — 2026-11-,next/AI_LOG.md,next,1105
+2026-11-23,2026-11-23,Generate feature,codex,FI-09 Step 7c — Team and schedule state and presentation — 2026-11-23,next/AI_LOG.md,next,1126
+2026-11-23,2026-11-23,Other,codex,FI-09 Step 7d — Care dialog state and presentation — 2026-11-23,next/AI_LOG.md,next,1147
+2026-11-23,2026-11-23,Other,codex,FI-09 Step 8 — Close frontend refactoring acceptance — 2026-11-23,next/AI_LOG.md,next,1168
+2026-11-23,2026-11-23,Other,codex,FI-09 Step8 — Socket-loss reconciliation correction — 2026-11-23,next/AI_LOG.md,next,1189
+2026-12-03,2026-11-30,Generate feature,codex,FI-05 Step 3 clinic statistics API adapter — 2026-12-03,next/AI_LOG.md,next,1209
+2026-12-03,2026-11-30,Generate feature,codex,FI-05 Step 4 clinic Statistics tab — 2026-12-03,next/AI_LOG.md,next,1229
+2026-12-03,2026-11-30,Other,codex,FI-05 Step 5 combined clinic statistics acceptance — 2026-12-03,next/AI_LOG.md,next,1249
+2026-12-03,2026-11-30,Generate feature,codex,FI-11 detailed doctor and clinic profiles — 2026-12-03,next/AI_LOG.md,next,1269
+2026-12-03,2026-11-30,Other,codex,FI-13 Step 1 — booking progress and profile handoff — 2026-12-03,next/AI_LOG.md,next,1310
+2026-12-03,2026-11-30,Generate feature,codex,FI-13 Step 2 — monthly booking and waitlist modes — 2026-12-03,next/AI_LOG.md,next,1353
+2026-12-04,2026-11-30,Generate feature,codex,"FI-13 Step 3 — clearer review, editing and receipts — 2026-12-04",next/AI_LOG.md,next,1395
+2026-12-06,2026-11-30,Other,codex,FI-10 Step 1 — Browser demo entry — 2026-12-06,next/AI_LOG.md,next,1436
+2026-12-06,2026-11-30,Generate feature,codex,FI-10 Step 2 — Persist browser demo sessions — 2026-12-06,next/AI_LOG.md,next,1470
+2026-12-06,2026-11-30,Generate feature,codex,FI-10 Step 3 — Local appointment workflows — 2026-12-06,next/AI_LOG.md,next,1505
+2026-12-06,2026-11-30,Other,codex,FI-10 Step 4 — Classroom acceptance — 2026-12-06,next/AI_LOG.md,next,1542
+2026-12-08,2026-12-07,Docs,codex,Automate MedConnect production deployments — 2026-12-08,next/AI_LOG.md,next,1578

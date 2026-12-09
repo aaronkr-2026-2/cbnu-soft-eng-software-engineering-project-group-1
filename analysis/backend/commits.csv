@@ -58,3 +58,26 @@ e1fe0e45,2026-11-16,2026-11-16,Dev2,0,13,1356,47,1403,1240,3,1243,116,44,160,fea
 2ece2a29,2026-11-17,2026-11-16,Dev2,0,10,1079,35,1114,980,6,986,99,29,128,feat(backend): reset passwords and revoke existing sessions
 04158891,2026-11-19,2026-11-16,Dev2,0,6,507,30,537,358,2,360,149,28,177,test(backend): verify combined password recovery acceptance
 f9f9afb2,2026-11-19,2026-11-16,Dev2,0,7,207,48,255,194,48,242,13,0,13,fix(backend): default booking slots to weekday hours with lunch break
+a0c677b4,2026-11-19,2026-11-16,Dev2,0,7,171,4,175,110,3,113,61,1,62,refactor(backend): remove unused utility files
+1e891c47,2026-11-21,2026-11-16,Dev2,0,2,230,0,230,0,0,0,230,0,230,docs(backend): add refactoring plan
+50e3ec3c,2026-11-21,2026-11-16,Dev2,0,2,193,12,205,0,0,0,193,12,205,docs(backend): record refactoring baseline
+6cb134ff,2026-11-21,2026-11-16,Dev2,0,11,434,57,491,331,44,375,103,13,116,refactor(backend): standardize logging with Pino
+95f78e7a,2026-11-21,2026-11-16,Dev2,0,20,488,81,569,366,71,437,122,10,132,refactor(backend): consolidate background worker scheduling
+7471b99d,2026-11-21,2026-11-16,Dev2,0,30,852,182,1034,715,175,890,137,7,144,refactor(backend): centralize validated configuration
+88196c82,2026-11-21,2026-11-16,Dev2,0,3,165,8,173,0,0,0,165,8,173,docs(backend): record timezone library evaluation
+d77b40e1,2026-11-21,2026-11-16,Dev2,0,5,235,63,298,123,60,183,112,3,115,refactor(backend): separate member profile update responsibilities
+2b2cd544,2026-11-22,2026-11-16,Dev2,0,5,280,90,370,164,85,249,116,5,121,refactor(backend): separate appointment transition responsibilities
+ed784e34,2026-11-22,2026-11-16,Dev2,0,5,357,165,522,262,159,421,95,6,101,refactor(backend): separate booking coordination responsibilities
+919b4a9f,2026-11-22,2026-11-16,Dev2,0,5,406,185,591,295,177,472,111,8,119,refactor(backend): separate waitlist promotion responsibilities
+9f43a108,2026-11-23,2026-11-23,Dev2,0,3,347,17,364,0,0,0,347,17,364,docs(backend): complete refactoring acceptance and queue evaluation
+90383831,2026-11-24,2026-11-23,Dev2,1,1,5,5,10,5,5,10,0,0,0,Potential fix for code scanning alert no. 6: Database query built from user-controlled sources
+7ed0e239,2026-11-24,2026-11-23,Dev2,1,1,2,2,4,2,2,4,0,0,0,Potential fix for code scanning alert no. 5: Database query built from user-controlled sources
+a9bc62bd,2026-12-03,2026-11-30,Dev2,0,2,343,6,349,0,0,0,343,6,349,docs(backend): finalize clinic statistics contract
+f534db2f,2026-12-03,2026-11-30,Dev2,0,9,693,13,706,655,0,655,38,13,51,feat(backend): add clinic appointment statistics
+fcf2e74a,2026-12-03,2026-11-30,Dev2,0,3,103,33,136,0,0,0,103,33,136,docs(backend): record clinic statistics acceptance
+ef9dc03f,2026-12-03,2026-11-30,Dev2,0,2,139,0,139,0,0,0,139,0,139,docs(backend): plan browser demo workspace
+f1b198b3,2026-12-03,2026-11-30,Dev2,0,9,323,3,326,145,3,148,178,0,178,feat(backend): add editable doctor background fields
+d7581646,2026-12-03,2026-11-30,Dev2,0,2,186,7,193,0,0,0,186,7,193,docs(backend): refine booking journey plan
+1b81db90,2026-12-04,2026-11-30,Dev2,0,3,326,28,354,0,0,0,326,28,354,docs(backend): record booking journey acceptance
+9dc7aebd,2026-12-06,2026-11-30,Dev2,0,3,61,9,70,0,0,0,61,9,70,docs(backend): record browser demo acceptance
+b1b504aa,2026-12-08,2026-12-07,Dev2,0,2,13,1,14,0,0,0,13,1,14,docs: split README into topic guides

@@ -131,3 +131,54 @@ d2d8a86c,2026-11-19,2026-11-16,Dev2,0,3,68,3,71,0,0,0,68,3,71,docs(next): comple
 708e3f19,2026-11-19,2026-11-16,Dev2,0,4,34,6,40,10,6,16,24,0,24,fix(next): clarify standard booking hours and schedule defaults
 f9f9afb2,2026-11-19,2026-11-16,Dev2,0,9,230,55,285,194,48,242,36,7,43,fix(backend): default booking slots to weekday hours with lunch break
 09ce590d,2026-11-19,2026-11-16,Dev2,0,7,83,6,89,40,5,45,43,1,44,fix(next): upgrade to Next.js 16.4.6 and keep sticky content below navbar
+e3b22e39,2026-11-19,2026-11-16,Dev2,0,10,1532,0,1532,1322,0,1322,210,0,210,feat: add Streamlit dashboard for software engineering project analysis
+b441f6bf,2026-11-19,2026-11-16,Dev2,0,1,2,0,2,0,0,0,2,0,2,docs: add Research Methodology case study link to README
+a0c677b4,2026-11-19,2026-11-16,Dev2,0,12,346,16,362,167,3,170,179,13,192,refactor(backend): remove unused utility files
+77c63de3,2026-11-19,2026-11-16,Dev2,0,4,23,66,89,2,66,68,21,0,21,refactor(next): remove unused appointment documents
+f79f81ff,2026-11-21,2026-11-16,Dev2,0,1,198,0,198,0,0,0,198,0,198,docs(main): added project analysis for research paper
+1e891c47,2026-11-21,2026-11-16,Dev2,0,2,230,0,230,0,0,0,230,0,230,docs(backend): add refactoring plan
+50e3ec3c,2026-11-21,2026-11-16,Dev2,0,2,193,12,205,0,0,0,193,12,205,docs(backend): record refactoring baseline
+6cb134ff,2026-11-21,2026-11-16,Dev2,0,13,490,63,553,331,44,375,159,19,178,refactor(backend): standardize logging with Pino
+95f78e7a,2026-11-21,2026-11-16,Dev2,0,21,520,82,602,366,71,437,154,11,165,refactor(backend): consolidate background worker scheduling
+7471b99d,2026-11-21,2026-11-16,Dev2,0,32,908,186,1094,715,175,890,193,11,204,refactor(backend): centralize validated configuration
+88196c82,2026-11-21,2026-11-16,Dev2,0,4,187,8,195,0,0,0,187,8,195,docs(backend): record timezone library evaluation
+d77b40e1,2026-11-21,2026-11-16,Dev2,0,6,243,63,306,123,60,183,120,3,123,refactor(backend): separate member profile update responsibilities
+c91dd9ce,2026-11-22,2026-11-16,Dev2,0,1,1,0,1,0,0,0,1,0,1,Add DeepWiki badges to README
+2b2cd544,2026-11-22,2026-11-16,Dev2,0,6,293,90,383,164,85,249,129,5,134,refactor(backend): separate appointment transition responsibilities
+ed784e34,2026-11-22,2026-11-16,Dev2,0,6,365,165,530,262,159,421,103,6,109,refactor(backend): separate booking coordination responsibilities
+919b4a9f,2026-11-22,2026-11-16,Dev2,0,6,415,185,600,295,177,472,120,8,128,refactor(backend): separate waitlist promotion responsibilities
+5703bc3e,2026-11-23,2026-11-23,Dev2,0,8,1175,499,1674,1088,499,1587,87,0,87,refactor(next): separate booking form state and presentation
+2d88903d,2026-11-23,2026-11-23,Dev2,0,11,1332,718,2050,1228,718,1946,104,0,104,refactor(next): separate personal information state and presentation
+e7e84b4c,2026-11-23,2026-11-23,Dev2,0,12,1200,458,1658,1092,457,1549,108,1,109,refactor(next): separate team and schedule state and presentation
+ea8c7896,2026-11-23,2026-11-23,Dev2,0,5,695,197,892,616,195,811,79,2,81,refactor(next): separate care dialog state and presentation
+f8b561d1,2026-11-23,2026-11-23,Dev2,0,4,405,5,410,251,5,256,154,0,154,fix(next): reconcile booking conflicts after lost responses
+9f43a108,2026-11-23,2026-11-23,Dev2,0,4,415,17,432,0,0,0,415,17,432,docs(backend): complete refactoring acceptance and queue evaluation
+90383831,2026-11-24,2026-11-23,Dev2,1,1,5,5,10,5,5,10,0,0,0,Potential fix for code scanning alert no. 6: Database query built from user-controlled sources
+7ed0e239,2026-11-24,2026-11-23,Dev2,1,1,2,2,4,2,2,4,0,0,0,Potential fix for code scanning alert no. 5: Database query built from user-controlled sources
+a9bc62bd,2026-12-03,2026-11-30,Dev2,0,2,343,6,349,0,0,0,343,6,349,docs(backend): finalize clinic statistics contract
+f534db2f,2026-12-03,2026-11-30,Dev2,0,10,712,13,725,655,0,655,57,13,70,feat(backend): add clinic appointment statistics
+ed4c750c,2026-12-03,2026-11-30,Dev2,0,6,247,2,249,219,2,221,28,0,28,feat(next): add clinic statistics API adapter
+855c01c5,2026-12-03,2026-11-30,Dev2,0,9,952,13,965,923,11,934,29,2,31,feat(next): add clinic workspace statistics
+6c62b6a9,2026-12-03,2026-11-30,Dev2,0,2,24,1,25,0,0,0,24,1,25,docs(next): record clinic statistics browser acceptance
+fcf2e74a,2026-12-03,2026-11-30,Dev2,0,3,103,33,136,0,0,0,103,33,136,docs(backend): record clinic statistics acceptance
+ef9dc03f,2026-12-03,2026-11-30,Dev2,0,2,139,0,139,0,0,0,139,0,139,docs(backend): plan browser demo workspace
+f1b198b3,2026-12-03,2026-11-30,Dev2,0,11,339,3,342,145,3,148,194,0,194,feat(backend): add editable doctor background fields
+16194fc9,2026-12-03,2026-11-30,Dev2,0,25,1475,187,1662,1381,187,1568,94,0,94,feat(next): add doctor and clinic profiles with booking availability
+d7581646,2026-12-03,2026-11-30,Dev2,0,2,186,7,193,0,0,0,186,7,193,docs(backend): refine booking journey plan
+4d918170,2026-12-03,2026-11-30,Dev2,0,17,679,23,702,595,22,617,84,1,85,feat(next): streamline profile booking handoff
+67aa2abd,2026-12-03,2026-11-30,Dev2,0,18,802,377,1179,712,375,1087,90,2,92,feat(next): clarify booking and waitlist availability
+bde38583,2026-12-04,2026-11-30,Dev2,0,14,812,46,858,722,44,766,90,2,92,feat(next): clarify appointment review and confirmation
+1b81db90,2026-12-04,2026-11-30,Dev2,0,3,326,28,354,0,0,0,326,28,354,docs(backend): record booking journey acceptance
+8c0878a2,2026-12-06,2026-11-30,Dev2,0,9,224,1,225,184,1,185,40,0,40,feat(next): add browser demo entry and role switcher
+19255dbf,2026-12-06,2026-11-30,Dev2,0,7,528,36,564,482,34,516,46,2,48,feat(next): persist and reset browser demo sessions
+e18efb23,2026-12-06,2026-11-30,Dev2,0,13,1152,189,1341,1108,189,1297,44,0,44,feat(next): add local demo appointment workflows
+21fd3731,2026-12-06,2026-11-30,Dev2,0,3,375,1,376,337,0,337,38,1,39,test(next): verify browser demo classroom workflows
+9dc7aebd,2026-12-06,2026-11-30,Dev2,0,3,61,9,70,0,0,0,61,9,70,docs(backend): record browser demo acceptance
+f60d659e,2026-12-06,2026-11-30,Dev2,1,1,9,1,10,9,1,10,0,0,0,Potential fix for pull request finding 'CodeQL / Unvalidated dynamic method call'
+2a251f8f,2026-12-08,2026-12-07,Dev2,0,1,2,0,2,0,0,0,2,0,2,docs(main): added the classroom demo link
+85d83672,2026-12-08,2026-12-07,Dev2,0,1,2,2,4,0,0,0,2,2,4,docs: update MedConnect site and demo links
+fc5c1a17,2026-12-08,2026-12-07,Dev2,0,14,1525,0,1525,1489,0,1489,36,0,36,feat: add MedConnect presentation site
+229cba0c,2026-12-08,2026-12-07,Dev2,0,1,2,0,2,0,0,0,2,0,2,docs: add MedConnect presentation link to README
+b1b504aa,2026-12-08,2026-12-07,Dev2,0,16,1796,1718,3514,0,0,0,1796,1718,3514,docs: split README into topic guides
+6d4f14b1,2026-12-08,2026-12-07,Dev2,0,5,98,15,113,31,9,40,67,6,73,feat(analysis): refresh Streamlit research data on pushes to main
+35e9909e,2026-12-09,2026-12-07,Dev2,0,8,233,1,234,42,0,42,191,1,192,chore(release): automate MedConnect deployments and add the v1.0.0 changelog

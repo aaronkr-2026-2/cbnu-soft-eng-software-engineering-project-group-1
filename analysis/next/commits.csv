@@ -42,3 +42,22 @@ f6dc8915,2026-11-05,2026-11-02,Dev2,0,11,1101,105,1206,1038,97,1135,63,8,71,feat
 d2d8a86c,2026-11-19,2026-11-16,Dev2,0,2,20,3,23,0,0,0,20,3,23,docs(next): complete password recovery acceptance
 708e3f19,2026-11-19,2026-11-16,Dev2,0,4,34,6,40,10,6,16,24,0,24,fix(next): clarify standard booking hours and schedule defaults
 09ce590d,2026-11-19,2026-11-16,Dev2,0,7,83,6,89,40,5,45,43,1,44,fix(next): upgrade to Next.js 16.4.6 and keep sticky content below navbar
+77c63de3,2026-11-19,2026-11-16,Dev2,0,4,23,66,89,2,66,68,21,0,21,refactor(next): remove unused appointment documents
+5703bc3e,2026-11-23,2026-11-23,Dev2,0,7,1109,499,1608,1088,499,1587,21,0,21,refactor(next): separate booking form state and presentation
+2d88903d,2026-11-23,2026-11-23,Dev2,0,10,1249,718,1967,1228,718,1946,21,0,21,refactor(next): separate personal information state and presentation
+e7e84b4c,2026-11-23,2026-11-23,Dev2,0,11,1113,457,1570,1092,457,1549,21,0,21,refactor(next): separate team and schedule state and presentation
+ea8c7896,2026-11-23,2026-11-23,Dev2,0,4,637,195,832,616,195,811,21,0,21,refactor(next): separate care dialog state and presentation
+f8b561d1,2026-11-23,2026-11-23,Dev2,0,3,293,5,298,251,5,256,42,0,42,fix(next): reconcile booking conflicts after lost responses
+ed4c750c,2026-12-03,2026-11-30,Dev2,0,5,239,2,241,219,2,221,20,0,20,feat(next): add clinic statistics API adapter
+855c01c5,2026-12-03,2026-11-30,Dev2,0,8,943,11,954,923,11,934,20,0,20,feat(next): add clinic workspace statistics
+6c62b6a9,2026-12-03,2026-11-30,Dev2,0,1,20,0,20,0,0,0,20,0,20,docs(next): record clinic statistics browser acceptance
+16194fc9,2026-12-03,2026-11-30,Dev2,0,23,1452,187,1639,1381,187,1568,71,0,71,feat(next): add doctor and clinic profiles with booking availability
+4d918170,2026-12-03,2026-11-30,Dev2,0,15,641,23,664,595,22,617,46,1,47,feat(next): streamline profile booking handoff
+67aa2abd,2026-12-03,2026-11-30,Dev2,0,16,757,376,1133,712,375,1087,45,1,46,feat(next): clarify booking and waitlist availability
+bde38583,2026-12-04,2026-11-30,Dev2,0,12,767,45,812,722,44,766,45,1,46,feat(next): clarify appointment review and confirmation
+8c0878a2,2026-12-06,2026-11-30,Dev2,0,8,218,1,219,184,1,185,34,0,34,feat(next): add browser demo entry and role switcher
+19255dbf,2026-12-06,2026-11-30,Dev2,0,6,517,34,551,482,34,516,35,0,35,feat(next): persist and reset browser demo sessions
+e18efb23,2026-12-06,2026-11-30,Dev2,0,12,1145,189,1334,1108,189,1297,37,0,37,feat(next): add local demo appointment workflows
+21fd3731,2026-12-06,2026-11-30,Dev2,0,3,375,1,376,337,0,337,38,1,39,test(next): verify browser demo classroom workflows
+f60d659e,2026-12-06,2026-11-30,Dev2,1,1,9,1,10,9,1,10,0,0,0,Potential fix for pull request finding 'CodeQL / Unvalidated dynamic method call'
+35e9909e,2026-12-09,2026-12-07,Dev2,0,2,23,0,23,0,0,0,23,0,23,chore(release): automate MedConnect deployments and add the v1.0.0 changelog

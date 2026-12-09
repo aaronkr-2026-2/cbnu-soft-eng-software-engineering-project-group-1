@@ -4,7 +4,8 @@ Backend: backend/ (NestJS). Frontend: next/ (Next.js). Historical frontend/ is
 reported separately as legacy_frontend; all other paths are shared. Shared docs
 remain assigned by path, even when their content discusses both applications.
 
-Git scope: non-merge commits reachable from HEAD, not every branch or worktree.
+Git scope: non-merge commits reachable from HEAD, excluding commits confined to
+`analysis/`. Other branches and worktrees are outside the scope.
 Dates are Git author calendar dates; --since includes that date and filters both
 commits and dated log records. Author IDs are assigned across the whole history
 before filtering, and remain consistent across reports. They identify author
