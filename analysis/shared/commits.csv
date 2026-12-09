@@ -139,3 +139,4 @@ fc5c1a17,2026-12-08,2026-12-07,Dev2,0,14,1525,0,1525,1489,0,1489,36,0,36,feat: a
 b1b504aa,2026-12-08,2026-12-07,Dev2,0,14,1783,1717,3500,0,0,0,1783,1717,3500,docs: split README into topic guides
 6d4f14b1,2026-12-08,2026-12-07,Dev2,0,5,98,15,113,31,9,40,67,6,73,feat(analysis): refresh Streamlit research data on pushes to main
 35e9909e,2026-12-09,2026-12-07,Dev2,0,6,210,1,211,42,0,42,168,1,169,chore(release): automate MedConnect deployments and add the v1.0.0 changelog
+1fb3870e,2026-12-10,2026-12-07,Dev2,0,1,1,1,2,0,0,0,1,1,2,docs(main): update link text in README.md
