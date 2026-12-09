@@ -68,6 +68,7 @@
 .reveal .presenter { display: grid; gap: 4px; margin-top: 30px; font: 20px/1.4 var(--mono); }
 .presenter span { color: var(--muted); font-size: 16px; }
 .reveal .course { color: var(--muted); margin-top: 16px; font: 17px/1.55 var(--mono); }
+.reveal .cover-repository { margin-top: 16px; font: 17px/1.55 var(--mono); }
 .cover-media { display: grid; justify-items: center; gap: 27px; }
 .logo-link { display: block; width: 100%; border-radius: 10px; }
 .logo { box-sizing: border-box; display: block; width: 100%; padding: 10px 12px; border-radius: 10px; background: #eff8f3; }
