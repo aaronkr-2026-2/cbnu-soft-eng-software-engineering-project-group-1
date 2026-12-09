@@ -537,7 +537,17 @@ export class AppointmentService {
     }: ReturnType<AppointmentService['bookingModels']>,
     session: ClientSession,
   ) {
-    const scope = { doctorId, clinicId };
+    if (
+      typeof doctorId !== 'string' ||
+      typeof clinicId !== 'string' ||
+      !/^[a-f\d]{24}$/i.test(doctorId) ||
+      !/^[a-f\d]{24}$/i.test(clinicId)
+    )
+      throw new BadRequestException('Invalid clinic or doctor ID');
+    const scope = {
+      doctorId: new Types.ObjectId(doctorId),
+      clinicId: new Types.ObjectId(clinicId),
+    };
     const overrides = await overrideModel
       .find({ ...scope, date: slot.date })
       .session(session)

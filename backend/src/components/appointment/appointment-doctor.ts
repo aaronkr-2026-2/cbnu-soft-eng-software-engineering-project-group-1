@@ -19,15 +19,22 @@ export async function requireAppointmentDoctor(
   purpose: 'booking' | 'schedule',
   session?: ClientSession,
 ) {
-  if (
-    purpose === 'schedule' &&
-    ![input.doctorId, input.clinicId].every((id) => /^[a-f\d]{24}$/i.test(id))
-  )
-    throw new BadRequestException('Invalid clinic or doctor ID');
+  const isValidObjectId = (value: unknown): value is string =>
+    typeof value === 'string' && /^[a-f\d]{24}$/i.test(value);
+
+  if (!isValidObjectId(input.doctorId) || !isValidObjectId(input.clinicId))
+    throw new BadRequestException(
+      purpose === 'schedule'
+        ? 'Invalid clinic or doctor ID'
+        : 'Invalid doctor, clinic or specialty',
+    );
+
+  const doctorId = input.doctorId;
+  const clinicId = input.clinicId;
 
   const clinic = await members
     .findOne({
-      _id: input.clinicId,
+      _id: clinicId,
       memberType: MemberType.CLINIC,
       memberStatus: MemberStatus.ACTIVE,
       deletedAt: null,
@@ -38,8 +45,8 @@ export async function requireAppointmentDoctor(
     .exec();
   const doctor = await members
     .findOne({
-      _id: input.doctorId,
-      clinicId: input.clinicId,
+      _id: doctorId,
+      clinicId,
       memberType: MemberType.DOCTOR,
       memberStatus: MemberStatus.ACTIVE,
       deletedAt: null,
