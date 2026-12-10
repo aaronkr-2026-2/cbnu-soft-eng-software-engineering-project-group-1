@@ -54,7 +54,7 @@
     "graphql": "^16.14.2",
     "graphql-upload-ts": "^2.2.0",
     "mongodb": "^7.6.0",
-    "mongoose": "^9.11.4",
+    "mongoose": "^9.13.4",
     "nodemailer": "^10.5.0",
     "pino": "10.4.0",
     "reflect-metadata": "^0.2.2",
