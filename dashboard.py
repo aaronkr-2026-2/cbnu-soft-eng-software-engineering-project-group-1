@@ -75,14 +75,21 @@ def main():
     try:
         # CSVs are small. Re-reading on rerun keeps updates visible without stale caches.
         data = load_exports(DATA_ROOT)
+        cutoff_file = DATA_ROOT / "snapshot_through.txt"
+        snapshot_through = None
+        if cutoff_file.is_file():
+            snapshot_through = dt.date.fromisoformat(cutoff_file.read_text(encoding="utf-8").strip())
     except (OSError, ValueError) as error:
         st.error(f"The exported data could not be loaded: {error}")
         st.info("Restore a consistent repo_stats.py export in the analysis/ folder, then rerun.")
         st.stop()
 
     all_dates = [dt.date.fromisoformat(row["date"]) for row in data["commits"] + data["notes"] + data["logs"]]
-    first, last = min(all_dates), max(all_dates)
+    first, latest_record = min(all_dates), max(all_dates)
+    last = max(latest_record, snapshot_through) if snapshot_through else latest_record
     st.sidebar.title("Research explorer")
+    if snapshot_through and snapshot_through >= latest_record:
+        st.sidebar.caption(f"Snapshot checked through {snapshot_through.isoformat()}. Latest dated record {latest_record.isoformat()}.")
     scope = st.sidebar.selectbox("Application", list(LABELS), format_func=LABELS.get, key="scope")
     window = st.sidebar.date_input("Reporting dates", value=(first, last), min_value=first,
                                     max_value=last, format="YYYY-MM-DD", key="dates")
@@ -271,7 +278,7 @@ def main():
             if method_file.exists():
                 st.markdown(method_file.read_text(encoding="utf-8"))
         st.subheader("Paper figures and tables")
-        st.markdown("Use the chart toolbar to export current views. The publication downloads come from a fixed research snapshot.")
+        st.markdown("Use the chart toolbar to export current views. The publication downloads use the original research snapshot through November 19, 2026.")
         publication = DATA_ROOT / "publication"
         if publication.exists():
             assets = sorted(path for path in publication.rglob("*") if path.suffix in {".pdf", ".svg", ".png", ".md", ".tex"})

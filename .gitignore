@@ -17,6 +17,7 @@ coverage/
 !/analysis/dated_notes.csv
 !/analysis/plan_items.csv
 !/analysis/methods.md
+!/analysis/snapshot_through.txt
 !/analysis/backend/
 /analysis/backend/*
 !/analysis/backend/commits.csv

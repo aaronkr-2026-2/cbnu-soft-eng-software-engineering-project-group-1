@@ -103,6 +103,10 @@ those changes back. Cross-scope commits retain only their included line metrics
 and count once in the combined view. The legacy scope can be inspected directly,
 regardless of the combined-view toggle.
 
+The optional `analysis/snapshot_through.txt` records the date through which the
+sources were checked. The sidebar displays it alongside the latest dated record
+and allows the selected range to include later days with no recorded activity.
+
 Dates filter commit activity and dated notes. Current documents/plans remain a
 current inventory, explicitly labeled without historical date filtering. Static
 publication assets describe the frozen export used to generate them. The
