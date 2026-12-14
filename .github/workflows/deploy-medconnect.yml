@@ -1,0 +1,92 @@
+name: Deploy MedConnect
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.targets.outputs.backend }}
+      frontend: ${{ steps.targets.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select production targets
+        id: targets
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            printf '%s\n' backend=true frontend=true >> "$GITHUB_OUTPUT"
+          else
+            python3 .github/scripts/medconnect-deploy-targets.py "$BEFORE" "$AFTER" >> "$GITHUB_OUTPUT"
+          fi
+
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    environment: medconnect-production
+    concurrency: medconnect-production-backend
+    timeout-minutes: 25
+    steps:
+      - name: Run the VPS deployment script
+        env:
+          SSH_HOST: ${{ vars.MEDCONNECT_SSH_HOST }}
+          SSH_USER: ${{ vars.MEDCONNECT_SSH_USER }}
+          SSH_PORT: ${{ vars.MEDCONNECT_SSH_PORT || '22' }}
+          SSH_KEY: ${{ secrets.MEDCONNECT_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.MEDCONNECT_SSH_KNOWN_HOSTS }}
+        run: |
+          : "${SSH_HOST:?Set MEDCONNECT_SSH_HOST}"
+          : "${SSH_USER:?Set MEDCONNECT_SSH_USER}"
+          : "${SSH_KEY:?Set MEDCONNECT_SSH_KEY}"
+          : "${SSH_KNOWN_HOSTS:?Set MEDCONNECT_SSH_KNOWN_HOSTS}"
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -i "$ssh_dir/key" -p "$SSH_PORT" -l "$SSH_USER" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$ssh_dir/known_hosts" -o ConnectTimeout=15 \
+            -T -- "$SSH_HOST" deploy-medconnect
+
+  frontend:
+    needs: [changes, backend]
+    if: >-
+      ${{ !cancelled() && needs.changes.outputs.frontend == 'true' &&
+          (needs.backend.result == 'success' || needs.backend.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    environment: medconnect-production
+    concurrency: medconnect-production-frontend
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Deploy the production frontend to Vercel
+        env:
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          : "${VERCEL_ORG_ID:?Set VERCEL_ORG_ID}"
+          : "${VERCEL_PROJECT_ID:?Set VERCEL_PROJECT_ID}"
+          : "${VERCEL_TOKEN:?Set VERCEL_TOKEN}"
+          npx --yes vercel@68.6.0 deploy --prod --yes --token "$VERCEL_TOKEN"

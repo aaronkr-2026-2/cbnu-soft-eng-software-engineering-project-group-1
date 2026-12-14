@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101815">
+    <title>Tracking AI Assistance in MedConnect Development</title>
+    <link rel="stylesheet" href="vendor/reset.css">
+    <link rel="stylesheet" href="vendor/reveal.css">
+    <link rel="stylesheet" href="terminal.css">
+    <script defer src="vendor/reveal.js"></script>
+    <script defer src="vendor/notes.js"></script>
+    <script defer src="deck.js"></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section id="title">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research</span><span>01 / 07</span></div>
+            <div class="cover-main">
+              <div>
+                <p class="prompt">research methodology</p>
+                <h1>Tracking AI Assistance in MedConnect Development</h1>
+                <p class="cover-description">A case study of development logs and Git commit messages</p>
+                <p class="presenter"><strong>Halimov Rahimjon Karimjon Ugli</strong><span>Chungbuk National University</span><span>iamhalimov@chungbuk.ac.kr</span></p>
+                <p class="course"><time datetime="2026-12-15">December 15, 2026</time></p>
+              </div>
+              <div class="cover-media">
+                <a class="logo-link" href="https://cbnu-research-final.streamlit.app/" target="_blank" rel="noopener">
+                  <img class="logo" src="images/medconnect-logo.png" alt="MedConnect Research Explorer on Streamlit">
+                </a>
+                <a href="https://cbnu-research-final.streamlit.app/" target="_blank" rel="noopener">Research dashboard ↗</a>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">0:15. Introduce yourself. Explain that the Streamlit project visualizes evidence from the development of MedConnect. This talk focuses on where AI assistance is recorded.</aside>
+        </section>
+
+        <section id="introduction">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research/introduction</span><span>02 / 07</span></div>
+            <div class="content">
+              <h2>Git messages may miss AI assistance that developers record elsewhere</h2>
+              <dl class="research-points">
+                <div><dt>What we know</dt><dd>Researchers use Git history as development evidence [1]. MedConnect also kept dated logs of AI assistance.</dd></div>
+                <div><dt>What was unclear</dt><dd>How much evidence would each source surface over the same period?</dd></div>
+                <div class="question"><dt>Research question</dt><dd>How does the evidence of AI assistance in MedConnect’s development logs compare with explicit AI markers in its Git commit messages over the same period?</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="notes">0:40. A commit message documents a change and may also name a tool. A development log can describe a request, debugging or another step that may not have a corresponding commit. Say the research question once in your own words.</aside>
+        </section>
+
+        <section id="related-work">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research/related-work</span><span>03 / 07</span></div>
+            <div class="content">
+              <h2>Prior work shows why the choice of development records matters</h2>
+              <dl class="research-points">
+                <div><dt>Kalliamvakou et al. [1]</dt><dd>Document pitfalls in using GitHub activity to understand how software work happens.</dd></div>
+                <div><dt>Hassan et al. [2]</dt><dd>Propose structured processes and artifacts for collaboration between developers and agents.</dd></div>
+                <div><dt>Bui [3]</dt><dd>Describes how the OpenDev coding agent preserves project knowledge across sessions.</dd></div>
+                <div class="question"><dt>What this study adds</dt><dd>A comparison of what development logs and Git messages capture within the same project.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="notes">0:45. Connect the works in one sentence. Repository data can have blind spots, and structured agent workflows produce other records. This study compares what those records expose in one project.</aside>
+        </section>
+
+        <section id="methods">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research/methods</span><span>04 / 07</span></div>
+            <div class="content">
+              <h2>I counted log entries and commit markers over the same weeks</h2>
+              <table class="dataset">
+                <caption>TABLE I. MedConnect dataset [4]</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Scope</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Study window</th><td>September 11 to November 19, 2026</td></tr>
+                  <tr><th scope="row">Git history</th><td>132 non-merge commits in the full export, including legacy frontend</td></tr>
+                  <tr><th scope="row">Development logs</th><td>145 dated entries from the backend and Next.js AI logs</td></tr>
+                  <tr><th scope="row">Time unit</th><td>11 Monday-start weeks, with partial first and last weeks</td></tr>
+                </tbody>
+              </table>
+              <p class="method-note">I grouped log entries by recorded date and commits by Git author date. I scanned commit subjects and bodies for markers such as <code>[AI]</code>, <code>ai-assisted</code>, and recognized AI co-author trailers.</p>
+            </div>
+          </div>
+          <aside class="notes">0:55. Explain that these counts use the frozen CSV snapshot behind the dashboard, including the legacy frontend in the Git sample. Each row or commit counts once. The two sources have different units and the weekly view retains zero weeks.</aside>
+        </section>
+
+        <section id="results">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research/results</span><span>05 / 07</span></div>
+            <div class="content results">
+              <h2>The logs contained 145 entries, and 0 of 132 commits matched an AI marker</h2>
+              <figure>
+                <div class="chart-legend" aria-hidden="true"><span>AI-log entries</span><span class="markers-key">Commits with explicit AI markers (0 each week)</span></div>
+                <div class="chart" aria-hidden="true">
+                  <div class="chart-scale"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+                  <div class="plot">
+                    <div class="bar" style="--bar-height: 12.5%"><span>5</span></div>
+                    <div class="bar" style="--bar-height: 30%"><span>12</span></div>
+                    <div class="bar" style="--bar-height: 0%"><span>0</span></div>
+                    <div class="bar" style="--bar-height: 15%"><span>6</span></div>
+                    <div class="bar" style="--bar-height: 32.5%"><span>13</span></div>
+                    <div class="bar" style="--bar-height: 82.5%"><span>33</span></div>
+                    <div class="bar" style="--bar-height: 15%"><span>6</span></div>
+                    <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
+                    <div class="bar" style="--bar-height: 42.5%"><span>17</span></div>
+                    <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
+                    <div class="bar" style="--bar-height: 27.500000000000004%"><span>11</span></div>
+                  </div>
+                  <div class="chart-weeks">
+                    <span>Sep 7</span>
+                    <span>Sep 14</span>
+                    <span>Sep 21</span>
+                    <span>Sep 28</span>
+                    <span>Oct 5</span>
+                    <span>Oct 12</span>
+                    <span>Oct 19</span>
+                    <span>Oct 26</span>
+                    <span>Nov 2</span>
+                    <span>Nov 9</span>
+                    <span>Nov 16</span>
+                  </div>
+                </div>
+                <p class="chart-axis" aria-hidden="true">Week starting Monday, 2026</p>
+                <p class="visually-hidden">Weekly AI-log entry counts from September 7 to November 16 were 5, 12, 0, 6, 13, 33, 6, 21, 17, 21, 11. Commits matching the AI-marker rules were zero in every week.</p>
+                <figcaption class="chart-caption"><strong>Fig. 1.</strong> Weekly AI-log entries and commits with explicit AI markers. Each series counts a different type of record.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside class="notes">1:10. Point to the bars and the dashed zero line. Entries appear in 10 of 11 weeks and peak at 33 in the week starting October 12. No exported commit matched the explicit rules. Zero matches show what the scan could see. They cannot establish the actual number of AI-assisted changes.</aside>
+        </section>
+
+        <section id="conclusion">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research/conclusion</span><span>06 / 07</span></div>
+            <div class="content">
+              <h2>Commit markers alone missed the AI activity documented in the logs</h2>
+              <dl class="research-points">
+                <div><dt>Answer</dt><dd>The MedConnect logs documented AI assistance across the study period. The commit-message scan found zero explicit markers.</dd></div>
+                <div><dt>Limitation</dt><dd>Log entries are self-reported and may describe overlapping work. The share of AI-assisted commits remains unknown.</dd></div>
+                <div><dt>Future work</dt><dd>Add task or pull request IDs to log entries so later analysis can link recorded assistance to actual code changes.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="notes">0:40. The result is about visibility in a particular snapshot. Explain the limitation, then describe how linking records with task IDs would let a follow-up study check which entries correspond to changes.</aside>
+        </section>
+
+        <section id="references">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/research/references</span><span>07 / 07</span></div>
+            <div class="content">
+              <h2>References</h2>
+              <dl class="references">
+                <div><dt>[1]</dt><dd>E. Kalliamvakou, G. Gousios, K. Blincoe, L. Singer, D. M. Germán, and D. Damian, <a href="https://doi.org/10.1145/2597073.2597074">“The promises and perils of mining GitHub,”</a> in <em>Proc. 11th Working Conf. Mining Software Repositories (MSR)</em>, 2014, pp. 92–101.</dd></div>
+                <div><dt>[2]</dt><dd>A. E. Hassan <em>et al.</em>, <a href="https://arxiv.org/abs/2509.06216">“Agentic software engineering: Foundational pillars and a research roadmap,”</a> arXiv:2509.06216, 2025.</dd></div>
+                <div><dt>[3]</dt><dd>N. D. Q. Bui, <a href="https://arxiv.org/abs/2603.05344">“Building effective AI coding agents for the terminal: Scaffolding, harness, context engineering, and lessons learned,”</a> arXiv:2603.05344, 2026.</dd></div>
+                <div><dt>[4]</dt><dd>MedConnect Development Team, <a href="https://cbnu-research-final.streamlit.app/">“MedConnect Research Explorer,”</a> Streamlit dashboard, 2026.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="notes">0:10. Thank the audience and leave the sources on screen.</aside>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
