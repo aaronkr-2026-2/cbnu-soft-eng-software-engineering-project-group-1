@@ -189,3 +189,4 @@ b1b504aa,2026-12-08,2026-12-07,Dev2,0,16,1796,1718,3514,0,0,0,1796,1718,3514,doc
 1fb3870e,2026-12-10,2026-12-07,Dev2,0,1,1,1,2,0,0,0,1,1,2,docs(main): update link text in README.md
 661cd878,2026-12-10,2026-12-07,Dev6,0,1,1,1,2,0,0,0,1,1,2,chore(deps): bump mongoose from 9.12.1 to 9.13.4 in /backend
 d6faeca2,2026-12-14,2026-12-14,Dev2,0,3,14,2,16,9,2,11,5,0,5,Refresh Streamlit research snapshot through December 14
+604331cc,2026-12-14,2026-12-14,Dev2,0,12,1498,0,1498,1359,0,1359,139,0,139,Add MedConnect research presentation
