@@ -77,39 +77,88 @@
                 <caption>TABLE I. MedConnect dataset [4]</caption>
                 <thead><tr><th scope="col">Item</th><th scope="col">Scope</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Study window</th><td>September 11 to November 19, 2026</td></tr>
-                  <tr><th scope="row">Git history</th><td>132 non-merge commits in the full export, including legacy frontend</td></tr>
-                  <tr><th scope="row">Development logs</th><td>145 dated entries from the backend and Next.js AI logs</td></tr>
-                  <tr><th scope="row">Time unit</th><td>11 Monday-start weeks, with partial first and last weeks</td></tr>
+                  <tr><th scope="row">Study window</th><td>September 11 to December 14, 2026. Latest recorded activity December 10.</td></tr>
+                  <tr><th scope="row">Git history</th><td>189 non-merge commits in the full export, including legacy frontend</td></tr>
+                  <tr><th scope="row">Development logs</th><td>183 dated entries from the backend and Next.js AI logs</td></tr>
+                  <tr><th scope="row">Time unit</th><td>15 Monday-start weeks, with partial first and last weeks</td></tr>
                 </tbody>
               </table>
               <p class="method-note">I grouped log entries by recorded date and commits by Git author date. I scanned commit subjects and bodies for markers such as <code>[AI]</code>, <code>ai-assisted</code>, and recognized AI co-author trailers.</p>
             </div>
           </div>
-          <aside class="notes">0:55. Explain that these counts use the frozen CSV snapshot behind the dashboard, including the legacy frontend in the Git sample. Each row or commit counts once. The two sources have different units and the weekly view retains zero weeks.</aside>
+          <aside class="notes">0:55. Explain that the December 14 Streamlit snapshot includes the legacy frontend in the Git sample. December 10 was the latest commit and December 6 the latest AI-log entry. Each row or commit counts once. The two sources have different units and the chart retains zero weeks.</aside>
         </section>
 
         <section id="results">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/results</span><span>05 / 07</span></div>
             <div class="content results">
-              <h2>The logs contained 145 entries, and 0 of 132 commits matched an AI marker</h2>
+              <h2>The logs contained 183 entries, and 5 of 189 commits matched an AI marker</h2>
               <figure>
-                <div class="chart-legend" aria-hidden="true"><span>AI-log entries</span><span class="markers-key">Commits with explicit AI markers (0 each week)</span></div>
+                <div class="chart-legend" aria-hidden="true"><span>AI-log entries</span><span class="markers-key">Commits with explicit AI markers</span></div>
                 <div class="chart" aria-hidden="true">
                   <div class="chart-scale"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
                   <div class="plot">
-                    <div class="bar" style="--bar-height: 12.5%"><span>5</span></div>
-                    <div class="bar" style="--bar-height: 30%"><span>12</span></div>
-                    <div class="bar" style="--bar-height: 0%"><span>0</span></div>
-                    <div class="bar" style="--bar-height: 15%"><span>6</span></div>
-                    <div class="bar" style="--bar-height: 32.5%"><span>13</span></div>
-                    <div class="bar" style="--bar-height: 82.5%"><span>33</span></div>
-                    <div class="bar" style="--bar-height: 15%"><span>6</span></div>
-                    <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
-                    <div class="bar" style="--bar-height: 42.5%"><span>17</span></div>
-                    <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
-                    <div class="bar" style="--bar-height: 27.500000000000004%"><span>11</span></div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 12.5%"><span>5</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 30%"><span>12</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 0%"></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 15%"><span>6</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 32.5%"><span>13</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 82.5%"><span>33</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 15%"><span>6</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 42.5%"><span>17</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 57.49999999999999%"><span>23</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 17.5%"><span>7</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 5%"><span>2</span></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 47.5%"><span>19</span></div>
+                      <div class="bar bar-markers" style="--bar-height: 2.5%"><span>1</span></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 0%"></div>
+                      <div class="bar bar-markers" style="--bar-height: 5%"><span>2</span></div>
+                    </div>
+                    <div class="week-bars">
+                      <div class="bar" style="--bar-height: 0%"></div>
+                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
+                    </div>
                   </div>
                   <div class="chart-weeks">
                     <span>Sep 7</span>
@@ -123,30 +172,34 @@
                     <span>Nov 2</span>
                     <span>Nov 9</span>
                     <span>Nov 16</span>
+                    <span>Nov 23</span>
+                    <span>Nov 30</span>
+                    <span>Dec 7</span>
+                    <span>Dec 14</span>
                   </div>
                 </div>
                 <p class="chart-axis" aria-hidden="true">Week starting Monday, 2026</p>
-                <p class="visually-hidden">Weekly AI-log entry counts from September 7 to November 16 were 5, 12, 0, 6, 13, 33, 6, 21, 17, 21, 11. Commits matching the AI-marker rules were zero in every week.</p>
-                <figcaption class="chart-caption"><strong>Fig. 1.</strong> Weekly AI-log entries and commits with explicit AI markers. Each series counts a different type of record.</figcaption>
+                <p class="visually-hidden">Weekly AI-log entry counts from September 7 to December 14 were 5, 12, 0, 6, 13, 33, 6, 21, 17, 21, 23, 7, 19, 0, and 0. AI-marker matches were 2 in the week of November 23, 1 in the week of November 30, and 2 in the week of December 7. Other weeks had no matches.</p>
+                <figcaption class="chart-caption"><strong>Fig. 1.</strong> Weekly AI-log entries and commits with explicit AI markers. From Nov 20 to Dec 14, the snapshot contains 53 commits, 35 log entries, and all 5 marker matches.</figcaption>
               </figure>
             </div>
           </div>
-          <aside class="notes">1:10. Point to the bars and the dashed zero line. Entries appear in 10 of 11 weeks and peak at 33 in the week starting October 12. No exported commit matched the explicit rules. Zero matches show what the scan could see. They cannot establish the actual number of AI-assisted changes.</aside>
+          <aside class="notes">1:10. Point out the peak of 33 log entries in the week starting October 12. The November 20 to December 14 window adds 53 commits and 35 dated AI-log entries. All five matching commits were in this later period, and each carried an AI co-author trailer. The bars count different kinds of records, so they cannot be used to calculate the share of AI-assisted commits.</aside>
         </section>
 
         <section id="conclusion">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/conclusion</span><span>06 / 07</span></div>
             <div class="content">
-              <h2>Commit markers alone missed the AI activity documented in the logs</h2>
+              <h2>The logs documented AI assistance before commit markers appeared</h2>
               <dl class="research-points">
-                <div><dt>Answer</dt><dd>The MedConnect logs documented AI assistance across the study period. The commit-message scan found zero explicit markers.</dd></div>
+                <div><dt>Answer</dt><dd>AI assistance appears in the logs in September. The first commit marker appears on November 24.</dd></div>
                 <div><dt>Limitation</dt><dd>Log entries are self-reported and may describe overlapping work. The share of AI-assisted commits remains unknown.</dd></div>
                 <div><dt>Future work</dt><dd>Add task or pull request IDs to log entries so later analysis can link recorded assistance to actual code changes.</dd></div>
               </dl>
             </div>
           </div>
-          <aside class="notes">0:40. The result is about visibility in a particular snapshot. Explain the limitation, then describe how linking records with task IDs would let a follow-up study check which entries correspond to changes.</aside>
+          <aside class="notes">0:40. Explain that logs and commit messages each reveal a different part of the workflow. The messages introduced explicit attribution late in the study. Linking the sources with task IDs would let a follow-up study check which entries correspond to changes.</aside>
         </section>
 
         <section id="references">

@@ -38,27 +38,27 @@ Use **TABLE I. MedConnect dataset** as the main visual.
 
 | Item | Scope |
 | --- | --- |
-| Study window | September 11 to November 19, 2026, inclusive |
-| Git history | 132 non-merge commits in the full export, including legacy frontend |
-| Development logs | 145 dated entries from the backend and Next.js AI logs |
-| Time unit | 11 Monday-start weeks, with partial weeks at the start and end |
+| Study window | September 11 to December 14, 2026, inclusive. Latest recorded activity December 10. |
+| Git history | 189 non-merge commits in the full export, including legacy frontend |
+| Development logs | 183 dated entries from the backend and Next.js AI logs |
+| Time unit | 15 Monday-start weeks, with partial weeks at the start and end |
 
 - **Analysis:** Count each AI-log row by its recorded date. Count each commit once by Git author date and flag explicit markers in the subject or body using the repository’s existing rules, such as `[AI]`, `ai-assisted`, and recognized AI co-author trailers. Group each count by week and retain zero weeks.
-- **Say:** “I used the frozen CSVs behind the Streamlit dashboard. The log and commit counts describe two kinds of records, so I compare their visibility without pairing individual entries to commits.” Use the full export consistently. The dashboard’s default combined view excludes legacy frontend changes.
+- **Say:** “I used the December 14 snapshot behind the Streamlit dashboard. The last commit was on December 10, and the last dated AI-log entry was on December 6.” Use the full export consistently. The dashboard’s default combined view excludes legacy frontend changes.
 
-## 5. The logs contained 145 entries, and 0 of 132 commits matched an AI marker
+## 5. The logs contained 183 entries, and 5 of 189 commits matched an AI marker
 
 **Results · 1:10**
 
-- **Fig. 1. Weekly AI-log entries and commits with explicit AI markers.** Make this the largest element on the slide. Use bars for log entries and a thin line with markers at zero for tagged commits. Label the line directly, keep the zero visible, and put Monday start dates on the horizontal axis.
-- **Say:** “The logs contain entries in 10 of the 11 weeks. The peak was 33 entries in the week starting October 12. The commit-message scan returned zero matches throughout the study window.”
-- **Chart caption:** “Each series counts a different record type. The zero indicates no matches to the commit-message marker rules.”
+- **Fig. 1. Weekly AI-log entries and commits with explicit AI markers.** Use grouped bars and keep a common zero baseline. Label weeks by their Monday start dates.
+- **Say:** “The peak was 33 log entries in the week starting October 12. From November 20 through December 14, there were 53 non-merge commits and 35 AI-log entries. All five matches occurred in that later period, and each used an AI co-author trailer.”
+- **Chart caption:** “Weekly AI-log entries and commits with explicit AI markers. From Nov 20 to Dec 14, the snapshot contains 53 commits, 35 log entries, and all 5 marker matches.”
 
-## 6. Commit markers alone missed the AI activity documented in the logs
+## 6. The logs documented AI assistance before commit markers appeared
 
 **Conclusion · 0:40**
 
-- **Answer:** In this MedConnect snapshot, the development logs surfaced evidence of AI assistance that the commit-marker scan did not capture.
+- **Answer:** The development logs recorded AI assistance starting in September. The first explicit AI commit marker appeared on November 24.
 - **Limitation:** Log entries are self-reported and may describe overlapping work. The two sources cannot establish the share of commits that used AI.
 - **Future work:** Add a task or pull-request ID to each log entry so a later study can verify which recorded activities link to code changes.
 - **Say:** Close with the implication for measurement. Which records you collect determines what you can see about the development process.
@@ -81,7 +81,7 @@ Close with the references visible and leave them on screen.
 
 ## Fig. 1 chart data for PowerPoint
 
-These values were recalculated from [the AI-log export](https://github.com/aaronkr-2026-2/cbnu-research-research-files-killashaw8/blob/7692a33c3d3c4bfba2fc8889ab6550b00336a9e4/analysis/ai_log.csv) and [the commit export](https://github.com/aaronkr-2026-2/cbnu-research-research-files-killashaw8/blob/7692a33c3d3c4bfba2fc8889ab6550b00336a9e4/analysis/commits.csv) in the November 19 snapshot, with week coverage checked against [the weekly export](https://github.com/aaronkr-2026-2/cbnu-research-research-files-killashaw8/blob/7692a33c3d3c4bfba2fc8889ab6550b00336a9e4/analysis/weekly.csv). The commit flags were also checked against the original Git messages using the exporter’s marker rules. Use the data to build your own figure for the individual presentation.
+These values were recalculated from [the AI-log export](https://github.com/killashaw8/cbnu-soft-eng-software-engineering-project-group-1/blob/6dcc37f9aed6dc6c3e4e594a4b82794f0ace9e6b/analysis/ai_log.csv) and [the commit export](https://github.com/killashaw8/cbnu-soft-eng-software-engineering-project-group-1/blob/6dcc37f9aed6dc6c3e4e594a4b82794f0ace9e6b/analysis/commits.csv) in the December 14 Streamlit snapshot. The commit flags were also checked against the original Git messages. The reporting window includes December 14 as a partial week with no records.
 
 | Week starting | AI-log entries | Commits with explicit AI markers |
 | --- | ---: | ---: |
@@ -95,6 +95,10 @@ These values were recalculated from [the AI-log export](https://github.com/aaron
 | Oct 26 | 21 | 0 |
 | Nov 2 | 17 | 0 |
 | Nov 9 | 21 | 0 |
-| Nov 16 | 11 | 0 |
+| Nov 16 | 23 | 0 |
+| Nov 23 | 7 | 2 |
+| Nov 30 | 19 | 1 |
+| Dec 7 | 0 | 2 |
+| Dec 14 | 0 | 0 |
 
 Keep the slides brief and use the speaking cues for one timed rehearsal. Check that the chart, dates, and references are legible in the exported PDF.
