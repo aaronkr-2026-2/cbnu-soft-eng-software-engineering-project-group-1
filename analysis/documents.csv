@@ -1,12 +1,12 @@
 source,scope,category,tracked,lines,characters,estimated_tokens
 CHANGELOG.md,shared,Project documentation,1,35,1528,382
 CODE_OF_CONDUCT.md,shared,Project documentation,1,128,5222,1306
-DASHBOARD_README.md,shared,Project documentation,1,147,6326,1582
+DASHBOARD_README.md,shared,Project documentation,1,151,6566,1642
 PROJECT_ANALYSIS.md,shared,Project documentation,1,198,16221,4056
 README.md,shared,Project documentation,1,57,2701,676
 SECURITY.md,shared,Project documentation,1,38,1139,285
 backend/ACCOUNT_DELETION_PLAN.md,backend,Plan,1,481,30186,7547
-backend/AI_LOG.md,backend,AI log,1,1673,214030,53508
+backend/AI_LOG.md,backend,AI log,1,1685,214668,53667
 backend/APPOINTMENT_REMINDERS_PLAN.md,backend,Plan,1,281,17182,4296
 backend/BOOKING_JOURNEY_PLAN.md,backend,Plan,1,353,24225,6057
 backend/BOOKING_ROLLOUT.md,backend,Project documentation,1,58,8284,2071
@@ -19,7 +19,6 @@ backend/EMAIL_VERIFICATION_PLAN.md,backend,Plan,1,662,44769,11193
 backend/FUTURE_IMPROVEMENTS.md,backend,Future improvements,1,409,29045,7262
 backend/PACKAGE_REFACTORING_PLAN.md,backend,Plan,1,1316,84302,21076
 backend/PASSWORD_RECOVERY_PLAN.md,backend,Plan,1,549,37164,9291
-backend/SESSION_LOG.md,backend,Session log,0,505,62517,15630
 backend/SPRINT_01.md,backend,Sprint record,1,98,7182,1796
 backend/SPRINT_02.md,backend,Sprint record,1,94,10912,2728
 backend/SPRINT_03.md,backend,Sprint record,1,77,5295,1324
@@ -41,10 +40,9 @@ docs/operations/username-migration.md,shared,Project documentation,1,66,3656,914
 docs/product/features.md,shared,Project documentation,1,175,13589,3398
 docs/product/gap-map.md,shared,Project documentation,1,26,3560,890
 docs/product/personas.md,shared,Project documentation,1,69,4302,1076
-next/AI_LOG.md,next,AI log,1,1576,162754,40689
+next/AI_LOG.md,next,AI log,1,1591,163487,40872
 next/IMAGE_CROPPER_PLAN.md,next,Plan,1,45,2654,664
 next/README.md,next,Project documentation,1,439,28273,7069
-next/SESSION_LOG.md,next,Session log,0,179,27604,6901
 next/SPRINT_03.md,next,Sprint record,1,77,5257,1315
 next/SPRINT_04.md,next,Sprint record,1,72,4561,1141
 next/SPRINT_05.md,next,Sprint record,1,235,17012,4253
