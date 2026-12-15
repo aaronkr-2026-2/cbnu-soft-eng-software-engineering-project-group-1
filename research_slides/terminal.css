@@ -169,4 +169,14 @@
 .references dt { color: var(--green); font: 19px/1.4 var(--mono); }
 .references dd { font-size: 20px; }
 
+.closing-content {
+  box-sizing: border-box;
+  height: 581px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 25px;
+}
+.reveal .closing-content img { display: block; width: 540px; height: 330px; }
+
 html.print-pdf { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

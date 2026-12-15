@@ -2,7 +2,7 @@
 
 [Open the production presentation](https://medconnect-research-slides.vercel.app/).
 
-Serve the folder from the repository root with `python3 -m http.server 8000 --directory research_slides` and open <http://localhost:8000/>. Use the arrow keys to navigate. Press **S** for speaker notes. The eleven slides are paced for **4:45**. The [speaker script](../RESEARCH_PRESENTATION_SCRIPT.md) gives the full narration and timing.
+Serve the folder from the repository root with `python3 -m http.server 8000 --directory research_slides` and open <http://localhost:8000/>. Use the arrow keys to navigate. Press **S** for speaker notes. The twelve slides are paced for **4:50**. The closing slide plays the original 540 × 330 GIF. The PDF displays a still frame. The [speaker script](../RESEARCH_PRESENTATION_SCRIPT.md) gives the full narration and timing.
 
 For the submission PDF, open <http://localhost:8000/?print-pdf> in Chrome and print to PDF with background graphics enabled and no margins.
 

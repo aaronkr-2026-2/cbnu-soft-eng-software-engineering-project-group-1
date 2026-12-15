@@ -4,7 +4,7 @@
 
 **Research question:** How did MedConnect’s development logs and Git commit messages differ in when and how they documented AI assistance between September 11 and December 14, 2026?
 
-**Timing:** Eleven slides paced for 4:45. The [speaker script](RESEARCH_PRESENTATION_SCRIPT.md) gives the spoken text and timing for each slide.
+**Timing:** Twelve slides paced for 4:50. The [speaker script](RESEARCH_PRESENTATION_SCRIPT.md) gives the spoken text and timing for each slide.
 
 | Slide | Time | Evidence and purpose |
 | --- | ---: | --- |
@@ -19,5 +19,6 @@
 | 9. Tool attribution | 0:30 | Show the paper’s **Table III** and explain the difference between the two tool labels. |
 | 10. Conclusion | 0:40 | Explain the implication for baselines and the limits of the two records. |
 | 11. References | 0:10 | Retain the paper’s reference numbers and link the dataset. |
+| 12. Closing | 0:05 | Thank the audience while the original animated Spider-Man GIF plays. |
 
 The paper and the additional visuals use the same [December 14 data snapshot](https://github.com/killashaw8/cbnu-soft-eng-software-engineering-project-group-1/tree/6dcc37f9aed6dc6c3e4e594a4b82794f0ace9e6b/analysis).

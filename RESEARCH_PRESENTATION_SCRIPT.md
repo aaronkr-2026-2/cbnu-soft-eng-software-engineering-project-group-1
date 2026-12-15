@@ -1,10 +1,10 @@
 # MedConnect research presentation script
 
-**Target time:** 4:45. The ranges show elapsed time. Bracketed cues are actions for the presenter.
+**Target time:** 4:50. The ranges show elapsed time. Bracketed cues are actions for the presenter.
 
 ## 1. Title · 0:00–0:10
 
-Hi, I’m Rahimjon Halimov. I looked at how MedConnect’s development logs and Git history recorded the team’s use of AI.
+Hi, I’m Rahimjon Halimov, also known as Neo. I compared how MedConnect’s logs and Git history record AI assistance.
 
 ## 2. Research gap · 0:10–0:30
 
@@ -54,4 +54,8 @@ For this project, the first recorded Codex session precedes the first explicit G
 
 ## 11. References · 4:35–4:45
 
-The paper’s references and the exact December 14 dataset are linked here. Thank you.
+The paper’s references and the exact December 14 dataset are linked here.
+
+## 12. Closing · 4:45–4:50
+
+Thank you. I’m happy to take questions.
