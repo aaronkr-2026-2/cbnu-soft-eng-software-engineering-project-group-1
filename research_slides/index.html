@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101815">
-    <title>Tracking AI Assistance in MedConnect Development</title>
+    <title>Tracing AI Assistance in MedConnect</title>
     <link rel="stylesheet" href="vendor/reset.css">
     <link rel="stylesheet" href="vendor/reveal.css">
     <link rel="stylesheet" href="terminal.css">
@@ -21,8 +21,8 @@
             <div class="cover-main">
               <div>
                 <p class="prompt">research methodology</p>
-                <h1>Tracking AI Assistance in MedConnect Development</h1>
-                <p class="cover-description">A case study of development logs and Git commit messages</p>
+                <h1>Tracing AI Assistance in MedConnect</h1>
+                <p class="cover-description">A Case Study of Development Logs and Git Commit Messages</p>
                 <p class="presenter"><strong>Halimov Rahimjon Karimjon Ugli</strong><span>Chungbuk National University</span><span>iamhalimov@chungbuk.ac.kr</span></p>
                 <p class="course"><time datetime="2026-12-15">December 15, 2026</time></p>
               </div>
@@ -34,172 +34,117 @@
               </div>
             </div>
           </div>
-          <aside class="notes">0:15. Introduce yourself. Explain that the Streamlit project visualizes evidence from the development of MedConnect. This talk focuses on where AI assistance is recorded.</aside>
+          <aside class="notes">0:15. Introduce yourself. This paper compares the traces of AI assistance in MedConnect’s development logs and Git commit messages.</aside>
         </section>
 
         <section id="introduction">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/introduction</span><span>02 / 07</span></div>
             <div class="content">
-              <h2>Git messages may miss AI assistance that developers record elsewhere</h2>
+              <h2>A Git-only timeline can place AI assistance too late</h2>
               <dl class="research-points">
-                <div><dt>What we know</dt><dd>Researchers use Git history as development evidence [1]. MedConnect also kept dated logs of AI assistance.</dd></div>
-                <div><dt>What was unclear</dt><dd>How much evidence would each source surface over the same period?</dd></div>
-                <div class="question"><dt>Research question</dt><dd>How does the evidence of AI assistance in MedConnect’s development logs compare with explicit AI markers in its Git commit messages over the same period?</dd></div>
+                <div><dt>Case</dt><dd>MedConnect is a healthcare appointment platform. The team recorded AI assistance in dated development logs as well as in Git.</dd></div>
+                <div><dt>Why the date matters</dt><dd>A study that starts the AI period at the first explicit Git credit can count earlier assisted work in its baseline [1].</dd></div>
+                <div class="question"><dt>Research question</dt><dd>How did MedConnect’s development logs and Git commit messages differ in when and how they documented AI assistance between September 11 and December 14, 2026?</dd></div>
               </dl>
             </div>
           </div>
-          <aside class="notes">0:40. A commit message documents a change and may also name a tool. A development log can describe a request, debugging or another step that may not have a corresponding commit. Say the research question once in your own words.</aside>
+          <aside class="notes">0:40. Introduce MedConnect in one sentence. Explain that a development log can describe a request, debugging, or exploration that may never become a commit. A Git-only adoption date can therefore shift the boundary in a before-and-after comparison.</aside>
         </section>
 
         <section id="related-work">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/related-work</span><span>03 / 07</span></div>
             <div class="content">
-              <h2>Prior work shows why the choice of development records matters</h2>
+              <h2>Different records show different parts of development</h2>
               <dl class="research-points">
-                <div><dt>Kalliamvakou et al. [1]</dt><dd>Document pitfalls in using GitHub activity to understand how software work happens.</dd></div>
-                <div><dt>Hassan et al. [2]</dt><dd>Propose structured processes and artifacts for collaboration between developers and agents.</dd></div>
-                <div><dt>Bui [3]</dt><dd>Describes how the OpenDev coding agent preserves project knowledge across sessions.</dd></div>
-                <div class="question"><dt>What this study adds</dt><dd>A comparison of what development logs and Git messages capture within the same project.</dd></div>
+                <div><dt>Kalliamvakou et al. [1]</dt><dd>Document limits of using GitHub activity as evidence of how software work happens.</dd></div>
+                <div><dt>AIDev [7]</dt><dd>Studies AI coding agents through agent-authored pull requests.</dd></div>
+                <div><dt>SWE-chat [8]</dt><dd>Captures coding sessions, including prompts and tool calls.</dd></div>
+                <div class="question"><dt>What this case adds</dt><dd>MedConnect lets us compare the evidence from logs and commit messages within one project.</dd></div>
               </dl>
             </div>
           </div>
-          <aside class="notes">0:45. Connect the works in one sentence. Repository data can have blind spots, and structured agent workflows produce other records. This study compares what those records expose in one project.</aside>
+          <aside class="notes">0:45. Explain the distinction between repositories, pull requests and session records. A proposed change and a session answer different questions. This case holds the project and calendar window fixed while comparing two records.</aside>
         </section>
 
         <section id="methods">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/methods</span><span>04 / 07</span></div>
             <div class="content">
-              <h2>I counted log entries and commit markers over the same weeks</h2>
+              <h2>I aligned logs and commits on the same calendar</h2>
+              <p class="method-note">Descriptive case study [9] of the December 14 Streamlit snapshot [10].</p>
               <table class="dataset">
-                <caption>TABLE I. MedConnect dataset [4]</caption>
-                <thead><tr><th scope="col">Item</th><th scope="col">Scope</th></tr></thead>
+                <caption>TABLE I. MedConnect records in the December 14 snapshot</caption>
+                <thead><tr><th scope="col">Source</th><th scope="col">Count</th><th scope="col">Observed dates and fields</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Study window</th><td>September 11 to December 14, 2026. Latest recorded activity December 10.</td></tr>
-                  <tr><th scope="row">Git history</th><td>189 non-merge commits in the full export, including legacy frontend</td></tr>
-                  <tr><th scope="row">Development logs</th><td>183 dated entries from the backend and Next.js AI logs</td></tr>
-                  <tr><th scope="row">Time unit</th><td>15 Monday-start weeks, with partial first and last weeks</td></tr>
+                  <tr><th scope="row">Git commits</th><td>189</td><td>Sep. 11–Dec. 10. Hash, author date, week, subject, AI flag.</td></tr>
+                  <tr><th scope="row">AI-log entries</th><td>183</td><td>Sep. 12–Dec. 6. Date, week, source file, line, tool, task category, preview.</td></tr>
                 </tbody>
               </table>
-              <p class="method-note">I grouped log entries by recorded date and commits by Git author date. I scanned commit subjects and bodies for markers such as <code>[AI]</code>, <code>ai-assisted</code>, and recognized AI co-author trailers.</p>
+              <dl class="research-points compact-points">
+                <div><dt>Counted</dt><dd>Non-merge commits in the full export and dated rows in the backend and Next.js logs.</dd></div>
+                <div><dt>Compared</dt><dd>Commit author dates and log session dates over 15 Monday-start weeks. The first marked commit sets the comparison boundary.</dd></div>
+              </dl>
             </div>
           </div>
-          <aside class="notes">0:55. Explain that the December 14 Streamlit snapshot includes the legacy frontend in the Git sample. December 10 was the latest commit and December 6 the latest AI-log entry. Each row or commit counts once. The two sources have different units and the chart retains zero weeks.</aside>
+          <aside class="notes">0:55. The window runs September 11 to December 14. Git includes the legacy frontend and excludes changes confined to the analysis directory. The exporter scanned commit subjects and bodies and the five positives were checked against the original messages. Group dates in Monday-start weeks and put records on the boundary date in the later period.</aside>
         </section>
 
         <section id="results">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/results</span><span>05 / 07</span></div>
             <div class="content results">
-              <h2>The logs contained 183 entries, and 5 of 189 commits matched an AI marker</h2>
-              <figure>
-                <div class="chart-legend" aria-hidden="true"><span>AI-log entries</span><span class="markers-key">Commits with explicit AI markers</span></div>
-                <div class="chart" aria-hidden="true">
-                  <div class="chart-scale"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
-                  <div class="plot">
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 12.5%"><span>5</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 30%"><span>12</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 0%"></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 15%"><span>6</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 32.5%"><span>13</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 82.5%"><span>33</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 15%"><span>6</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 42.5%"><span>17</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 52.5%"><span>21</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 57.49999999999999%"><span>23</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 17.5%"><span>7</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 5%"><span>2</span></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 47.5%"><span>19</span></div>
-                      <div class="bar bar-markers" style="--bar-height: 2.5%"><span>1</span></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 0%"></div>
-                      <div class="bar bar-markers" style="--bar-height: 5%"><span>2</span></div>
-                    </div>
-                    <div class="week-bars">
-                      <div class="bar" style="--bar-height: 0%"></div>
-                      <div class="bar bar-markers" style="--bar-height: 0%"></div>
-                    </div>
-                  </div>
-                  <div class="chart-weeks">
-                    <span>Sep 7</span>
-                    <span>Sep 14</span>
-                    <span>Sep 21</span>
-                    <span>Sep 28</span>
-                    <span>Oct 5</span>
-                    <span>Oct 12</span>
-                    <span>Oct 19</span>
-                    <span>Oct 26</span>
-                    <span>Nov 2</span>
-                    <span>Nov 9</span>
-                    <span>Nov 16</span>
-                    <span>Nov 23</span>
-                    <span>Nov 30</span>
-                    <span>Dec 7</span>
-                    <span>Dec 14</span>
-                  </div>
+              <h2>The first logged session preceded Git attribution by 73 days</h2>
+              <div class="evidence-grid">
+                <figure class="paper-figure">
+                  <img src="images/paper-fig-1.png" alt="Original paper chart showing weekly AI-log entries and commits with explicit AI markers. Logs peak at 33 the week of October 12. Marked commits appear in the weeks of November 23, November 30, and December 7.">
+                  <figcaption><strong>Fig. 1.</strong> Weekly AI-log entries and commits with explicit AI markers. The first and last weeks cover only the dates inside the study window.</figcaption>
+                </figure>
+                <div>
+                  <table class="dataset compact-table">
+                    <caption>TABLE II. Records by date of first explicit Git attribution</caption>
+                    <thead><tr><th scope="col">Period</th><th scope="col">Log entries</th><th scope="col">Commits</th><th scope="col">Marked</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Sep. 11–Nov. 23</th><td>164</td><td>154</td><td>0</td></tr>
+                      <tr><th scope="row">Nov. 24–Dec. 14</th><td>19</td><td>35</td><td>5</td></tr>
+                      <tr><th scope="row">Total</th><td>183</td><td>189</td><td>5</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="result-callout"><strong>89.6%</strong> of log entries describe work dated before November 24.</p>
                 </div>
-                <p class="chart-axis" aria-hidden="true">Week starting Monday, 2026</p>
-                <p class="visually-hidden">Weekly AI-log entry counts from September 7 to December 14 were 5, 12, 0, 6, 13, 33, 6, 21, 17, 21, 23, 7, 19, 0, and 0. AI-marker matches were 2 in the week of November 23, 1 in the week of November 30, and 2 in the week of December 7. Other weeks had no matches.</p>
-                <figcaption class="chart-caption"><strong>Fig. 1.</strong> Weekly AI-log entries and commits with explicit AI markers. From Nov 20 to Dec 14, the snapshot contains 53 commits, 35 log entries, and all 5 marker matches.</figcaption>
-              </figure>
+              </div>
             </div>
           </div>
-          <aside class="notes">1:10. Point out the peak of 33 log entries in the week starting October 12. The November 20 to December 14 window adds 53 commits and 35 dated AI-log entries. All five matching commits were in this later period, and each carried an AI co-author trailer. The bars count different kinds of records, so they cannot be used to calculate the share of AI-assisted commits.</aside>
+          <aside class="notes">1:10. Start with the September 12 Codex session and the first marked commits on November 24. The dates are 73 days apart. In Fig. 1 the logs peak at 33 for the week of October 12. In Table II, the earlier period contains 164 of 183 log entries and 154 unmarked commits. Both logs contribute to that pattern, with 104 of 112 backend entries and 60 of 71 frontend entries dated before November 24.</aside>
         </section>
 
         <section id="conclusion">
           <div class="frame">
             <div class="terminal-bar"><span>~/medconnect/research/conclusion</span><span>06 / 07</span></div>
-            <div class="content">
-              <h2>The logs documented AI assistance before commit markers appeared</h2>
-              <dl class="research-points">
-                <div><dt>Answer</dt><dd>AI assistance appears in the logs in September. The first commit marker appears on November 24.</dd></div>
-                <div><dt>Limitation</dt><dd>Log entries are self-reported and may describe overlapping work. The share of AI-assisted commits remains unknown.</dd></div>
-                <div><dt>Future work</dt><dd>Add task or pull request IDs to log entries so later analysis can link recorded assistance to actual code changes.</dd></div>
-              </dl>
+            <div class="content conclusion">
+              <h2>Codex appears in the logs and Copilot Autofix in Git</h2>
+              <div class="discussion-grid">
+                <table class="dataset compact-table">
+                  <caption>TABLE III. Commits with explicit AI co-author trailers</caption>
+                  <thead><tr><th scope="col">Author date</th><th scope="col">Commit</th><th scope="col">Subject summary</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Nov. 24</th><td><code>90383831</code></td><td>Database query, alert 6</td></tr>
+                    <tr><th scope="row">Nov. 24</th><td><code>7ed0e239</code></td><td>Database query, alert 5</td></tr>
+                    <tr><th scope="row">Dec. 6</th><td><code>f60d659e</code></td><td>Dynamic method call</td></tr>
+                    <tr><th scope="row">Dec. 9</th><td><code>8f67d678</code></td><td>Appointment schedule lookup</td></tr>
+                    <tr><th scope="row">Dec. 9</th><td><code>4deb2daa</code></td><td>Member lookup</td></tr>
+                  </tbody>
+                </table>
+                <dl class="research-points compact-points">
+                  <div><dt>Implication</dt><dd>A baseline based on Git trailers would include weeks with documented AI assistance.</dd></div>
+                  <div><dt>Limitation</dt><dd>Self-reported logs and trailers cannot establish the share of AI-assisted commits.</dd></div>
+                  <div><dt>Follow-up</dt><dd>Link log entries to tasks, pull requests, or commit hashes.</dd></div>
+                </dl>
+              </div>
             </div>
           </div>
-          <aside class="notes">0:40. Explain that logs and commit messages each reveal a different part of the workflow. The messages introduced explicit attribution late in the study. Linking the sources with task IDs would let a follow-up study check which entries correspond to changes.</aside>
+          <aside class="notes">0:40. All 183 log rows carry the Codex label. The five commits in Table III use the same Copilot Autofix trailer, including two in a week with no log entries. Log coverage and commit attribution measure different events. A task or pull request ID could help link the two in a follow-up study.</aside>
         </section>
 
         <section id="references">
@@ -208,14 +153,15 @@
             <div class="content">
               <h2>References</h2>
               <dl class="references">
-                <div><dt>[1]</dt><dd>E. Kalliamvakou, G. Gousios, K. Blincoe, L. Singer, D. M. Germán, and D. Damian, <a href="https://doi.org/10.1145/2597073.2597074">“The promises and perils of mining GitHub,”</a> in <em>Proc. 11th Working Conf. Mining Software Repositories (MSR)</em>, 2014, pp. 92–101.</dd></div>
-                <div><dt>[2]</dt><dd>A. E. Hassan <em>et al.</em>, <a href="https://arxiv.org/abs/2509.06216">“Agentic software engineering: Foundational pillars and a research roadmap,”</a> arXiv:2509.06216, 2025.</dd></div>
-                <div><dt>[3]</dt><dd>N. D. Q. Bui, <a href="https://arxiv.org/abs/2603.05344">“Building effective AI coding agents for the terminal: Scaffolding, harness, context engineering, and lessons learned,”</a> arXiv:2603.05344, 2026.</dd></div>
-                <div><dt>[4]</dt><dd>MedConnect Development Team, <a href="https://cbnu-research-final.streamlit.app/">“MedConnect Research Explorer,”</a> Streamlit dashboard, 2026.</dd></div>
+                <div><dt>[1]</dt><dd>E. Kalliamvakou, G. Gousios, K. Blincoe, L. Singer, D. M. Germán, and D. Damian, <a href="https://doi.org/10.1145/2597073.2597074">“The promises and perils of mining GitHub,”</a> in <em>Proc. MSR</em>, 2014, pp. 92–101.</dd></div>
+                <div><dt>[7]</dt><dd>H. Li, H. Zhang, and A. E. Hassan, <a href="https://doi.org/10.1145/3793302.3797249">“AIDev: Studying AI coding agents on GitHub,”</a> in <em>Proc. MSR</em>, 2026, pp. 1029–1033.</dd></div>
+                <div><dt>[8]</dt><dd>J. Baumann, V. Padmakumar, X. Li, J. Yang, D. Yang, and S. Koyejo, <a href="https://arxiv.org/abs/2604.20779v2">“SWE-chat: Coding agent interactions from real users in the wild,”</a> arXiv:2604.20779v2, 2026.</dd></div>
+                <div><dt>[9]</dt><dd>P. Runeson and M. Höst, <a href="https://doi.org/10.1007/s10664-008-9102-8">“Guidelines for conducting and reporting case study research in software engineering,”</a> <em>Empirical Software Engineering</em>, vol. 14, pp. 131–164, 2009.</dd></div>
+                <div><dt>[10]</dt><dd>MedConnect Development Team, <a href="https://cbnu-research-final.streamlit.app/">“MedConnect Research Explorer,”</a> 2026. <a href="https://github.com/killashaw8/cbnu-soft-eng-software-engineering-project-group-1/tree/6dcc37f9aed6dc6c3e4e594a4b82794f0ace9e6b/analysis">December 14 data snapshot</a>.</dd></div>
               </dl>
             </div>
           </div>
-          <aside class="notes">0:10. Thank the audience and leave the sources on screen.</aside>
+          <aside class="notes">0:10. Thank the audience. Reference numbers match the paper. The snapshot link points to the files used for the paper and slides.</aside>
         </section>
       </div>
     </div>

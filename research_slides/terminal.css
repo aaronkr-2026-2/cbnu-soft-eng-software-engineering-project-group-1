@@ -51,6 +51,7 @@
 .terminal-bar span:first-child::before { content: "> "; color: var(--green); }
 
 .content { padding: 35px 43px; }
+#methods .content { padding-block: 28px; }
 .reveal .prompt { color: var(--green); font: 19px/1.4 var(--mono); margin-bottom: 12px; }
 .prompt::before { content: "$ "; }
 
@@ -74,7 +75,7 @@
 .reveal h1 { font-size: 56px; }
 .reveal h2 { max-width: 1030px; font-size: 43px; }
 .reveal .cover-description { font-size: 29px; }
-.research-points { display: grid; gap: 23px; margin-top: 29px; }
+.reveal .research-points { display: grid; gap: 23px; margin-top: 29px; }
 .research-points > div { padding-left: 17px; border-left: 2px solid var(--line); }
 .research-points dt { color: var(--green); font: 19px/1.35 var(--mono); margin-bottom: 4px; }
 .research-points dd { color: var(--muted); }
@@ -89,74 +90,34 @@
 }
 .dataset th, .dataset td { padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .dataset thead th { color: var(--white); background: var(--panel-muted); }
-.dataset tbody th { width: 25%; color: var(--white); font-weight: 600; }
+.dataset tbody th { white-space: nowrap; color: var(--white); font-weight: 600; }
 .dataset td { color: var(--muted); }
 .reveal .method-note { margin-top: 18px; color: var(--muted); font-size: 19px; }
 
-.results { padding-top: 24px; }
-.reveal .results h2 { max-width: 1070px; font-size: 39px; }
-.results figure { margin-top: 19px; }
-.chart-legend {
-  display: flex;
-  gap: 30px;
-  margin: 0 0 12px 52px;
-  color: var(--muted);
-  font: 16px var(--mono);
-}
-.chart-legend span { display: inline-flex; align-items: center; gap: 9px; }
-.chart-legend span::before { content: ""; display: inline-block; width: 19px; background: var(--green); height: 12px; }
-.chart-legend .markers-key::before { background: #c4d7ed; }
-.chart { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: 233px 30px; }
-.chart-scale {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  margin-block: -7px;
-  padding-right: 10px;
-  color: var(--muted);
-  text-align: right;
-  font: 15px/1 var(--mono);
-}
-.plot {
+.reveal .compact-points { gap: 14px; margin-top: 24px; }
+.compact-points dd { font-size: 19px; }
+.evidence-grid, .discussion-grid {
   display: grid;
-  grid-template-columns: repeat(15, minmax(0, 1fr));
-  border-left: 1px solid var(--line);
-  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+  align-items: start;
+  gap: 28px;
+  margin-top: 24px;
 }
-.week-bars { display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
-.plot .bar {
-  position: relative;
-  width: 32%;
-  height: var(--bar-height);
-  background: var(--green);
-  border-radius: 3px 3px 0 0;
-}
-.plot .bar-markers { background: #c4d7ed; }
-.bar span {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--white);
-  font: 16px/1 var(--mono);
-}
-.chart-weeks {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: repeat(15, minmax(0, 1fr));
-  padding-top: 7px;
-  color: var(--muted);
-  text-align: center;
-  font: 13px var(--mono);
-}
-.reveal .chart-axis { margin-top: 3px; text-align: center; font: 14px var(--mono); color: var(--muted); }
-.reveal .chart-caption { margin-top: 12px; font-size: 16px; color: var(--muted); }
-.chart-caption strong { color: var(--white); }
+.evidence-grid { grid-template-columns: minmax(0, 1.57fr) minmax(0, 1fr); }
+.discussion-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.paper-figure img { display: block; width: 100%; }
+.paper-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.paper-figure strong { color: var(--white); }
+.compact-table { font-size: 17px; }
+.compact-table caption { margin-top: 0; line-height: 1.35; }
+.compact-table th, .compact-table td { padding: 8px; }
+.compact-table code { font-family: var(--mono); }
+.reveal .result-callout { margin-top: 23px; font-size: 19px; color: var(--muted); }
+.result-callout strong { display: block; font: 38px var(--mono); color: var(--green); }
+.reveal .discussion-grid .compact-points { margin-top: 0; }
 
 .references { display: grid; gap: 16px; margin-top: 28px; color: var(--muted); }
-.references > div { display: grid; grid-template-columns: 41px 1fr; }
+.references > div { display: grid; grid-template-columns: 58px 1fr; }
 .references dt { color: var(--green); font: 19px/1.4 var(--mono); }
 .references dd { font-size: 20px; }
 
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 html.print-pdf { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
