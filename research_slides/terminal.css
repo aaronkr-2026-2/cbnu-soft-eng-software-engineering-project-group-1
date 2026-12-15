@@ -52,6 +52,7 @@
 
 .content { padding: 35px 43px; }
 #methods .content { padding-block: 28px; }
+#results .content { padding-bottom: 22px; }
 .reveal .prompt { color: var(--green); font: 19px/1.4 var(--mono); margin-bottom: 12px; }
 .prompt::before { content: "$ "; }
 
@@ -80,6 +81,7 @@
 .research-points dt { color: var(--green); font: 19px/1.35 var(--mono); margin-bottom: 4px; }
 .research-points dd { color: var(--muted); }
 .research-points .question dd { color: var(--white); font-weight: 650; }
+.reveal .main-question { margin-top: 34px; max-width: 950px; font-size: 30px; line-height: 1.4; }
 
 .dataset { width: 100%; border-collapse: collapse; font-size: 21px; }
 .dataset caption {
@@ -103,17 +105,64 @@
   margin-top: 24px;
 }
 .evidence-grid { grid-template-columns: minmax(0, 1.57fr) minmax(0, 1fr); }
+.timeline-grid { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); }
+.comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .discussion-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .paper-figure img { display: block; width: 100%; }
-.paper-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
-.paper-figure strong { color: var(--white); }
+.timeline-grid .paper-figure img { max-width: 685px; }
+.paper-figure figcaption, .commit-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.paper-figure strong, .commit-figure strong { color: var(--white); }
 .compact-table { font-size: 17px; }
 .compact-table caption { margin-top: 0; line-height: 1.35; }
 .compact-table th, .compact-table td { padding: 8px; }
 .compact-table code { font-family: var(--mono); }
 .reveal .result-callout { margin-top: 23px; font-size: 19px; color: var(--muted); }
 .result-callout strong { display: block; font: 38px var(--mono); color: var(--green); }
-.reveal .discussion-grid .compact-points { margin-top: 0; }
+.reveal .discussion-grid .compact-points, .reveal .timeline-dates { margin-top: 0; }
+
+.reveal .commit-figure { margin-top: 21px; }
+.commit-legend { display: flex; gap: 24px; margin: 0 0 16px 48px; font: 16px var(--mono); color: var(--muted); }
+.commit-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 11px;
+  margin-right: 8px;
+  background: #c4d7ed;
+}
+.commit-legend span:last-child::before, .commit-marked { background: var(--green); }
+.commit-chart { display: grid; grid-template-columns: 45px 1fr; }
+.commit-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 254px;
+  margin-top: -7px;
+  padding-right: 11px;
+  text-align: right;
+  font: 14px/1 var(--mono);
+  color: var(--muted);
+}
+.commit-plot {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 80px) no-repeat;
+  background-size: 100% 240px;
+}
+.commit-week { position: relative; height: 240px; text-align: center; }
+.commit-stack {
+  position: absolute;
+  left: 23%;
+  bottom: 0;
+  width: 54%;
+  height: calc(8px * var(--total));
+  background: #c4d7ed;
+}
+.commit-stack span { position: absolute; inset: auto 0 calc(100% + 5px); font: 15px/1 var(--mono); }
+.commit-marked { position: absolute; inset: 0 0 auto; height: calc(8px * var(--marked)); }
+.commit-week time { position: absolute; inset: calc(100% + 8px) 0 auto; font: 13px var(--mono); color: var(--muted); }
+.reveal .commit-axis { margin-top: 24px; text-align: center; font: 14px var(--mono); color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .references { display: grid; gap: 16px; margin-top: 28px; color: var(--muted); }
 .references > div { display: grid; grid-template-columns: 58px 1fr; }
