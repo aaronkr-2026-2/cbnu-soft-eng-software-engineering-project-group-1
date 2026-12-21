@@ -1,6 +1,23 @@
 # Development and testing
 
-Run these commands from `backend/`:
+## Deployment script checks
+
+From a fresh checkout with Node.js 24.x and npm, run:
+
+```bash
+cd backend
+npm run test:deployment
+```
+
+This suite uses Node's built-in test runner and mocked Git and Docker commands.
+It checks that `deploy.sh` stops on a dirty checkout, build or migration failure,
+and failed readiness checks. You can run it before installing dependencies or
+configuring MongoDB. The [deployment guide](../operations/deployment.md) covers
+starting the actual containers and checking API readiness.
+
+## Backend checks
+
+Run these commands from `backend/` after installing dependencies:
 
 ```bash
 npm run start:dev    # Development with watch mode
