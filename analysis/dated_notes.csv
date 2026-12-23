@@ -1,4 +1,6 @@
 source,scope,category,date,week,line,title,estimated_tokens,decision_mentions,correction_mentions,verification_mentions
+AI_LOG.md,shared,AI log,2026-09-12,2026-09-07,9,"| API and MVP foundation | [MongoDB and logging](backend/AI_LOG.md#mongodb-api-foundation-and-application-logging--2026-09-12), [REST authentication](backend/AI_LOG.md#rest-member-authentication--2026-09-13) |",206,1,0,1
+AI_LOG.md,shared,AI log,2026-12-23,2026-12-21,15,Final repository documentation — 2026-12-23,156,1,0,1
 backend/AI_LOG.md,backend,AI log,2026-09-12,2026-09-07,18,MongoDB API foundation and application logging — 2026-09-12,179,1,1,1
 backend/AI_LOG.md,backend,AI log,2026-09-13,2026-09-07,27,Member and appointment data models — 2026-09-13,185,1,1,1
 backend/AI_LOG.md,backend,AI log,2026-09-13,2026-09-07,36,Member type review and refinement — 2026-09-13,193,1,1,0

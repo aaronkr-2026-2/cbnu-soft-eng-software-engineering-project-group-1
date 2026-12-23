@@ -191,3 +191,9 @@ b1b504aa,2026-12-08,2026-12-07,Dev2,0,16,1796,1718,3514,0,0,0,1796,1718,3514,doc
 87d5f39a,2026-12-10,2026-12-07,Dev3,0,1,18,1,19,0,0,0,18,1,19,Document dependency-free deployment tests
 d6faeca2,2026-12-14,2026-12-14,Dev2,0,3,14,2,16,9,2,11,5,0,5,Refresh Streamlit research snapshot through December 14
 604331cc,2026-12-14,2026-12-14,Dev2,0,12,1498,0,1498,1359,0,1359,139,0,139,Add MedConnect research presentation
+b9c2f05d,2026-12-14,2026-12-14,Dev2,0,4,102,47,149,84,33,117,18,14,32,Update research slides with December 14 data
+66471d16,2026-12-15,2026-12-14,Dev2,0,4,108,286,394,94,187,281,14,99,113,Align MedConnect research slides with the paper
+f2fd94ab,2026-12-15,2026-12-14,Dev2,0,5,287,43,330,214,31,245,73,12,85,Expand MedConnect research deck and add speaker script
+b1319267,2026-12-15,2026-12-14,Dev2,0,5,44,18,62,34,13,47,10,5,15,Update presenter name and add animated closing slide
+8909f51c,2026-12-15,2026-12-14,Dev2,0,1,1,1,2,1,1,2,0,0,0,Link the Streamlit snapshot from the methods slide
+308164a4,2026-12-23,2026-12-21,Dev2,0,26,494,82,576,36,0,36,458,82,540,docs: complete final repository checklist and update license metadata

@@ -84,3 +84,4 @@ b1b504aa,2026-12-08,2026-12-07,Dev2,0,2,13,1,14,0,0,0,13,1,14,docs: split README
 8f67d678,2026-12-09,2026-12-07,Dev2,1,1,11,1,12,11,1,12,0,0,0,fix(backend): validate doctor and clinic IDs before querying appointment schedules
 4deb2daa,2026-12-09,2026-12-07,Dev2,1,1,15,8,23,15,8,23,0,0,0,fix(backend): validate doctor and clinic IDs before member lookups
 661cd878,2026-12-10,2026-12-07,Dev6,0,1,1,1,2,0,0,0,1,1,2,chore(deps): bump mongoose from 9.12.1 to 9.13.4 in /backend
+308164a4,2026-12-23,2026-12-21,Dev2,0,1,1,1,2,0,0,0,1,1,2,docs: complete final repository checklist and update license metadata
