@@ -16,6 +16,7 @@ from research_data import (LABELS, comparison, load_exports, metrics, note_activ
 
 APP_ROOT = Path(__file__).resolve().parent
 DATA_ROOT = APP_ROOT / "analysis"
+PUBLICATION_ROOT = DATA_ROOT / "publication"
 COLORS = {"Code": "#335c81", "Non-code": "#90b4b2", "Backend (NestJS)": "#335c81",
           "Frontend (Next.js)": "#b76e39", "Shared / other": "#64748b", "Legacy frontend": "#8b70a8"}
 
@@ -72,6 +73,18 @@ def workflow():
 
 
 def main():
+    st.caption("MEDCONNECT / SOFTWARE ENGINEERING CASE STUDY")
+    st.title("How the project changed")
+    st.markdown("Explore code changes, planning records, and recorded AI collaboration. Definitions and reading notes accompany each result.")
+
+    research_paper = PUBLICATION_ROOT / "MedConnect.pdf"
+    if research_paper.is_file():
+        st.subheader("Research paper")
+        st.markdown("Read the full MedConnect case study based on the research data explored in this dashboard.")
+        st.download_button("Download research paper (PDF)", research_paper.read_bytes(),
+                           file_name=research_paper.name, mime="application/pdf",
+                           key="research_paper", on_click="ignore")
+
     try:
         # CSVs are small. Re-reading on rerun keeps updates visible without stale caches.
         data = load_exports(DATA_ROOT)
@@ -117,9 +130,6 @@ def main():
     if scope == "combined":
         selected_label += " · " + ("legacy included" if include_legacy else "legacy excluded")
 
-    st.caption("MEDCONNECT / SOFTWARE ENGINEERING CASE STUDY")
-    st.title("How the project changed")
-    st.markdown("Explore code changes, planning records, and recorded AI collaboration. Definitions and reading notes accompany each result.")
     st.caption(f"{selected_label}  |  {start:%d %b %Y} – {end:%d %b %Y}  |  Exported data, not a live Git connection")
 
     overview, changes, ai, evidence, methods = st.tabs(["Overview", "Code changes", "AI & context", "Plans & evidence", "Definitions & methods"])
@@ -279,12 +289,12 @@ def main():
                 st.markdown(method_file.read_text(encoding="utf-8"))
         st.subheader("Paper figures and tables")
         st.markdown("Use the chart toolbar to export current views. The publication downloads use the original research snapshot through November 19, 2026.")
-        publication = DATA_ROOT / "publication"
-        if publication.exists():
-            assets = sorted(path for path in publication.rglob("*") if path.suffix in {".pdf", ".svg", ".png", ".md", ".tex"})
+        if PUBLICATION_ROOT.exists():
+            assets = sorted(path for path in PUBLICATION_ROOT.rglob("*")
+                            if path != research_paper and path.suffix in {".pdf", ".svg", ".png", ".md", ".tex"})
             if assets:
-                selected_file = st.selectbox("Publication asset", [path.relative_to(publication).as_posix() for path in assets], key="asset")
-                asset = publication / selected_file
+                selected_file = st.selectbox("Publication asset", [path.relative_to(PUBLICATION_ROOT).as_posix() for path in assets], key="asset")
+                asset = PUBLICATION_ROOT / selected_file
                 st.download_button("Download publication asset", asset.read_bytes(), asset.name, key="asset_download")
         st.caption("This descriptive dashboard alone does not demonstrate a guided-versus-unconstrained treatment effect or establish deployment readiness.")
 
