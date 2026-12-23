@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101815">
+    <title>MedConnect | December 10 Project Presentation</title>
+    <link rel="stylesheet" href="vendor/reset.css">
+    <link rel="stylesheet" href="vendor/reveal.css">
+    <link rel="stylesheet" href="vendor/monokai.css">
+    <link rel="stylesheet" href="terminal.css">
+    <script defer src="vendor/reveal.js"></script>
+    <script defer src="vendor/highlight.js"></script>
+    <script defer src="vendor/notes.js"></script>
+    <script defer src="deck.js"></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section id="medconnect">
+          <div class="frame cover">
+            <div class="terminal-bar"><span>group-1@cbnu:~/medconnect</span><span>01 / 07</span></div>
+            <main class="cover-main">
+              <div>
+                <p class="prompt">./medconnect</p>
+                <h1>MedConnect</h1>
+                <p class="cover-description">Patients book appointments online. Clinics manage schedules in one place.</p>
+                <p class="presenter"><strong>HALIMOV RAHIMJON (NEO)</strong><span>Student ID 2025284119</span></p>
+                <p class="course">CBNU Software Engineering · Group 1<br><time datetime="2026-12-10">December 10, 2026</time></p>
+              </div>
+              <div class="cover-media">
+                <a class="logo-link" href="https://medconnect-cbnu.vercel.app/" target="_blank" rel="noopener">
+                  <img class="logo" src="images/medconnect-logo.png" alt="Open the live MedConnect website">
+                </a>
+                <a class="qr" href="https://medconnect-cbnu.vercel.app/" target="_blank" rel="noopener">
+                  <img src="images/project-qr.png" alt="" width="92" height="92">
+                  Live website
+                </a>
+              </div>
+            </main>
+          </div>
+          <aside class="notes">0:20. Introduce yourself as Neo from Group 1. MedConnect helps patients find doctors and book online while giving clinics a place to manage appointments.</aside>
+        </section>
+
+        <section id="users">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/users</span><span>02 / 07</span></div>
+            <div class="content users">
+              <div>
+                <p class="prompt">whoami</p>
+                <h2>Finding an appointment<br>takes coordination</h2>
+                <dl class="users-list">
+                  <div><dt>Patient</dt><dd>Jisoo needs a time that fits her schedule.</dd></div>
+                  <div><dt>Clinic staff</dt><dd>Staff juggle doctor schedules, new bookings, and cancellations.</dd></div>
+                </dl>
+              </div>
+              <figure class="jisoo">
+                <img src="images/graphicmama-team-woman-1459220_1920.png" alt="Illustration of Jisoo Lee">
+                <figcaption><strong>Jisoo Lee</strong><span>Patient</span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside class="notes">0:30. Jisoo needs a time with Dr. Mina Park. Patients can spend time calling around. Clinics need an accurate view of available and booked time.</aside>
+        </section>
+
+        <section id="demo">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/demo</span><span>03 / 07</span></div>
+            <div class="content">
+              <p class="prompt">./book-appointment</p>
+              <h2>Jisoo books a visit with Dr. Mina</h2>
+              <div class="demo-grid">
+                <figure>
+                  <figcaption><span>01</span> See available times</figcaption>
+                  <div class="demo-image"><img src="images/demo-slots.png" alt="The booking panel shows an available 10:00 AM slot with Dr. Mina Park"></div>
+                  <p class="demo-outcome">10:00 AM is available</p>
+                </figure>
+                <figure>
+                  <figcaption><span>02</span> Confirm the booking</figcaption>
+                  <div class="demo-image"><img src="images/demo-review.png" alt="The confirmation dialog shows Jisoo Lee, Dr. Mina Park, and the chosen time"></div>
+                  <p class="demo-outcome">Jisoo confirms the visit</p>
+                </figure>
+                <figure>
+                  <figcaption><span>03</span> Check My Appointments</figcaption>
+                  <div class="demo-image"><img src="images/demo-confirmed.png" alt="My Appointments lists the selected 10:00 AM visit with Dr. Mina Park as Confirmed"></div>
+                  <p class="demo-outcome">10:00 AM · Confirmed</p>
+                </figure>
+              </div>
+              <div class="demo-footer">
+                <p class="source-note">Captured in the local classroom demo with fictional data.</p>
+                <a class="demo-button" href="https://medconnect-cbnu.vercel.app/demo" target="_blank" rel="noopener">Open live demo ↗</a>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">1:15. The classroom demo starts with Dr. Mina already selected. Show the 10:00 AM slot, Jisoo’s confirmation dialog, then the Confirmed entry under My Appointments. The live demo button opens a separate browser tab.</aside>
+        </section>
+
+        <section id="architecture">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/architecture</span><span>04 / 07</span></div>
+            <div class="content">
+              <p class="prompt">trace booking</p>
+              <h2>What happens when Jisoo books?</h2>
+              <div class="architecture" aria-label="Next.js sends GraphQL and REST requests to NestJS, which communicates with MongoDB">
+                <div class="node"><span>01 / WEB</span><strong>Next.js</strong><span>Vercel</span></div>
+                <div class="connector"><span>GraphQL + REST</span><b aria-hidden="true">→</b></div>
+                <div class="node"><span>02 / API</span><strong>NestJS</strong><span>Hostinger VPS</span></div>
+                <div class="connector"><span>Database</span><b aria-hidden="true">→</b></div>
+                <div class="node"><span>03 / DATA</span><strong>MongoDB</strong><span>Atlas</span></div>
+              </div>
+              <div class="architecture-copy">
+                <p>Displays available slots and sends Jisoo’s choice.</p>
+                <p>Checks the slot and applies the booking rules.</p>
+                <p>Stores the appointment and its status.</p>
+              </div>
+              <p class="source-note">Documented deployment architecture</p>
+            </div>
+          </div>
+          <aside class="notes">0:40. Follow the choice through the three layers. The application uses GraphQL and REST across the frontend/API boundary. The backend checks booking rules before storing the appointment.</aside>
+        </section>
+
+        <section id="quality">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/quality</span><span>05 / 07</span></div>
+            <div class="content">
+              <p class="prompt">npm test</p>
+              <h2>A failed reschedule keeps your booking</h2>
+              <div class="quality-grid">
+                <div class="evidence">
+                  <a class="test-report" href="https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-1/blob/2a251f8fd5d049038627f295cdca9cceed79e1d4/backend/CLINIC_STATISTICS_PLAN.md#L358-L363" target="_blank" rel="noopener">
+                    <span class="test-count">881 <span>tests passed</span></span>
+                    <span class="test-report-label">Dec 3 acceptance report ↗</span>
+                  </a>
+                  <dl>
+                    <div><dt>CI</dt><dd><a href="https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-1/actions/runs/47619006346">PR #30 run passed</a></dd></div>
+                    <div><dt>Review</dt><dd><a href="https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-1/pull/30">PR #30 merged with a review comment</a></dd></div>
+                    <div><dt>Docs</dt><dd><a href="https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-1/tree/main/docs">/docs</a></dd></div>
+                  </dl>
+                </div>
+                <div class="code-window">
+                  <div class="code-tab"><span>booking-coordination.integration-spec.ts</span><span class="scroll-hint">Scroll for full test</span></div>
+                  <pre class="live-code"><code tabindex="0" aria-label="Scrollable TypeScript integration test" class="language-typescript" data-trim data-line-numbers="10-14">
+it('keeps an original commitment when the replacement destination conflicts', async () => {
+  const original = makeEntry();
+  const occupied = makeEntry();
+  await save(original);
+  await save(occupied);
+  const target = makeEntry({
+    patientId: original.patientId,
+    doctorId: occupied.doctorId,
+  });
+  await expect(
+    service.run(scopeFor(original, target), async (tx) => {
+      await tx.release(original.kind, original.commitmentId);
+      await tx.reserve(target);
+    }),
+  ).rejects.toThrow('already booked');
+  expect(
+    await connection.db!.collection('booking_commitments').countDocuments(),
+  ).toBe(2);
+});
+                  </code></pre>
+                  <pre class="print-code"><code class="language-typescript" data-trim data-line-numbers="3-6" data-ln-start-from="272">
+await expect(
+  service.run(scopeFor(original, target), async (tx) => {
+    await tx.release(original.kind, original.commitmentId);
+    await tx.reserve(target);
+  }),
+).rejects.toThrow('already booked');
+                  </code></pre>
+                </div>
+              </div>
+              <p class="quality-caption">If the new slot is taken, the transaction rolls back the release.</p>
+            </div>
+          </div>
+          <aside class="notes">0:55. The 881 figure comes from the recorded December 3 run. Scroll through the integration test. The release and reservation share one transaction, so a conflict leaves the original booking intact. Point out the two commitments, Jisoo’s original and the booking occupying the target slot.</aside>
+        </section>
+
+        <section id="human-ai">
+          <div class="frame">
+            <div class="terminal-bar"><span>~/medconnect/decisions</span><span>06 / 07</span></div>
+            <div class="content">
+              <p class="prompt">git log --oneline</p>
+              <h2>AI helped implement the booking rules</h2>
+              <div class="decision-grid">
+                <div><h3>AI contribution</h3><p>Drafted the booking contract and helped implement changes.</p></div>
+                <div><h3>Team decision</h3><p>Set the rules and kept legacy pending bookings pending until someone explicitly resolves them.</p></div>
+              </div>
+              <dl class="lessons">
+                <div><dt>Worked</dt><dd>Writing down the rollback rule gave us a testable outcome.</dd></div>
+                <div><dt>Improve</dt><dd>Define browser acceptance checks earlier.</dd></div>
+                <div><dt>Next</dt><dd>Verify the full booking journey in the deployed app.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="notes">0:50. Explain the decision about legacy pending appointments. Then cover the rollback lesson, earlier browser checks, and the deployment follow-up.</aside>
+        </section>
+
+        <section id="the-end" class="ending" aria-label="The End" data-transition="none">
+          <h2 class="visually-hidden">The End</h2>
+          <div class="ending-media">
+            <video width="940" height="576" data-autoplay muted playsinline controls preload="metadata" poster="images/the-end.jpg" aria-label="The End and thank-you video">
+              <source src="images/Free%20template%20Beethoven%20Cat%20End%20of%20Presentation.mp4" type="video/mp4">
+            </video>
+            <img class="ending-poster" width="940" height="576" src="images/the-end.jpg" alt="The presentation ends with a dancing cat">
+          </div>
+          <aside class="notes">0:15. The 14-second clip starts muted so it can play automatically. Use the controls to enable sound. The presentation runs about 4:45, leaving 15 seconds within the five-minute limit.</aside>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

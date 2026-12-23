@@ -1,0 +1,53 @@
+name: Refresh Streamlit research data
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: streamlit-research-data-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main and its full history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Generate and validate dashboard data
+        shell: bash
+        run: |
+          snapshot_dir="$(mktemp -d)"
+          python3 repo_stats.py . --out "$snapshot_dir" --no-figures
+          python3 -c 'import sys; from pathlib import Path; from research_data import load_exports; load_exports(Path(sys.argv[1]))' "$snapshot_dir"
+
+          dashboard_files=(
+            commits.csv weekly.csv ai_log.csv documents.csv
+            dated_notes.csv document_weekly.csv plan_items.csv methods.md
+            backend/commits.csv next/commits.csv shared/commits.csv
+            legacy_frontend/commits.csv
+          )
+          for file in "${dashboard_files[@]}"; do
+            cp "$snapshot_dir/$file" "analysis/$file"
+            git add -- "analysis/$file"
+          done
+
+      - name: Publish changed data to main
+        shell: bash
+        run: |
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore(analysis): refresh Streamlit research data'
+          git push origin HEAD:refs/heads/main
