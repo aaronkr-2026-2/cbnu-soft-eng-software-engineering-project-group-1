@@ -1,6 +1,6 @@
 # Feature-to-story gap map
 
-This scoped map covers the three active stories. The complete current-feature inventory and orphan-feature review remain pending. See [personas and stories](personas.md).
+This scoped map covers the three active stories. The complete current-feature inventory and orphan-feature review remain pending. See [personas and stories](PERSONAS.md).
 
 ## OAuth sign-in gap
 

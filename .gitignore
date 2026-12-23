@@ -34,6 +34,7 @@ coverage/
 __pycache__/
 *.py[cod]
 *.tsbuildinfo
+/SESSION_LOG.md
 
 # Local session context & Logs for backend
 /backend/AGENTS.md

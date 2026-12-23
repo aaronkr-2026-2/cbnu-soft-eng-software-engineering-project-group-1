@@ -1,6 +1,6 @@
 # Product features
 
-See the [product personas](personas.md) for user scenarios and the [gap map](gap-map.md) for related work.
+See the [product personas](PERSONAS.md) for user scenarios and the [gap map](gap-map.md) for related work.
 
 ## Existing Features list
 
